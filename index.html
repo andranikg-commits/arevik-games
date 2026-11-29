@@ -195,6 +195,59 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
 .dollcursor{position:fixed;z-index:45;pointer-events:none;font-size:56px;line-height:1;transform:translate(-20%,-90%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
 .tool.big{height:68px;min-width:68px;font-size:36px;touch-action:none}
 .tool.big.dragging{opacity:.4}
+.dollpicker{display:flex;gap:10px;justify-content:center}
+.dollface{width:64px;height:64px;border-radius:50%;padding:3px;background:#fff;box-shadow:0 4px 0 rgba(43,35,80,.15)}
+.dollface svg{width:100%;height:100%}
+.dollface.on{box-shadow:0 0 0 5px var(--berry),0 4px 0 rgba(43,35,80,.15)}
+.dollactions .tool.act{background:#fff3c4}
+.tool.big.wrong{animation:shake .4s}
+.kitchen{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+.recipe{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;background:#fff;border-radius:24px;padding:10px 16px;box-shadow:0 5px 0 rgba(43,35,80,.12)}
+.ri{font-size:38px;padding:4px 10px;border-radius:16px;background:#fff6e6;position:relative;line-height:1.2}
+.ri.ok{background:#d4f5e2}
+.ri b{position:absolute;right:-6px;top:-8px;background:#2fbf5b;color:#fff;border-radius:50%;width:24px;height:24px;font-size:15px;display:grid;place-items:center}
+.bowl{position:relative;width:300px;height:190px}
+.bowlbody{position:absolute;inset:40px 0 0 0;background:linear-gradient(#eef6ff,#b9d4f5);border-radius:0 0 150px 150px;border-top:14px solid #9fc0ea;box-shadow:0 10px 0 rgba(43,35,80,.15)}
+.inbowl{position:absolute;left:30px;right:30px;top:24px;height:80px}
+.drop{position:absolute;bottom:0;font-size:44px;animation:dropin .5s ease-in}
+@keyframes dropin{from{transform:translateY(-170px)}}
+.bowl.big{width:min(360px,80vw);height:min(360px,80vw);border-radius:50%;background:radial-gradient(circle,#ffffff 62%,#cfe1f7 63%,#9fc0ea 100%);box-shadow:0 10px 0 rgba(43,35,80,.15);touch-action:none;overflow:hidden}
+.batter{position:absolute;inset:44px;border-radius:50%;box-shadow:inset 0 -10px 20px rgba(0,0,0,.12)}
+.spoon{position:absolute;left:50%;top:50%;font-size:64px;transform:translate(-30%,-80%);pointer-events:none}
+.kbar{width:320px;max-width:80vw;height:22px;border-radius:99px;background:#fff;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.12)}
+.kbar div{height:100%;width:0;background:linear-gradient(90deg,#ffd21f,#ff8a1f);border-radius:99px}
+.shelf{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;background:#e9c79b;padding:12px 16px;border-radius:22px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.12)}
+.ingr{width:84px;height:84px;border-radius:22px;background:#fff;font-size:52px;line-height:1;box-shadow:0 5px 0 rgba(43,35,80,.15);touch-action:none;display:grid;place-items:center}
+.ingr.on{background:var(--sun)}.ingr.wrong{animation:shake .4s}
+.ktray{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;max-width:820px;background:#d8dbe8;border-radius:26px;padding:16px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.08)}
+.kitem{position:relative;width:110px;height:128px;overflow:hidden;touch-action:none}
+.kitem svg{width:100%;height:100%;display:block}
+.ktray.cookie .kitem{height:110px}
+.ktray.single .kitem{width:min(60vw,400px);height:auto;aspect-ratio:300/230}
+.ktray.small .kitem{width:78px;height:90px}.ktray.cookie.small .kitem{height:78px}
+.ktray.mini .kitem{width:44px;height:52px}.ktray.cookie.mini .kitem{height:44px}
+.ktray.single.small .kitem{width:240px}.ktray.single.mini .kitem{width:170px}
+.intoven{transition:transform .7s,opacity .7s;transform:translateY(160px) scale(.5);opacity:0}
+.oven{width:340px;height:300px;border-radius:26px;background:linear-gradient(#f6f6fa,#d4d7e4);box-shadow:0 10px 0 rgba(43,35,80,.2);padding:14px;display:flex;flex-direction:column;gap:12px}
+.ovtop{display:flex;gap:16px;align-items:center;justify-content:center;height:40px}
+.ovtop span{width:26px;height:26px;border-radius:50%;background:#2b2350}
+.ovtop .ovclock{width:70px;border-radius:10px;background:#1b1530;color:#7dffb0;font-weight:900;font-size:24px;display:grid;place-items:center}
+.ovdoor{flex:1;border-radius:18px;background:#3b3266;padding:16px}
+.ovwin{height:100%;border-radius:12px;background:#1b1530;display:grid;place-items:center;overflow:hidden}
+.oven.on .ovwin{background:radial-gradient(circle,#ffb347,#ff6a00 70%,#8a2b00);animation:ovglow 1s ease-in-out infinite alternate}
+@keyframes ovglow{to{filter:brightness(1.25)}}
+.ovwin .ktray{background:transparent;box-shadow:none;padding:4px}
+.dough{position:relative;width:180px;height:160px;border-radius:50%;box-shadow:inset 0 -10px 0 rgba(0,0,0,.12),0 8px 0 rgba(43,35,80,.15);touch-action:none}
+.dough.flat{width:min(460px,86vw);height:200px;border-radius:30%}
+.hole{position:absolute;width:64px;height:64px;transform:translate(-50%,-50%);pointer-events:none}
+.bite{position:absolute;width:46px;height:46px;border-radius:50%;background:#d8dbe8;transform:translate(-50%,-50%);pointer-events:none}
+.kitem.gone{animation:gone .5s forwards}
+@keyframes gone{to{transform:scale(0);opacity:0}}
+.big-go.small{font-size:26px;padding:14px 30px}
+.camflash{position:fixed;inset:0;background:#fff;z-index:70;pointer-events:none;animation:camflash .7s ease-out forwards}
+@keyframes camflash{0%{opacity:1}100%{opacity:0}}
+.photogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:12px 0 20px}
+.photogrid img{width:100%;aspect-ratio:400/820;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(43,35,80,.12)}
 .dolllay{flex:1;min-height:0;width:100%;display:flex;gap:26px;align-items:center;justify-content:center}
 .dollpanel{display:flex;flex-direction:column;gap:16px;align-items:center;max-width:480px;min-width:0}
 .dollpanel .doll{flex:none}
@@ -331,7 +384,7 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
 </div>
 
 <script>
-const PH = {"welcome": "Բարև, սիրելիս։ Ես Արևիկն եմ։ Ընտրիր խաղը։", "p_color": "Գտի՛ր գույնը՝", "p_animal": "Որտե՞ղ է", "p_shape": "Գտի՛ր ձևը՝", "p_letter": "Գտի՛ր տառը՝", "p_count": "Եկ հաշվենք։ Մատով դիպի՛ր ամեն մեկին։", "p_memory": "Գտի՛ր նույն նկարները։", "p_pop": "Սեղմի՛ր պղպջակները և հաշվի՛ր ինձ հետ։", "p_blocks": "Լցրո՛ւ շարքը գունավոր խորանարդներով։", "p_paint": "Ընտրի՛ր գույնը և ներկի՛ր նկարը։", "p_draw": "Նկարի՛ր ինչ ուզում ես։", "p_doll": "Վերցրո՛ւ գործիքը և զարդարի՛ր տիկնիկին։", "ok1": "Ապրե՛ս։", "ok2": "Հիանալի է։", "ok3": "Շատ լավ է։", "ok4": "Բրավո՜, ինքդ գտար։", "ok5": "Ճիշտ է։ Կեցցե՛ս։", "no1": "Փորձի՛ր նորից։", "no2": "Համարյա ստացվեց։ Մեկ էլ փորձի՛ր։", "hint": "Նայի՛ր, ահա այստեղ է՝", "star": "Դու աստղ ստացար։", "levelup": "Նոր մակարդակ։ Դու շատ լավ ես աշխատել։", "pop_done": "Բոլոր պղպջակները պայթեցրիր։ Ապրե՛ս։", "row": "Շարքը լցվեց։ Հիանալի է։", "paint_done": "Ինչ գեղեցիկ նկար է։", "doll_done": "Տիկնիկը շատ գեղեցիկ է։", "c_red": "կարմիր", "c_blue": "կապույտ", "c_yellow": "դեղին", "c_green": "կանաչ", "c_orange": "նարնջագույն", "c_purple": "մանուշակագույն", "c_pink": "վարդագույն", "c_black": "սև", "c_brown": "շագանակագույն", "c_white": "սպիտակ", "n1": "մեկ", "n2": "երկու", "n3": "երեք", "n4": "չորս", "n5": "հինգ", "n6": "վեց", "n7": "յոթ", "n8": "ութ", "n9": "ինը", "n10": "տասը", "n11": "տասնմեկ", "n12": "տասներկու", "n13": "տասներեք", "n14": "տասնչորս", "n15": "տասնհինգ", "n16": "տասնվեց", "n17": "տասնյոթ", "n18": "տասնութ", "n19": "տասնինը", "n20": "քսան", "a_cat": "կատուն", "a_dog": "շունը", "a_cow": "կովը", "a_horse": "ձին", "a_sheep": "ոչխարը", "a_pig": "խոզը", "a_hen": "հավը", "a_rabbit": "նապաստակը", "a_bear": "արջը", "a_lion": "առյուծը", "a_elephant": "փիղը", "a_fish": "ձուկը", "a_bird": "թռչունը", "a_monkey": "կապիկը", "a_frog": "գորտը", "s_circle": "շրջան", "s_square": "քառակուսի", "s_triangle": "եռանկյուն", "s_star": "աստղ", "s_heart": "սիրտ", "s_rect": "ուղղանկյուն", "L1": "Այբ։ Արև։", "L2": "Բեն։ Բադ։", "L3": "Գիմ։ Գազար։", "L4": "Դա։ Դդում։", "L5": "Եչ։ Եղնիկ։", "L6": "Զա։ Զատիկ։", "L7": "Է։ Էշ։", "L8": "Ըթ։ Ընկույզ։", "L9": "Թո։ Թիթեռ։", "L10": "Ժե։ Ժամացույց։", "L11": "Ինի։ Ինքնաթիռ։", "L12": "Լյուն։ Լուսին։", "L13": "Խե։ Խնձոր։", "L14": "Ծա։ Ծաղիկ։", "L15": "Կեն։ Կատու։", "L16": "Հո։ Հավ։", "L17": "Ձա։ Ձուկ։", "L18": "Ղատ։ Ղողանջ։", "L19": "Ճե։ Ճուտիկ։", "L20": "Մեն։ Մեղու։", "L21": "Յի։ Յոթ։", "L22": "Նու։ Նապաստակ։", "L23": "Շա։ Շուն։", "L24": "Ո։ Ոզնի։", "L25": "Չա։ Չղջիկ։", "L26": "Պե։ Պանիր։", "L27": "Ջե։ Ջուր։", "L28": "Ռա։ Ռադիո։", "L29": "Սե։ Սունկ։", "L30": "Վեվ։ Վարդ։", "L31": "Տյուն։ Տուն։", "L32": "Րե։ Գիրք։", "L33": "Ցո։ Ցուլ։", "L34": "Ու։ Ուղտ։", "L35": "Փյուր։ Փիղ։", "L36": "Քե։ Քար։", "L37": "Եվ։ Երևան։", "L38": "Օ։ Օձ։", "L39": "Ֆե։ Ֆուտբոլ։", "restart": "Եկ նորից սկսենք։", "total": "Ընդամենը՝", "count_q": "Քանի՞ հատ կա։", "p_pattern": "Ի՞նչ է հաջորդը։ Շարունակի՛ր շարքը։", "break": "Արևիկը մի քիչ հոգնեց։ Եկ հանգստանանք, ջուր խմենք և մի քիչ խաղանք դրսում։", "break_end": "Հանգստացանք։ Եկ նորից խաղանք։", "W1": "Արև։", "fs1": "Ո՞ր նկարն է սկսվում «ա» ձայնով։", "W2": "Բադ։", "fs2": "Ո՞ր նկարն է սկսվում «բը» ձայնով։", "W3": "Գազար։", "fs3": "Ո՞ր նկարն է սկսվում «գը» ձայնով։", "W4": "Դդում։", "fs4": "Ո՞ր նկարն է սկսվում «դը» ձայնով։", "W5": "Եղնիկ։", "fs5": "Ո՞ր նկարն է սկսվում «յե» ձայնով։", "W6": "Զատիկ։", "fs6": "Ո՞ր նկարն է սկսվում «զը» ձայնով։", "W7": "Էշ։", "fs7": "Ո՞ր նկարն է սկսվում «է» ձայնով։", "W8": "Ընկույզ։", "fs8": "Ո՞ր նկարն է սկսվում «ը» ձայնով։", "W9": "Թիթեռ։", "fs9": "Ո՞ր նկարն է սկսվում «թը» ձայնով։", "W10": "Ժամացույց։", "fs10": "Ո՞ր նկարն է սկսվում «ժը» ձայնով։", "W11": "Ինքնաթիռ։", "fs11": "Ո՞ր նկարն է սկսվում «ի» ձայնով։", "W12": "Լուսին։", "fs12": "Ո՞ր նկարն է սկսվում «լը» ձայնով։", "W13": "Խնձոր։", "fs13": "Ո՞ր նկարն է սկսվում «խը» ձայնով։", "W14": "Ծաղիկ։", "fs14": "Ո՞ր նկարն է սկսվում «ծը» ձայնով։", "W15": "Կատու։", "fs15": "Ո՞ր նկարն է սկսվում «կը» ձայնով։", "W16": "Հավ։", "fs16": "Ո՞ր նկարն է սկսվում «հը» ձայնով։", "W17": "Ձուկ։", "fs17": "Ո՞ր նկարն է սկսվում «ձը» ձայնով։", "W18": "Ղողանջ։", "fs18": "Ո՞ր նկարն է սկսվում «ղը» ձայնով։", "W19": "Ճուտիկ։", "fs19": "Ո՞ր նկարն է սկսվում «ճը» ձայնով։", "W20": "Մեղու։", "fs20": "Ո՞ր նկարն է սկսվում «մը» ձայնով։", "W21": "Յոթ։", "fs21": "Ո՞ր նկարն է սկսվում «յը» ձայնով։", "W22": "Նապաստակ։", "fs22": "Ո՞ր նկարն է սկսվում «նը» ձայնով։", "W23": "Շուն։", "fs23": "Ո՞ր նկարն է սկսվում «շը» ձայնով։", "W24": "Ոզնի։", "fs24": "Ո՞ր նկարն է սկսվում «վո» ձայնով։", "W25": "Չղջիկ։", "fs25": "Ո՞ր նկարն է սկսվում «չը» ձայնով։", "W26": "Պանիր։", "fs26": "Ո՞ր նկարն է սկսվում «պը» ձայնով։", "W27": "Ջուր։", "fs27": "Ո՞ր նկարն է սկսվում «ջը» ձայնով։", "W28": "Ռադիո։", "fs28": "Ո՞ր նկարն է սկսվում «ռը» ձայնով։", "W29": "Սունկ։", "fs29": "Ո՞ր նկարն է սկսվում «սը» ձայնով։", "W30": "Վարդ։", "fs30": "Ո՞ր նկարն է սկսվում «վը» ձայնով։", "W31": "Տուն։", "fs31": "Ո՞ր նկարն է սկսվում «տը» ձայնով։", "W32": "Գիրք։", "W33": "Ցուլ։", "fs33": "Ո՞ր նկարն է սկսվում «ցը» ձայնով։", "W34": "Ուղտ։", "fs34": "Ո՞ր նկարն է սկսվում «ու» ձայնով։", "W35": "Փիղ։", "fs35": "Ո՞ր նկարն է սկսվում «փը» ձայնով։", "W36": "Քար։", "fs36": "Ո՞ր նկարն է սկսվում «քը» ձայնով։", "W37": "Երևան։", "W38": "Օձ։", "fs38": "Ո՞ր նկարն է սկսվում «օ» ձայնով։", "W39": "Ֆուտբոլ։", "fs39": "Ո՞ր նկարն է սկսվում «ֆը» ձայնով։", "p_trace": "Մատով նկարի՛ր տառը։", "op_big": "Ցույց տո՛ւր մեծը։", "op_small": "Ցույց տո՛ւր փոքրը։", "op_many": "Որտե՞ղ են ավելի շատ։", "op_few": "Որտե՞ղ են ավելի քիչ։", "op_biggest": "Ցույց տո՛ւր ամենամեծը։", "op_smallest": "Ցույց տո՛ւր ամենափոքրը։", "p_sort": "Դի՛ր ճիշտ զամբյուղի մեջ։", "t_lip": "Ընտրի՛ր գույնը և ներկի՛ր շրթունքները։", "t_shadow": "Վրձինով ներկի՛ր աչքերի կոպերը։", "t_blush": "Ներկի՛ր այտերը։", "t_cut": "Մկրատով կտրի՛ր մազերը։", "t_grow": "Շփի՛ր մազերը, որ երկարեն։", "t_dye": "Ընտրի՛ր գույնը և դիպի՛ր մազերին։", "t_dress": "Ընտրի՛ր հագուստը և դիպի՛ր տիկնիկին։", "t_acc": "Զարդը դի՛ր իր տեղը։", "t_wipe": "Սպունգով մաքրի՛ր շպարը։", "here": "Այստեղ, գծիկներով տեղում։", "home_back": "Ի՞նչ խաղանք հիմա։"};
+const PH = {"welcome": "Բարև, սիրելիս։ Ես Արևիկն եմ։ Ընտրիր խաղը։", "p_color": "Գտի՛ր գույնը՝", "p_animal": "Որտե՞ղ է", "p_shape": "Գտի՛ր ձևը՝", "p_letter": "Գտի՛ր տառը՝", "p_count": "Եկ հաշվենք։ Մատով դիպի՛ր ամեն մեկին։", "p_memory": "Գտի՛ր նույն նկարները։", "p_pop": "Սեղմի՛ր պղպջակները և հաշվի՛ր ինձ հետ։", "p_blocks": "Լցրո՛ւ շարքը գունավոր խորանարդներով։", "p_paint": "Ընտրի՛ր գույնը և ներկի՛ր նկարը։", "p_draw": "Նկարի՛ր ինչ ուզում ես։", "p_doll": "Վերցրո՛ւ գործիքը և զարդարի՛ր տիկնիկին։", "ok1": "Ապրե՛ս։", "ok2": "Հիանալի է։", "ok3": "Շատ լավ է։", "ok4": "Բրավո՜, ինքդ գտար։", "ok5": "Ճիշտ է։ Կեցցե՛ս։", "no1": "Փորձի՛ր նորից։", "no2": "Համարյա ստացվեց։ Մեկ էլ փորձի՛ր։", "hint": "Նայի՛ր, ահա այստեղ է՝", "star": "Դու աստղ ստացար։", "levelup": "Նոր մակարդակ։ Դու շատ լավ ես աշխատել։", "pop_done": "Բոլոր պղպջակները պայթեցրիր։ Ապրե՛ս։", "row": "Շարքը լցվեց։ Հիանալի է։", "paint_done": "Ինչ գեղեցիկ նկար է։", "doll_done": "Տիկնիկը շատ գեղեցիկ է։", "c_red": "կարմիր", "c_blue": "կապույտ", "c_yellow": "դեղին", "c_green": "կանաչ", "c_orange": "նարնջագույն", "c_purple": "մանուշակագույն", "c_pink": "վարդագույն", "c_black": "սև", "c_brown": "շագանակագույն", "c_white": "սպիտակ", "n1": "մեկ", "n2": "երկու", "n3": "երեք", "n4": "չորս", "n5": "հինգ", "n6": "վեց", "n7": "յոթ", "n8": "ութ", "n9": "ինը", "n10": "տասը", "n11": "տասնմեկ", "n12": "տասներկու", "n13": "տասներեք", "n14": "տասնչորս", "n15": "տասնհինգ", "n16": "տասնվեց", "n17": "տասնյոթ", "n18": "տասնութ", "n19": "տասնինը", "n20": "քսան", "a_cat": "կատուն", "a_dog": "շունը", "a_cow": "կովը", "a_horse": "ձին", "a_sheep": "ոչխարը", "a_pig": "խոզը", "a_hen": "հավը", "a_rabbit": "նապաստակը", "a_bear": "արջը", "a_lion": "առյուծը", "a_elephant": "փիղը", "a_fish": "ձուկը", "a_bird": "թռչունը", "a_monkey": "կապիկը", "a_frog": "գորտը", "s_circle": "շրջան", "s_square": "քառակուսի", "s_triangle": "եռանկյուն", "s_star": "աստղ", "s_heart": "սիրտ", "s_rect": "ուղղանկյուն", "L1": "Այբ։ Արև։", "L2": "Բեն։ Բադ։", "L3": "Գիմ։ Գազար։", "L4": "Դա։ Դդում։", "L5": "Եչ։ Եղնիկ։", "L6": "Զա։ Զատիկ։", "L7": "Է։ Էշ։", "L8": "Ըթ։ Ընկույզ։", "L9": "Թո։ Թիթեռ։", "L10": "Ժե։ Ժամացույց։", "L11": "Ինի։ Ինքնաթիռ։", "L12": "Լյուն։ Լուսին։", "L13": "Խե։ Խնձոր։", "L14": "Ծա։ Ծաղիկ։", "L15": "Կեն։ Կատու։", "L16": "Հո։ Հավ։", "L17": "Ձա։ Ձուկ։", "L18": "Ղատ։ Ղողանջ։", "L19": "Ճե։ Ճուտիկ։", "L20": "Մեն։ Մեղու։", "L21": "Յի։ Յոթ։", "L22": "Նու։ Նապաստակ։", "L23": "Շա։ Շուն։", "L24": "Ո։ Ոզնի։", "L25": "Չա։ Չղջիկ։", "L26": "Պե։ Պանիր։", "L27": "Ջե։ Ջուր։", "L28": "Ռա։ Ռադիո։", "L29": "Սե։ Սունկ։", "L30": "Վեվ։ Վարդ։", "L31": "Տյուն։ Տուն։", "L32": "Րե։ Գիրք։", "L33": "Ցո։ Ցուլ։", "L34": "Ու։ Ուղտ։", "L35": "Փյուր։ Փիղ։", "L36": "Քե։ Քար։", "L37": "Եվ։ Երևան։", "L38": "Օ։ Օձ։", "L39": "Ֆե։ Ֆուտբոլ։", "restart": "Եկ նորից սկսենք։", "total": "Ընդամենը՝", "count_q": "Քանի՞ հատ կա։", "p_pattern": "Ի՞նչ է հաջորդը։ Շարունակի՛ր շարքը։", "break": "Արևիկը մի քիչ հոգնեց։ Եկ հանգստանանք, ջուր խմենք և մի քիչ խաղանք դրսում։", "break_end": "Հանգստացանք։ Եկ նորից խաղանք։", "W1": "Արև։", "fs1": "Ո՞ր նկարն է սկսվում «ա» ձայնով։", "W2": "Բադ։", "fs2": "Ո՞ր նկարն է սկսվում «բը» ձայնով։", "W3": "Գազար։", "fs3": "Ո՞ր նկարն է սկսվում «գը» ձայնով։", "W4": "Դդում։", "fs4": "Ո՞ր նկարն է սկսվում «դը» ձայնով։", "W5": "Եղնիկ։", "fs5": "Ո՞ր նկարն է սկսվում «յե» ձայնով։", "W6": "Զատիկ։", "fs6": "Ո՞ր նկարն է սկսվում «զը» ձայնով։", "W7": "Էշ։", "fs7": "Ո՞ր նկարն է սկսվում «է» ձայնով։", "W8": "Ընկույզ։", "fs8": "Ո՞ր նկարն է սկսվում «ը» ձայնով։", "W9": "Թիթեռ։", "fs9": "Ո՞ր նկարն է սկսվում «թը» ձայնով։", "W10": "Ժամացույց։", "fs10": "Ո՞ր նկարն է սկսվում «ժը» ձայնով։", "W11": "Ինքնաթիռ։", "fs11": "Ո՞ր նկարն է սկսվում «ի» ձայնով։", "W12": "Լուսին։", "fs12": "Ո՞ր նկարն է սկսվում «լը» ձայնով։", "W13": "Խնձոր։", "fs13": "Ո՞ր նկարն է սկսվում «խը» ձայնով։", "W14": "Ծաղիկ։", "fs14": "Ո՞ր նկարն է սկսվում «ծը» ձայնով։", "W15": "Կատու։", "fs15": "Ո՞ր նկարն է սկսվում «կը» ձայնով։", "W16": "Հավ։", "fs16": "Ո՞ր նկարն է սկսվում «հը» ձայնով։", "W17": "Ձուկ։", "fs17": "Ո՞ր նկարն է սկսվում «ձը» ձայնով։", "W18": "Ղողանջ։", "fs18": "Ո՞ր նկարն է սկսվում «ղը» ձայնով։", "W19": "Ճուտիկ։", "fs19": "Ո՞ր նկարն է սկսվում «ճը» ձայնով։", "W20": "Մեղու։", "fs20": "Ո՞ր նկարն է սկսվում «մը» ձայնով։", "W21": "Յոթ։", "fs21": "Ո՞ր նկարն է սկսվում «յը» ձայնով։", "W22": "Նապաստակ։", "fs22": "Ո՞ր նկարն է սկսվում «նը» ձայնով։", "W23": "Շուն։", "fs23": "Ո՞ր նկարն է սկսվում «շը» ձայնով։", "W24": "Ոզնի։", "fs24": "Ո՞ր նկարն է սկսվում «վո» ձայնով։", "W25": "Չղջիկ։", "fs25": "Ո՞ր նկարն է սկսվում «չը» ձայնով։", "W26": "Պանիր։", "fs26": "Ո՞ր նկարն է սկսվում «պը» ձայնով։", "W27": "Ջուր։", "fs27": "Ո՞ր նկարն է սկսվում «ջը» ձայնով։", "W28": "Ռադիո։", "fs28": "Ո՞ր նկարն է սկսվում «ռը» ձայնով։", "W29": "Սունկ։", "fs29": "Ո՞ր նկարն է սկսվում «սը» ձայնով։", "W30": "Վարդ։", "fs30": "Ո՞ր նկարն է սկսվում «վը» ձայնով։", "W31": "Տուն։", "fs31": "Ո՞ր նկարն է սկսվում «տը» ձայնով։", "W32": "Գիրք։", "W33": "Ցուլ։", "fs33": "Ո՞ր նկարն է սկսվում «ցը» ձայնով։", "W34": "Ուղտ։", "fs34": "Ո՞ր նկարն է սկսվում «ու» ձայնով։", "W35": "Փիղ։", "fs35": "Ո՞ր նկարն է սկսվում «փը» ձայնով։", "W36": "Քար։", "fs36": "Ո՞ր նկարն է սկսվում «քը» ձայնով։", "W37": "Երևան։", "W38": "Օձ։", "fs38": "Ո՞ր նկարն է սկսվում «օ» ձայնով։", "W39": "Ֆուտբոլ։", "fs39": "Ո՞ր նկարն է սկսվում «ֆը» ձայնով։", "p_trace": "Մատով նկարի՛ր տառը։", "op_big": "Ցույց տո՛ւր մեծը։", "op_small": "Ցույց տո՛ւր փոքրը։", "op_many": "Որտե՞ղ են ավելի շատ։", "op_few": "Որտե՞ղ են ավելի քիչ։", "op_biggest": "Ցույց տո՛ւր ամենամեծը։", "op_smallest": "Ցույց տո՛ւր ամենափոքրը։", "p_sort": "Դի՛ր ճիշտ զամբյուղի մեջ։", "t_lip": "Ընտրի՛ր գույնը և ներկի՛ր շրթունքները։", "t_shadow": "Վրձինով ներկի՛ր աչքերի կոպերը։", "t_blush": "Ներկի՛ր այտերը։", "t_cut": "Մկրատով կտրի՛ր մազերը։", "t_grow": "Շփի՛ր մազերը, որ երկարեն։", "t_dye": "Ընտրի՛ր գույնը և դիպի՛ր մազերին։", "t_dress": "Ընտրի՛ր հագուստը և դիպի՛ր տիկնիկին։", "t_acc": "Զարդը դի՛ր իր տեղը։", "t_wipe": "Սպունգով մաքրի՛ր շպարը։", "here": "Այստեղ, գծիկներով տեղում։", "home_back": "Ի՞նչ խաղանք հիմա։", "t_nails": "Ներկի՛ր եղունգները։", "t_mascara": "Տուշով երկարացրո՛ւ թարթիչները։", "t_face": "Ընտրի՛ր նկարը և դի՛ր դեմքին։", "t_style": "Ընտրի՛ր սանրվածքը և դիպի՛ր մազերին։", "t_wash": "Եկ լողացնենք տիկնիկին։", "t_scene": "Ո՞ւր գնանք։", "t_photo": "Ժպտա՛։ Լուսանկարում եմ։", "t_pickdoll": "Ընտրի՛ր քո տիկնիկին։", "d_wow1": "Վա՜յ, ինչ գեղեցիկ է։", "d_wow2": "Ինձ շատ է դուր գալիս։", "d_wow3": "Շնորհակալություն, ընկերուհի՛ս։", "d_clean": "Ինչ մաքուր եմ։", "k_pick": "Ի՞նչ թխենք այսօր։", "k_recipe": "Նայի՛ր բաղադրատոմսին և լցրո՛ւ թասի մեջ։", "k_flour": "ալյուր", "k_egg": "ձու", "k_milk": "կաթ", "k_sugar": "շաքարավազ", "k_butter": "կարագ", "k_choc": "շոկոլադ", "k_need_eggs": "Պետք է այսքան ձու՝", "k_wrong": "Սա պետք չէ թխվածքի համար։", "k_enough": "Բավական է, սա արդեն կա։", "k_mix": "Հիմա խառնի՛ր։ Պտտի՛ր մատդ թասի մեջ։", "k_pour": "Լցրո՛ւ կաղապարների մեջ։ Դիպի՛ր ամեն մեկին։", "k_roll": "Մատով հարթեցրո՛ւ խմորը։", "k_cut": "Ընտրի՛ր ձևը և կտրի՛ր թխվածքաբլիթները։", "k_bake": "Դի՛ր ջեռոցի մեջ։ Սեղմի՛ր ջեռոցին։", "k_wait": "Սպասենք, թխվում է։", "k_ready": "Զնգ։ Պատրաստ է։", "k_cream": "Ընտրի՛ր կրեմի գույնը և քսի՛ր։", "k_top": "Զարդարի՛ր։ Քաշի՛ր պտուղներն ու զարդերը։", "k_eat": "Համեցե՛ք։ Դիպի՛ր և կծի՛ր։", "k_yum": "Մմմ, շատ համով է։", "k_again": "Եկ նորից թխենք։", "s_circle_k": "շրջան", "k_hot": "Զգույշ, տաք է։"};
 const $ = s => document.querySelector(s);
 const rnd = n => Math.floor(Math.random()*n);
 const pick = a => a[rnd(a.length)];
@@ -1003,6 +1056,248 @@ MODES.blocks = { title:'Գունավոր խորանարդներ', icon:'🧱', b
     return () => { alive = false; clearInterval(timer); stopRep(); };
   }};
 
+/* ---------- kitchen: bake cupcakes (1), a cake (2) or cookies (3) ---------- */
+MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, sec:'play', rounds:2,
+  start(st, lv){
+    const INGR = { flour:['🌾','k_flour'], egg:['🥚','k_egg'], milk:['🥛','k_milk'], sugar:['🍬','k_sugar'], butter:['🧈','k_butter'], choc:['🍫','k_choc'] };
+    const DISTRACT = ['🥕','🧅','🐟','🥦','🌶️'];
+    const RECIPES = {
+      1: {kind:'cupcake', need:{flour:1, egg:1, milk:1, sugar:1}},
+      2: {kind:'cake',    need:{flour:1, egg:2, milk:1, sugar:1, butter:1, choc:1}},
+      3: {kind:'cookie',  need:{flour:1, egg:1, butter:1, sugar:1, choc:1}}
+    };
+    const R = RECIPES[lv], kind = R.kind;
+    const hasChoc = !!R.need.choc;
+    const RAW = hasChoc ? '#a8714a' : '#f3dca6', BAKED = hasChoc ? '#7a4a2c' : '#dc9b52';
+    const CREAMS = ['pink','white','yellow','blue','purple','green','brown','orange'];
+    const TOPS = ['🍓','🍒','🫐','⭐','💖','🍫','🌈','🕯️'];
+    let alive = true, timers = [];
+    const later = (f, ms) => { const t = setTimeout(()=>{ if (alive) f(); }, ms); timers.push(t); return t; };
+    const wrap = el('div','kitchen'); st.appendChild(wrap);
+    const C = k => COLORS.find(c=>c.k===k);
+
+    /* ---- pastry drawings ---- */
+    const N = kind === 'cupcake' ? 6 : kind === 'cookie' ? 6 : 1;
+    const items = Array.from({length:N}, () => ({fill:0, baked:false, cream:null, tops:[], shape:'circle', bites:0, cut:false}));
+    function cupcakeSVG(it){
+      const dome = it.fill > 0 ? `<path d="M16 72 Q60 ${72 - 46*it.fill} 104 72 Z" fill="${it.baked?BAKED:RAW}" stroke="#6b3e1f" stroke-width="2"/>` : '';
+      const cream = it.cream ? `<ellipse cx="60" cy="66" rx="46" ry="16" fill="${it.cream}" stroke="rgba(0,0,0,.15)" stroke-width="2"/><ellipse cx="60" cy="50" rx="34" ry="14" fill="${it.cream}" stroke="rgba(0,0,0,.15)" stroke-width="2"/><ellipse cx="60" cy="36" rx="20" ry="11" fill="${it.cream}" stroke="rgba(0,0,0,.15)" stroke-width="2"/><path d="M40 46 Q50 40 58 44" stroke="#fff" stroke-width="4" opacity=".6" fill="none" stroke-linecap="round"/>` : '';
+      const tops = it.tops.map((t,i)=>`<text x="${36+((i*24)%52)}" y="${30 - Math.floor(i/3)*8}" font-size="22" text-anchor="middle">${t}</text>`).join('');
+      return `<svg viewBox="0 0 120 140">${dome}${cream}${tops}
+        <polygon points="12,72 108,72 96,134 24,134" fill="#ff9ad5" stroke="#c2335b" stroke-width="2"/>
+        ${[24,40,56,72,88].map(x=>`<path d="M${x} 74 L${x+4} 132" stroke="#fff" stroke-width="4" opacity=".55"/>`).join('')}</svg>`;
+    }
+    function cakeSVG(it){
+      const h = 100*it.fill, top = 190 - h;
+      const body = it.fill > 0 ? `<rect x="50" y="${top}" width="200" height="${h}" rx="12" fill="${it.baked?BAKED:RAW}" stroke="#6b3e1f" stroke-width="3"/><ellipse cx="150" cy="${top}" rx="100" ry="18" fill="${it.baked?shadeHex(BAKED,1):RAW}" stroke="#6b3e1f" stroke-width="3"/>` : '';
+      const cream = it.cream && it.fill>0 ? `<ellipse cx="150" cy="${top}" rx="104" ry="22" fill="${it.cream}" stroke="rgba(0,0,0,.15)" stroke-width="2"/>${[70,100,130,160,190,220].map((x,i)=>`<path d="M${x} ${top+8} q8 ${18+(i%3)*10} 16 0" fill="${it.cream}"/>`).join('')}<path d="M80 ${top-6} Q120 ${top-16} 150 ${top-10}" stroke="#fff" stroke-width="5" opacity=".6" fill="none" stroke-linecap="round"/>` : '';
+      const tops = it.tops.map((t,i)=>`<text x="${80 + (i*37)%150}" y="${top - 4 - Math.floor(i/5)*14}" font-size="30" text-anchor="middle">${t}</text>`).join('');
+      return `<svg viewBox="0 0 300 230"><ellipse cx="150" cy="200" rx="140" ry="22" fill="#ffffff" stroke="#c9c2e0" stroke-width="3"/>
+        ${it.fill===0 ? `<rect x="46" y="80" width="208" height="112" rx="14" fill="none" stroke="#9a96b0" stroke-width="5" stroke-dasharray="10 8"/>` : ''}${body}${cream}${tops}</svg>`;
+    }
+    const SHAPE_D = {
+      circle:'M30 4 A26 26 0 1 1 29.9 4 Z',
+      heart:'M30 54 C6 38 2 20 14 10 C22 4 28 8 30 14 C32 8 38 4 46 10 C58 20 54 38 30 54 Z',
+      star:'M30 3 L37 22 L57 22 L41 34 L47 54 L30 42 L13 54 L19 34 L3 22 L23 22 Z'
+    };
+    function cookieSVG(it){
+      const d = SHAPE_D[it.shape];
+      return `<svg viewBox="0 0 60 60"><path d="${d}" fill="${it.baked?BAKED:RAW}" stroke="#6b3e1f" stroke-width="2"/>
+        ${hasChoc ? [[22,24],[36,30],[28,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#3a2010"/>`).join('') : ''}
+        ${it.cream ? `<path d="${d}" fill="${it.cream}" transform="translate(7.5 7.5) scale(.75)" opacity=".95"/>` : ''}
+        ${it.tops.map((t,i)=>`<text x="${30+(i%2?8:-8)}" y="${38-(i>1?10:0)}" font-size="14" text-anchor="middle">${t}</text>`).join('')}</svg>`;
+    }
+    function shadeHex(hex, step){ const n = parseInt(hex.slice(1),16); const f = v => Math.max(0, Math.min(255, Math.round(v + step*24))); return '#' + [n>>16,(n>>8)&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join(''); }
+    const drawItem = it => kind === 'cupcake' ? cupcakeSVG(it) : kind === 'cake' ? cakeSVG(it) : cookieSVG(it);
+
+    /* ---- generic drag: press an emoji, slide it onto a target ---- */
+    const ghost = el('div','dollcursor'); ghost.hidden = true; document.body.appendChild(ghost);
+    function draggable(btn, icon, onDrop){
+      btn.onpointerdown = e => {
+        e.preventDefault(); try{ btn.setPointerCapture(e.pointerId); }catch(_){}
+        let moved = false; const x0 = e.clientX, y0 = e.clientY;
+        btn.onpointermove = ev => { if (Math.hypot(ev.clientX-x0, ev.clientY-y0) > 8) moved = true; ghost.hidden = false; ghost.textContent = icon; ghost.style.left = ev.clientX+'px'; ghost.style.top = ev.clientY+'px'; };
+        btn.onpointerup = btn.onpointercancel = ev => {
+          btn.onpointermove = btn.onpointerup = btn.onpointercancel = null; ghost.hidden = true;
+          if (ev.type !== 'pointerup') return;
+          const target = moved ? document.elementFromPoint(ev.clientX, ev.clientY) : null;
+          onDrop(target, moved);
+        };
+      };
+    }
+
+    /* ---- step 1: ingredients into the bowl ---- */
+    function stepIngredients(){
+      wrap.innerHTML = '';
+      const card = el('div','recipe'); const bowl = el('div','bowl'); const shelf = el('div','shelf');
+      const have = {}; Object.keys(R.need).forEach(k=>have[k]=0);
+      function drawCard(){ card.innerHTML = Object.entries(R.need).map(([k,n])=>`<span class="ri${have[k]>=n?' ok':''}">${INGR[k][0].repeat(n)}${have[k]>=n?'<b>✓</b>':''}</span>`).join(''); }
+      const inBowl = el('div','inbowl'); bowl.innerHTML = '<div class="bowlbody"></div>'; bowl.appendChild(inBowl);
+      drawCard();
+      const shelfItems = shuffle([...Object.keys(R.need).map(k=>({k, e:INGR[k][0]})), ...shuffle(DISTRACT).slice(0,2).map(e=>({k:null, e}))]);
+      shelfItems.forEach(it => {
+        const b = el('button','ingr', it.e); b.setAttribute('aria-label', it.k ? PH[INGR[it.k][1]] : it.e);
+        draggable(b, it.e, (target, moved) => {
+          if (moved && !(target && bowl.contains(target))) return;           // dropped elsewhere: nothing happens
+          if (!it.k){ b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); say('k_wrong'); return; }
+          if (have[it.k] >= R.need[it.k]){ say('k_enough'); return; }
+          have[it.k]++; drawCard();
+          const drop = el('span','drop', it.e); drop.style.left = (20 + rnd(60))+'%'; inBowl.appendChild(drop);
+          say(it.k === 'egg' ? ['n'+have.egg, 'k_egg'] : INGR[it.k][1], it.k === 'egg' ? `${have.egg} ${PH.k_egg}` : null);
+          burstAt(bowl, ['✨', it.e]);
+          if (Object.keys(R.need).every(k=>have[k] >= R.need[k])) later(stepMix, 1500);
+        });
+        shelf.appendChild(b);
+      });
+      wrap.append(card, bowl, shelf);
+      say(['k_recipe']);
+    }
+
+    /* ---- step 2: mix by stirring ---- */
+    function stepMix(){
+      wrap.innerHTML = '';
+      const bowl = el('div','bowl big'); const batter = el('div','batter'); const spoon = el('div','spoon','🥄');
+      const bar = el('div','kbar'); const fill = el('div'); bar.appendChild(fill);
+      batter.style.background = `conic-gradient(${RAW}, #fff6df, ${RAW}, #e8c98a, ${RAW})`;
+      bowl.append(batter, spoon); wrap.append(bowl, bar);
+      let prog = 0, last = null, rot = 0, done = false;
+      bowl.onpointerdown = e => { e.preventDefault(); try{ bowl.setPointerCapture(e.pointerId); }catch(_){} last = [e.clientX, e.clientY]; };
+      bowl.onpointermove = e => {
+        if (!last || done) return; const d = Math.hypot(e.clientX-last[0], e.clientY-last[1]); last = [e.clientX, e.clientY];
+        const r = bowl.getBoundingClientRect(); spoon.style.left = (e.clientX - r.left)+'px'; spoon.style.top = (e.clientY - r.top)+'px';
+        prog = Math.min(1, prog + d/2600); rot += d/3; batter.style.transform = `rotate(${rot}deg)`; fill.style.width = (prog*100)+'%';
+        batter.style.filter = `saturate(${1 - prog*.4})`;
+        if (prog >= 1){ done = true; batter.style.background = RAW; burstAt(bowl, ['✨','💫']); praise(); later(stepPour, 1800); }
+      };
+      bowl.onpointerup = bowl.onpointercancel = () => { last = null; };
+      say('k_mix');
+    }
+
+    /* ---- step 3: pour (cupcakes, cake) or roll & cut (cookies) ---- */
+    function trayRow(cls){ const row = el('div','ktray '+kind+' '+(cls||'')); items.forEach((it,i)=>{ const d = el('div','kitem'); d.dataset.i = i; d.innerHTML = drawItem(it); row.appendChild(d); }); return row; }
+    function redraw(row){ [...row.children].forEach((d,i)=>{ d.innerHTML = drawItem(items[i]); }); }
+    function stepPour(){
+      if (kind === 'cookie') return stepRoll();
+      wrap.innerHTML = '';
+      const row = trayRow(kind === 'cake' ? 'single' : '');
+      wrap.appendChild(row); let poured = 0;
+      [...row.children].forEach((d,i) => {
+        d.onpointerdown = e => {
+          e.preventDefault(); const it = items[i];
+          if (kind === 'cake'){ if (it.fill >= 1) return; it.fill = Math.min(1, it.fill + 1/3); poured++; say('n'+poured, String(poured)); }
+          else { if (it.fill > 0) return; it.fill = 1; poured++; say('n'+poured, String(poured)); }
+          d.innerHTML = drawItem(it); burstAt(d, ['💧','✨']);
+          if (items.every(x=>x.fill >= 1)) later(stepBake, 1300);
+        };
+      });
+      say('k_pour');
+    }
+    function stepRoll(){
+      wrap.innerHTML = '';
+      const dough = el('div','dough'); dough.style.background = RAW; const pin = el('div','spoon','🥖');
+      wrap.append(dough); dough.appendChild(pin);
+      let flat = 0, last = null;
+      dough.onpointerdown = e => { e.preventDefault(); try{ dough.setPointerCapture(e.pointerId); }catch(_){} last = [e.clientX, e.clientY]; };
+      dough.onpointermove = e => {
+        if (!last) return; const d = Math.hypot(e.clientX-last[0], e.clientY-last[1]); last = [e.clientX, e.clientY];
+        const r = dough.getBoundingClientRect(); pin.style.left = (e.clientX-r.left)+'px'; pin.style.top = (e.clientY-r.top)+'px';
+        flat = Math.min(1, flat + d/1800); dough.style.width = (180 + flat*280)+'px'; dough.style.height = (160 - flat*40)+'px'; dough.style.borderRadius = (50 - flat*20)+'%';
+        if (flat >= 1){ dough.onpointermove = null; burstAt(dough, ['✨']); praise(); later(stepCut, 1500); }
+      };
+      dough.onpointerup = () => { last = null; };
+      say('k_roll');
+    }
+    function stepCut(){
+      wrap.innerHTML = '';
+      const dough = el('div','dough flat'); dough.style.background = RAW; const cutters = el('div','shelf'); const row = el('div','ktray');
+      let shape = 'heart', cutN = 0;
+      [['circle','s_circle'],['heart','s_heart'],['star','s_star']].forEach(([sh,key])=>{
+        const b = el('button','ingr'+(sh===shape?' on':''), `<svg viewBox="0 0 60 60" width="54" height="54"><path d="${SHAPE_D[sh]}" fill="none" stroke="#8a8fa8" stroke-width="5"/></svg>`);
+        b.setAttribute('aria-label', PH[key]);
+        b.onclick = () => { shape = sh; cutters.querySelectorAll('.ingr').forEach(x=>x.classList.toggle('on', x===b)); say(key); };
+        cutters.appendChild(b);
+      });
+      dough.onpointerdown = e => {
+        e.preventDefault(); if (cutN >= N) return;
+        const r = dough.getBoundingClientRect(); const hole = el('div','hole'); hole.innerHTML = `<svg viewBox="0 0 60 60"><path d="${SHAPE_D[shape]}" fill="#fff6e6" stroke="#6b3e1f" stroke-width="2" stroke-dasharray="4 3"/></svg>`;
+        hole.style.left = (e.clientX - r.left)+'px'; hole.style.top = (e.clientY - r.top)+'px'; dough.appendChild(hole);
+        items[cutN].shape = shape; cutN++; say('n'+cutN, String(cutN));
+        row.innerHTML = ''; items.slice(0,cutN).forEach(it=>{ const d = el('div','kitem'); d.innerHTML = drawItem(it); row.appendChild(d); });
+        if (cutN >= N) later(stepBake, 1300);
+      };
+      wrap.append(dough, cutters, row);
+      say('k_cut');
+    }
+
+    /* ---- step 4: bake ---- */
+    function stepBake(){
+      wrap.innerHTML = '';
+      const oven = el('button','oven', `<div class="ovtop"><span></span><span></span><span class="ovclock"></span></div><div class="ovdoor"><div class="ovwin"></div></div>`);
+      oven.setAttribute('aria-label','Ջեռոց');
+      const row = trayRow(kind === 'cake' ? 'single small' : 'small'); const win = oven.querySelector('.ovwin'); const clock = oven.querySelector('.ovclock');
+      wrap.append(row, oven);
+      let started = false;
+      oven.onclick = () => {
+        if (started) return; started = true;
+        row.classList.add('intoven'); later(()=>{ row.remove(); win.innerHTML = ''; const inside = trayRow(kind === 'cake' ? 'single mini' : 'mini'); win.appendChild(inside); oven.classList.add('on');
+          say('k_wait');
+          let n = 3; const tick = () => { clock.textContent = n; say('n'+n, String(n)); if (n-- > 1) later(tick, 1300); else later(done, 1400); };
+          later(tick, 1500);
+          function done(){ items.forEach(it=>{ it.baked = true; }); redraw(inside); oven.classList.remove('on'); clock.textContent = '✓'; ding(); say(['k_ready','k_hot']); burstAt(oven, ['🔔','✨','⭐']); later(stepDecorate, 2600); }
+        }, 700);
+      };
+      say('k_bake');
+    }
+    function ding(){ try{ if (!actx) return; [880, 1320].forEach((f,i)=>{ const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; g.gain.value = .12; g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + .6 + i*.15); o.connect(g); g.connect(actx.destination); o.start(actx.currentTime + i*.15); o.stop(actx.currentTime + .8 + i*.15); }); }catch(e){} }
+
+    /* ---- step 5: decorate ---- */
+    function stepDecorate(){
+      wrap.innerHTML = '';
+      const row = trayRow(kind === 'cake' ? 'single' : ''); const pal = el('div','pal'); const tops = el('div','shelf');
+      let cream = C('pink');
+      CREAMS.forEach((k,i)=>{ const c = C(k); const s = el('button','sw'+(i===0?' on':'')); s.style.background = c.hex; s.setAttribute('aria-label', PH['c_'+k]);
+        s.onclick = () => { cream = c; pal.querySelectorAll('.sw').forEach(x=>x.classList.remove('on')); s.classList.add('on'); say('c_'+k); }; pal.appendChild(s); });
+      [...row.children].forEach((d,i)=>{ d.onpointerdown = e => { e.preventDefault(); items[i].cream = cream.hex; d.innerHTML = drawItem(items[i]); burstAt(d, ['✨']); }; });
+      TOPS.forEach(t=>{ const b = el('button','ingr', t); b.setAttribute('aria-label', t);
+        draggable(b, t, (target, moved) => {
+          let d = target && target.closest ? target.closest('.kitem') : null;
+          if (!moved){ d = [...row.children].find((x,i)=>items[i].tops.length < (kind==='cake'?10:4)); }
+          if (!d || !row.contains(d)) return;
+          const it = items[+d.dataset.i]; if (it.tops.length >= (kind==='cake'?10:4)) return;
+          it.tops.push(t); d.innerHTML = drawItem(it); burstAt(d, ['✨', t]);
+        }); tops.appendChild(b); });
+      const go = el('button','big-go small','🍽️ Պատրաստ է'); go.onclick = () => { if (!items.some(it=>it.cream || it.tops.length)) { say('k_cream'); return; } stepEat(); };
+      wrap.append(row, pal, tops, go);
+      say(['k_cream','k_top']);
+    }
+
+    /* ---- step 6: eat! ---- */
+    function stepEat(){
+      wrap.innerHTML = '';
+      const row = trayRow(kind === 'cake' ? 'single' : ''); wrap.appendChild(row);
+      let eaten = 0; const maxBites = kind === 'cake' ? 6 : 2;
+      [...row.children].forEach((d,i)=>{
+        d.onpointerdown = e => {
+          e.preventDefault(); const it = items[i]; if (it.bites >= maxBites) return;
+          it.bites++; const r = d.getBoundingClientRect(); const bite = el('div','bite');
+          bite.style.left = (e.clientX - r.left)+'px'; bite.style.top = (e.clientY - r.top)+'px'; d.appendChild(bite);
+          crunch(); burst(e.clientX, e.clientY, ['🟤','✨','😋']);
+          if (it.bites >= maxBites){ d.classList.add('gone'); eaten++; }
+          if (eaten === items.length){
+            say('k_yum'); addStar(); const up = levelProgress('kitchen', true);
+            later(()=>{ const again = el('button','big-go','🔁 Եկ նորից թխենք'); again.onclick = () => openMode('kitchen'); wrap.appendChild(again);
+              if (up === 'up'){ say('levelup'); burst(innerWidth/2, innerHeight/2, ['🎂','🍪','⭐']); } }, 1600);
+          } else if (it.bites === 1 && eaten === 0 && i === 0) say('k_yum');
+        };
+      });
+      say('k_eat');
+    }
+    function crunch(){ try{ if (!actx) return; const len = .12, b = actx.createBuffer(1, actx.sampleRate*len, actx.sampleRate), ch = b.getChannelData(0); for (let i=0;i<ch.length;i++) ch[i] = (Math.random()*2-1) * (1 - i/ch.length) * .35; const s = actx.createBufferSource(); s.buffer = b; s.connect(actx.destination); s.start(); }catch(e){} }
+
+    stepIngredients();
+    return () => { alive = false; timers.forEach(clearTimeout); ghost.remove(); };
+  }};
+
 /* ---------- coloring pictures ---------- */
 const PICS = [
  {ic:'🏠', svg:`<rect class="r" x="2" y="2" width="396" height="300"/><rect class="r" x="2" y="300" width="396" height="98"/>
@@ -1177,46 +1472,77 @@ MODES.draw = { title:'Նկարենք', icon:'✏️', bg:'#ffb020', levels:false
     return () => window.removeEventListener('resize', onResize);
   }};
 
-/* ---------- doll salon: pick a tool, use it on the exact spot ---------- */
+/* ---------- doll salon: pick a doll, take a tool, use it on the exact spot ---------- */
 MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', levels:false, sec:'create',
   start(st){
-    const SKIN = '#f6d2b8';
+    const DOLLS = [
+      {nm:'Մանե',  skin:'#f6d2b8', hair:'#8a5a33', iris:'#7a4a26', style:'straight'},
+      {nm:'Լիլիթ', skin:'#e2a97f', hair:'#26232e', iris:'#3a220f', style:'pigtails'},
+      {nm:'Նարե',  skin:'#8d5a3b', hair:'#1b1530', iris:'#2b1a10', style:'curly'},
+      {nm:'Աննա',  skin:'#ffe3d1', hair:'#f2c94c', iris:'#2f7bff', style:'bun'}
+    ];
     const HX = [44,60,76,92,108,276,292,308,324,340];              // hair strand x positions
-    const S = {
-      zones: { lip:{c:'#e3a0a0',a:0}, shL:{c:null,a:0}, shR:{c:null,a:0}, blL:{c:null,a:0}, blR:{c:null,a:0} },
-      hair:'#8a5a33', len: HX.map(()=>420), outfit:0, oc:'#ff7ab8', pat:'plain', acc:{}, shoe:'#ff5d8f'
-    };
+    function fresh(d){
+      const D = DOLLS[d];
+      return { doll:d, skin:D.skin, hair:D.hair, iris:D.iris, style:D.style, len: HX.map(()=>420),
+        zones:{ lip:{c:'#e3a0a0',a:0}, shL:{c:null,a:0}, shR:{c:null,a:0}, blL:{c:null,a:0}, blR:{c:null,a:0}, nL:{c:null,a:0}, nR:{c:null,a:0} },
+        lash:0, shimmer:false, paint:[], outfit:0, oc:'#ff7ab8', pat:'plain', acc:{}, shoe:'#ff5d8f', scene:0 };
+    }
+    let S = fresh(0);
     const ZONES = {
       lip:[['lip',200,288,42,20]],
       shadow:[['shL',150,189,36,22],['shR',250,189,36,22]],
-      blush:[['blL',122,258,30,30],['blR',278,258,30,30]]
+      blush:[['blL',122,258,30,30],['blR',278,258,30,30]],
+      nails:[['nL',86,570,30,30],['nR',314,570,30,30]]
     };
+    const EYES = [[150,205,36,26],[250,205,36,26]];
     const SPOTS = { crown:[200,38,70,40], bow:[300,80,42,42], flower:[100,90,40,40], glasses:[200,205,110,42],
       earrings:[200,240,135,24], necklace:[200,384,70,26], hat:[200,48,110,44], stars:[278,262,32,32],
       unicorn:[200,60,100,50], catears:[200,70,110,50], butterfly:[306,98,40,30], glitter:[200,236,110,40] };
     const HEAD = ['crown','hat','unicorn','catears'];
     const OUTFITS = [['👗','Զգեստ'],['👕','Շապիկ'],['👸','Արքայադստեր'],['🧶','Սվիտեր'],['👖','Կոմբինեզոն'],['🧜‍♀️','Ջրահարս'],['🦸‍♀️','Հերոս']];
     const PATS = ['plain','dots','stripes','hearts','stars'];
+    const STYLES = [['straight','💁‍♀️'],['curly','🌀'],['pigtails','👧'],['bun','🍩']];
+    const FACEP = ['❤️','⭐','🦋','🌈','🌸','🌙','💎','🍓'];
     const TOOLS = [
       {id:'lip', ic:'💄', say:'t_lip', cols:['red','pink','purple','orange','brown']},
       {id:'shadow', ic:'🖌️', say:'t_shadow', cols:['blue','purple','green','pink','yellow']},
+      {id:'mascara', ic:'👁️', say:'t_mascara'},
       {id:'blush', ic:'🌸', say:'t_blush', cols:['pink','red','orange','purple']},
+      {id:'nails', ic:'💅', say:'t_nails', cols:['red','pink','purple','blue','green','yellow','orange','black']},
+      {id:'face', ic:'🎨', say:'t_face'},
+      {id:'style', ic:'💇', say:'t_style'},
       {id:'cut', ic:'✂️', say:'t_cut'},
       {id:'grow', ic:'🧴', say:'t_grow'},
       {id:'dye', ic:'🪮', say:'t_dye', cols:['brown','black','yellow','orange','pink','blue','purple','rainbow']},
       {id:'dress', ic:'👗', say:'t_dress'},
       {id:'acc', ic:'👑', say:'t_acc'},
+      {id:'wash', ic:'🚿', say:'t_wash'},
       {id:'wipe', ic:'🧽', say:'t_wipe'}
     ];
     const ACC = [['unicorn','🦄'],['crown','👑'],['catears','🐱'],['hat','🎩'],['butterfly','🦋'],['bow','🎀'],['flower','🌼'],['glasses','👓'],['earrings','💛'],['necklace','📿'],['glitter','✨'],['stars','⭐']];
-    let tool = TOOLS[0], color = C('red'), accSel = 'crown', outfitSel = 0, patSel = 'plain', uses = 0, alive = true;
+    let tool = TOOLS[0], color = C('red'), accSel = 'crown', outfitSel = 0, patSel = 'plain', styleSel = 'curly', faceSel = '❤️', uses = 0, alive = true;
     function C(k){ return k === 'rainbow' ? {k:'rainbow', hex:'rainbow'} : COLORS.find(c=>c.k===k); }
+    function shade(hex, step){
+      const n = parseInt(hex.slice(1),16); const f = v => Math.max(0, Math.min(255, Math.round(v + step*28)));
+      return '#' + [n>>16, (n>>8)&255, n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('');
+    }
+    const hairBase = () => S.hair === 'rainbow' ? '#b06ad0' : S.hair;
 
-    const box = el('div','doll'); const tray = el('div','tools dolltray'); const opts = el('div','pal dollopts');
-    const lay = el('div','dolllay'); const panel = el('div','dollpanel'); panel.append(tray, opts); lay.append(box, panel);
+    /* ----- undo: every gesture that changed something can be taken back with ↩️ ----- */
+    const history = []; let snap = null;
+    const gestureStart = () => { snap = JSON.stringify(S); };
+    const gestureEnd = () => { if (snap && snap !== JSON.stringify(S)){ history.push(snap); if (history.length > 40) history.shift(); } snap = null; };
+    function commit(fn){ gestureStart(); fn(); gestureEnd(); }
+
+    /* ----- layout ----- */
+    const box = el('div','doll'); const picker = el('div','dollpicker'); const tray = el('div','tools dolltray');
+    const actions = el('div','tools dollactions'); const opts = el('div','pal dollopts');
+    const lay = el('div','dolllay'); const panel = el('div','dollpanel'); panel.append(picker, tray, actions, opts); lay.append(box, panel);
     st.appendChild(lay);
     const cursor = el('div','dollcursor'); cursor.hidden = true; document.body.appendChild(cursor);
 
+    /* ----- drawing ----- */
     function patternDefs(){
       const c = S.oc, ink = c === '#ffffff' ? '#ff7ab8' : '#ffffff';
       const body = {
@@ -1228,73 +1554,100 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
       }[S.pat];
       return `<pattern id="dpat" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="${c}"/>${body}</pattern>`;
     }
-    // Full-body doll (viewBox 400×820). Torso 124–276 wide from y≈372, waist ≈ 500, legs to ≈ 760.
+    const SCENES = [
+      ['🛏️', () => `<rect width="400" height="820" fill="url(#sc0)"/><rect y="700" width="400" height="120" fill="#e3b98f"/><path d="M0 700 H400" stroke="#c99a6c" stroke-width="4"/>
+        <rect x="16" y="90" width="70" height="90" rx="8" fill="#bfe6ff" stroke="#fff" stroke-width="8"/>${emo('🧸',40,760,46)}${emo('🪴',360,690,52)}${emo('💡',350,80,36)}`],
+      ['🏖️', () => `<rect width="400" height="820" fill="url(#sc1)"/><rect y="560" width="400" height="140" fill="#4fc3f7"/><path d="M0 570 Q50 556 100 570 T200 570 T300 570 T400 570" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>
+        <rect y="690" width="400" height="130" fill="#f5d9a0"/>${emo('☀️',345,85,62)}${emo('🌴',38,590,96)}${emo('🐚',345,790,36)}${emo('⛵',330,560,40)}`],
+      ['🏰', () => `<rect width="400" height="820" fill="url(#sc2)"/>${[30,370].map(x=>`<rect x="${x-14}" y="120" width="28" height="700" fill="#fff" opacity=".35"/>`).join('')}
+        <rect y="720" width="400" height="100" fill="#b38cff" opacity=".5"/>${emo('💎',200,40,0)}${emo('✨',60,90,36)}${emo('✨',340,120,30)}${emo('🕯️',30,700,40)}${emo('🕯️',370,700,40)}`],
+      ['🌷', () => `<rect width="400" height="820" fill="url(#sc3)"/><rect y="640" width="400" height="180" fill="#8fdc7a"/>
+        ${emo('☁️',70,80,54)}${emo('🦋',340,160,40)}${[30,80,330,375].map((x,i)=>emo(['🌷','🌼','🌸','🌻'][i],x,780,46)).join('')}`],
+      ['🪐', () => `<rect width="400" height="820" fill="url(#sc4)"/>${STARS}${emo('🪐',330,110,72)}${emo('🚀',48,680,58)}${emo('🌙',60,90,46)}`]
+    ];
+    const STARS = Array.from({length:40}, (_,i)=>`<circle cx="${(i*97)%400}" cy="${(i*233)%820}" r="${1+(i%3)}" fill="#fff" opacity="${.4+(i%5)/10}"/>`).join('');
+    function emo(e,x,y,size){ return size ? `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle">${e}</text>` : ''; }
+    function outfitBack(){ return S.outfit === 6 ? `<path d="M132 380 L268 380 L340 730 Q200 760 60 730 Z" fill="#e63950" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/>` : ''; }
     const TOP = 'M124 374 Q200 350 276 374 L284 520 L116 520 Z';
     const PANTS = 'M120 500 L280 500 L274 762 L210 762 L200 580 L190 762 L126 762 Z';
-    function outfitBack(){ return S.outfit === 6 ? `<path d="M132 380 L268 380 L340 730 Q200 760 60 730 Z" fill="#e63950" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/>` : ''; }
     function outfitSVG(){
       const f = 'url(#dpat)', sk = 'stroke="#2b2350" stroke-width="3" stroke-linejoin="round"';
       const puff = (r) => `<ellipse cx="120" cy="392" rx="${r}" ry="${r*.8}" fill="${f}" ${sk}/><ellipse cx="280" cy="392" rx="${r}" ry="${r*.8}" fill="${f}" ${sk}/>`;
       const longSleeves = (fill) => `<path d="M128 378 Q92 396 84 470 L76 552 L108 556 L114 474 Q120 436 136 424 Z" fill="${fill}" ${sk}/><path d="M272 378 Q308 396 316 470 L324 552 L292 556 L286 474 Q280 436 264 424 Z" fill="${fill}" ${sk}/>`;
       switch (S.outfit){
         case 1: return `<path d="M118 504 L282 504 L292 604 L208 604 L200 566 L192 604 L108 604 Z" fill="#4f7fd9" ${sk}/><path d="M200 566 L200 520" stroke="#2b2350" stroke-width="2" opacity=".5"/>
-          <path d="M124 374 Q200 350 276 374 L304 408 L282 428 L280 520 L120 520 L118 428 L96 408 Z" fill="${f}" ${sk}/><path d="M168 366 Q200 392 232 366" stroke="#2b2350" stroke-width="3" fill="${SKIN}"/>`;
+          <path d="M124 374 Q200 350 276 374 L304 408 L282 428 L280 520 L120 520 L118 428 L96 408 Z" fill="${f}" ${sk}/><path d="M168 366 Q200 392 232 366" stroke="#2b2350" stroke-width="3" fill="${S.skin}"/>`;
         case 2: return `${puff(36)}<path d="M124 374 Q200 350 276 374 L282 470 Q336 600 362 772 Q200 806 38 772 Q64 600 118 470 Z" fill="${f}" ${sk}/>
           <path d="M118 470 Q200 494 282 470" stroke="#ffc531" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M44 766 Q200 800 356 766" stroke="#ffc531" stroke-width="8" fill="none" stroke-linecap="round"/>
           <path d="M150 380 Q200 410 250 380" stroke="#ffc531" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="200" cy="408" r="10" fill="#ff3d7f" stroke="#ffc531" stroke-width="3"/>`;
         case 3: return `<path d="${PANTS}" fill="#3f6fc9" ${sk}/><path d="M160 520 L162 740 M240 520 L238 740" stroke="#9fc1ff" stroke-width="2" stroke-dasharray="6 5"/>
-          ${longSleeves(f)}<path d="M124 374 Q200 350 276 374 L284 530 L116 530 Z" fill="${f}" ${sk}/><rect x="168" y="340" width="64" height="36" rx="12" fill="${f}" ${sk}/>
-          ${[0,1,2,3,4,5,6,7].map(i=>`<line x1="${126+i*21}" y1="512" x2="${126+i*21}" y2="530" stroke="#2b2350" stroke-width="2" opacity=".35"/>`).join('')}`;
+          ${longSleeves(f)}<path d="M124 374 Q200 350 276 374 L284 530 L116 530 Z" fill="${f}" ${sk}/><rect x="168" y="340" width="64" height="36" rx="12" fill="${f}" ${sk}/>`;
         case 4: return `<path d="${TOP}" fill="#ffffff" ${sk}/>${puff(22)}<path d="M128 440 L272 440 L278 762 L210 762 L200 600 L190 762 L122 762 Z" fill="${f}" ${sk}/>
-          <path d="M140 444 L150 372 M260 444 L250 372" stroke="${S.oc}" stroke-width="13" stroke-linecap="round"/><circle cx="146" cy="456" r="7" fill="#ffc531"/><circle cx="254" cy="456" r="7" fill="#ffc531"/><rect x="170" y="470" width="60" height="40" rx="8" fill="none" stroke="#2b2350" stroke-width="2" opacity=".5"/>`;
+          <path d="M140 444 L150 372 M260 444 L250 372" stroke="${S.oc}" stroke-width="13" stroke-linecap="round"/><circle cx="146" cy="456" r="7" fill="#ffc531"/><circle cx="254" cy="456" r="7" fill="#ffc531"/>`;
         case 5: return `<path d="M128 492 L272 492 Q264 640 232 742 L296 806 Q244 792 200 772 Q156 792 104 806 L168 742 Q136 640 128 492 Z" fill="${f}" ${sk}/>
           ${[0,1,2,3,4,5,6,7,8].map(r=>[0,1,2,3,4].map(c=>{ const w = 132 - r*9, x0 = 200 - w/2 + c*(w/5) + (r%2)*(w/10), y = 512 + r*26; return `<path d="M${x0.toFixed(0)} ${y} q${(w/10).toFixed(0)} 14 ${(w/5).toFixed(0)} 0" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" fill="none"/>`; }).join('')).join('')}
           <path d="M128 492 Q200 510 272 492" stroke="#ffc531" stroke-width="7" fill="none" stroke-linecap="round"/>
-          <path d="M150 384 Q168 360 186 384 Q168 412 150 384 Z M214 384 Q232 360 250 384 Q232 412 214 384 Z" fill="#ffb3c7" ${sk}/><path d="M186 384 Q200 380 214 384" stroke="#2b2350" stroke-width="3" fill="none"/>`;
+          <path d="M150 384 Q168 360 186 384 Q168 412 150 384 Z M214 384 Q232 360 250 384 Q232 412 214 384 Z" fill="#ffb3c7" ${sk}/>`;
         case 6: return `<path d="${PANTS}" fill="${f}" ${sk}/><path d="${TOP}" fill="${f}" ${sk}/>${puff(20)}<rect x="116" y="494" width="168" height="18" rx="6" fill="#ffd21f" ${sk}/>
           <polygon points="200,392 214,422 246,424 222,444 230,476 200,458 170,476 178,444 154,424 186,422" fill="#ffd21f" ${sk}/>`;
         default: return `${puff(26)}<path d="M124 374 Q200 350 276 374 L280 470 L346 662 Q200 702 54 662 L120 470 Z" fill="${f}" ${sk}/>
-          <path d="M120 470 Q200 488 280 470" stroke="#ffffff" stroke-width="9" fill="none" opacity=".85" stroke-linecap="round"/><path d="M186 478 L170 464 L170 494 Z M214 478 L230 464 L230 494 Z" fill="#ffffff" stroke="#2b2350" stroke-width="2"/><circle cx="200" cy="479" r="7" fill="#ffffff" stroke="#2b2350" stroke-width="2"/>`;
+          <path d="M120 470 Q200 488 280 470" stroke="#ffffff" stroke-width="9" fill="none" opacity=".85" stroke-linecap="round"/><circle cx="200" cy="479" r="7" fill="#ffffff" stroke="#2b2350" stroke-width="2"/>`;
       }
     }
     function bodySVG(){
-      const sk = `stroke="#c98b6b" stroke-width="2.5"`;
-      const shoes = S.outfit === 5 ? '' : `<path d="M140 760 Q138 790 176 792 Q200 792 198 772 L196 758 Z" fill="${S.shoe}" stroke="#2b2350" stroke-width="3"/><path d="M260 760 Q262 790 224 792 Q200 792 202 772 L204 758 Z" fill="${S.shoe}" stroke="#2b2350" stroke-width="3"/><path d="M144 784 Q170 790 196 784 M256 784 Q230 790 204 784" stroke="#ffffff" stroke-width="4" fill="none"/>`;
+      const line = shade(S.skin,-3), sk = `stroke="${line}" stroke-width="2.5"`;
+      const shoes = S.outfit === 5 ? '' : `<path d="M140 760 Q138 790 176 792 Q200 792 198 772 L196 758 Z" fill="${S.shoe}" stroke="#2b2350" stroke-width="3"/><path d="M260 760 Q262 790 224 792 Q200 792 202 772 L204 758 Z" fill="${S.shoe}" stroke="#2b2350" stroke-width="3"/>`;
+      const arm = (d) => `<path d="${d}" stroke="${line}" stroke-width="34" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${S.skin}" stroke-width="29" fill="none" stroke-linecap="round"/>`;
       return `<rect x="158" y="540" width="38" height="226" rx="18" fill="url(#skinG)" ${sk}/><rect x="204" y="540" width="38" height="226" rx="18" fill="url(#skinG)" ${sk}/>
-        <path d="M130 384 Q96 404 90 472 L86 556" stroke="#c98b6b" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M130 384 Q96 404 90 472 L86 556" stroke="${SKIN}" stroke-width="29" fill="none" stroke-linecap="round"/>
-        <path d="M270 384 Q304 404 310 472 L314 556" stroke="#c98b6b" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M270 384 Q304 404 310 472 L314 556" stroke="${SKIN}" stroke-width="29" fill="none" stroke-linecap="round"/>
-        <path d="${TOP}" fill="url(#skinG)"/>${shoes}`;
+        ${arm('M130 384 Q96 404 90 472 L86 556')}${arm('M270 384 Q304 404 310 472 L314 556')}<path d="${TOP}" fill="url(#skinG)"/>${shoes}`;
     }
-    const HANDS = `<circle cx="86" cy="566" r="19" fill="${SKIN}" stroke="#c98b6b" stroke-width="2.5"/><circle cx="314" cy="566" r="19" fill="${SKIN}" stroke="#c98b6b" stroke-width="2.5"/>`;
+    function handsSVG(){
+      const z = S.zones, line = shade(S.skin,-3);
+      const nails = (cx, zz) => [[-12,12],[-4,17],[4,17],[12,12]].map(([dx,dy])=>`<ellipse cx="${cx+dx}" cy="${566+dy}" rx="4" ry="6" fill="#ffd9de" stroke="${line}" stroke-width="1"/><ellipse cx="${cx+dx}" cy="${566+dy}" rx="4" ry="6" fill="${zz.c||'none'}" opacity="${zz.a}"/>`).join('');
+      return `<circle cx="86" cy="566" r="19" fill="${S.skin}" stroke="${line}" stroke-width="2.5"/><circle cx="314" cy="566" r="19" fill="${S.skin}" stroke="${line}" stroke-width="2.5"/>${nails(86,z.nL)}${nails(314,z.nR)}`;
+    }
+    function hairBackSVG(hc, hl){
+      const cap = `<path d="M44 230 Q42 40 200 36 Q358 40 356 230 Z" fill="${hc}" stroke="${hl}" stroke-width="3"/>`;
+      if (S.style === 'bun') return `<circle cx="200" cy="34" r="50" fill="${hc}" stroke="${hl}" stroke-width="3"/><path d="M168 30 Q200 10 232 30" stroke="#fff" stroke-opacity=".35" stroke-width="6" fill="none"/>
+        <path d="M70 200 Q66 60 200 56 Q334 60 330 200 Z" fill="${hc}" stroke="${hl}" stroke-width="3"/><rect x="170" y="74" width="60" height="12" rx="6" fill="#ff3d7f"/>`;
+      if (S.style === 'pigtails'){
+        const L = Math.max(...S.len.slice(0,5)), R = Math.max(...S.len.slice(5));
+        const tail = (x, len, dir) => `<path d="M${x} 160 Q${x+dir*60} ${(160+len)/2} ${x+dir*30} ${len} Q${x+dir*8} ${len+12} ${x-dir*6} ${len-24} Q${x+dir*20} ${(160+len)/2} ${x+dir*4} 170 Z" fill="${hc}" stroke="${hl}" stroke-width="3"/>`;
+        return `<path d="M70 210 Q66 50 200 46 Q334 50 330 210 Z" fill="${hc}" stroke="${hl}" stroke-width="3"/>${tail(78,L,-1)}${tail(322,R,1)}
+          <circle cx="76" cy="168" r="11" fill="#ff3d7f" stroke="#2b2350" stroke-width="2"/><circle cx="324" cy="168" r="11" fill="#ff3d7f" stroke="#2b2350" stroke-width="2"/>`;
+      }
+      if (S.style === 'curly') return cap + HX.map((x,i)=>{ let out = ''; for (let y = 160; y < S.len[i]; y += 17) out += `<circle cx="${x+11+((y/17)%2?5:-5)}" cy="${y}" r="13" fill="${hc}" stroke="${hl}" stroke-width="2"/>`; return out; }).join('');
+      return cap + HX.map((x,i)=>`<rect x="${x}" y="150" width="22" height="${S.len[i]-150}" rx="11" fill="${hc}" stroke="${hl}" stroke-width="2"/><path d="M${x+8} 170 L${x+8} ${S.len[i]-16}" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>`).join('');
+    }
     const A = id => S.acc[id] ? 1 : 0;
-    function hairTone(step){   // lighter (+) / darker (-) shade of the current hair colour
-      const hex = S.hair === 'rainbow' ? '#b06ad0' : S.hair; const n = parseInt(hex.slice(1),16);
-      const f = v => Math.max(0, Math.min(255, Math.round(v + step*28)));
-      return '#' + [n>>16, (n>>8)&255, n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('');
-    }
-    function render(){
-      const z = S.zones, hc = S.hair === 'rainbow' ? 'url(#rainbowG)' : 'url(#hairG)';
-      box.innerHTML = `<svg viewBox="0 0 400 820" aria-label="Տիկնիկ">
+    function svgDoc(withGuides){
+      const z = S.zones, hc = S.hair === 'rainbow' ? 'url(#rainbowG)' : 'url(#hairG)', hl = shade(hairBase(), -2), line = shade(S.skin,-3);
+      const lashLen = 9 + S.lash*14, lashW = 3 + S.lash*1.5;
+      const lashes = [[124,198,-10,-10],[132,192,-6,-12],[142,188,-2,-12],[154,186,2,-12],[276,198,10,-10],[268,192,6,-12],[258,188,2,-12],[246,186,-2,-12]]
+        .map(([x,y,dx,dy])=>{ const k = lashLen/15; return `M${x} ${y} L${(x+dx*k).toFixed(1)} ${(y+dy*k).toFixed(1)}`; }).join(' ');
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 820" aria-label="Տիկնիկ">
         <defs>${patternDefs()}
-          <radialGradient id="skinG" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#ffe6d5"/><stop offset=".7" stop-color="${SKIN}"/><stop offset="1" stop-color="#e9b596"/></radialGradient>
-          <linearGradient id="hairG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hairTone(1)}"/><stop offset=".55" stop-color="${hairTone(0)}"/><stop offset="1" stop-color="${hairTone(-1)}"/></linearGradient>
+          <radialGradient id="skinG" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="${shade(S.skin,1)}"/><stop offset=".7" stop-color="${S.skin}"/><stop offset="1" stop-color="${shade(S.skin,-1)}"/></radialGradient>
+          <linearGradient id="hairG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(hairBase(),1)}"/><stop offset=".55" stop-color="${hairBase()}"/><stop offset="1" stop-color="${shade(hairBase(),-1)}"/></linearGradient>
           <linearGradient id="rainbowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a7a"/><stop offset=".2" stop-color="#ff9f1c"/><stop offset=".4" stop-color="#ffd21f"/><stop offset=".6" stop-color="#3ccf9a"/><stop offset=".8" stop-color="#2f9bff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
-          <radialGradient id="irisG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#c8935e"/><stop offset=".6" stop-color="#6b4226"/><stop offset="1" stop-color="#3a220f"/></radialGradient>
-          <linearGradient id="clothShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity=".18"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+          <radialGradient id="irisG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="${shade(S.iris,2)}"/><stop offset=".6" stop-color="${S.iris}"/><stop offset="1" stop-color="${shade(S.iris,-2)}"/></radialGradient>
+          <linearGradient id="sc0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6e8"/><stop offset="1" stop-color="#e9dcff"/></linearGradient>
+          <linearGradient id="sc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e8f7ff"/></linearGradient>
+          <linearGradient id="sc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4bc4"/><stop offset="1" stop-color="#f0b6ff"/></linearGradient>
+          <linearGradient id="sc3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#fff6d6"/></linearGradient>
+          <linearGradient id="sc4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0c33"/><stop offset="1" stop-color="#3b2a7a"/></linearGradient>
           <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
           <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
         </defs>
-        <g id="hairBack">
-          <path d="M44 230 Q42 40 200 36 Q358 40 356 230 Z" fill="${hc}" stroke="${hairTone(-2)}" stroke-width="3"/>
-          ${HX.map((x,i)=>`<rect x="${x}" y="150" width="22" height="${S.len[i]-150}" rx="11" fill="${hc}" stroke="${hairTone(-2)}" stroke-width="2"/><path d="M${x+8} 170 L${x+8} ${S.len[i]-16}" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>`).join('')}
-        </g>
+        ${SCENES[S.scene][1]()}
+        ${hairBackSVG(hc, hl)}
         ${outfitBack()}${bodySVG()}
-        <rect x="176" y="296" width="48" height="76" fill="url(#skinG)"/><path d="M176 318 Q200 334 224 318" stroke="#e0a988" stroke-width="6" fill="none" opacity=".6"/>
-        <g id="outfit">${outfitSVG()}</g>${HANDS}
-        <g opacity="${A('necklace')}">${[150,170,190,210,230,250].map((x,i)=>`<circle cx="${x}" cy="${384-Math.abs(i-2.5)*-2}" r="7" fill="#fff" stroke="#c9a2ff" stroke-width="2"/>`).join('')}</g>
-        <circle cx="84" cy="212" r="20" fill="url(#skinG)" stroke="#c98b6b" stroke-width="2.5"/><circle cx="316" cy="212" r="20" fill="url(#skinG)" stroke="#c98b6b" stroke-width="2.5"/>
+        <rect x="176" y="296" width="48" height="76" fill="url(#skinG)"/>
+        <g>${outfitSVG()}</g>${handsSVG()}
+        <g opacity="${A('necklace')}">${[150,170,190,210,230,250].map((x,i)=>`<circle cx="${x}" cy="${384+Math.abs(i-2.5)*2}" r="7" fill="#fff" stroke="#c9a2ff" stroke-width="2"/>`).join('')}</g>
+        <circle cx="84" cy="212" r="20" fill="url(#skinG)" stroke="${line}" stroke-width="2.5"/><circle cx="316" cy="212" r="20" fill="url(#skinG)" stroke="${line}" stroke-width="2.5"/>
         <g opacity="${A('earrings')}"><circle cx="84" cy="244" r="10" fill="#ffc531" stroke="#c78a00" stroke-width="2"/><circle cx="316" cy="244" r="10" fill="#ffc531" stroke="#c78a00" stroke-width="2"/></g>
-        <ellipse cx="200" cy="200" rx="118" ry="138" fill="url(#skinG)" stroke="#c98b6b" stroke-width="2.5"/>
+        <ellipse cx="200" cy="200" rx="118" ry="138" fill="url(#skinG)" stroke="${line}" stroke-width="2.5"/>
         <circle cx="128" cy="258" r="24" fill="#ff9aa8" opacity=".22" filter="url(#softer)"/><circle cx="272" cy="258" r="24" fill="#ff9aa8" opacity=".22" filter="url(#softer)"/>
         <ellipse cx="150" cy="189" rx="34" ry="20" fill="${z.shL.c||'none'}" opacity="${z.shL.a*.8}" filter="url(#soft)"/><ellipse cx="250" cy="189" rx="34" ry="20" fill="${z.shR.c||'none'}" opacity="${z.shR.a*.8}" filter="url(#soft)"/>
         <g opacity="${S.shimmer?1:0}">${[[138,180],[156,176],[170,186],[232,186],[246,176],[262,180]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#fff"/>`).join('')}</g>
@@ -1304,16 +1657,17 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
           <circle cx="152" cy="207" r="6" fill="#1b1530"/><circle cx="252" cy="207" r="6" fill="#1b1530"/>
           <circle cx="157" cy="201" r="4.5" fill="#fff"/><circle cx="257" cy="201" r="4.5" fill="#fff"/><circle cx="147" cy="212" r="2" fill="#fff" opacity=".8"/><circle cx="247" cy="212" r="2" fill="#fff" opacity=".8"/>
         </g>
-        <path d="M125 205 Q150 182 175 203 M225 203 Q250 182 275 205" stroke="#2b1a10" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path d="M124 198 L114 188 M132 192 L126 180 M142 188 L140 176 M276 198 L286 188 M268 192 L274 180 M258 188 L260 176" stroke="#2b1a10" stroke-width="3" stroke-linecap="round"/>
-        <path d="M122 162 Q150 148 178 160 M222 160 Q250 148 278 162" stroke="#5b3a22" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M125 205 Q150 182 175 203 M225 203 Q250 182 275 205" stroke="#2b1a10" stroke-width="${4+S.lash*2}" fill="none" stroke-linecap="round"/>
+        <path d="${lashes}" stroke="#2b1a10" stroke-width="${lashW}" stroke-linecap="round"/>
+        <path d="M122 162 Q150 148 178 160 M222 160 Q250 148 278 162" stroke="${shade(hairBase(),-2)}" stroke-width="6" fill="none" stroke-linecap="round"/>
         <circle cx="122" cy="258" r="26" fill="${z.blL.c||'none'}" opacity="${z.blL.a*.55}" filter="url(#soft)"/><circle cx="278" cy="258" r="26" fill="${z.blR.c||'none'}" opacity="${z.blR.a*.55}" filter="url(#soft)"/>
-        <path d="M200 205 Q197 228 192 238 Q200 246 209 238" stroke="#d99c7c" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="203" cy="226" rx="3" ry="9" fill="#fff" opacity=".35"/>
-        <path d="M164 284 Q182 271 200 279 Q218 271 236 284 Q200 316 164 284 Z" fill="#e3a0a0" stroke="#2b2350" stroke-width="2.5"/>
+        <path d="M200 205 Q197 228 192 238 Q200 246 209 238" stroke="${shade(S.skin,-2)}" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M164 284 Q182 271 200 279 Q218 271 236 284 Q200 316 164 284 Z" fill="#e3a0a0" stroke="#7a2f3a" stroke-width="2"/>
         <path d="M164 284 Q182 271 200 279 Q218 271 236 284 Q200 316 164 284 Z" fill="${z.lip.c}" opacity="${z.lip.a}"/>
         <path d="M168 285 Q200 293 232 285" stroke="#7a2f3a" stroke-width="2" fill="none" opacity=".55"/>
         <ellipse cx="200" cy="298" rx="14" ry="4" fill="#fff" opacity="${.25 + z.lip.a*.3}"/>
-        <path d="M84 175 Q86 64 200 62 Q314 64 316 175 Q290 112 236 120 Q205 92 172 124 Q118 108 84 175 Z" fill="${hc}" stroke="${hairTone(-2)}" stroke-width="2.5"/>
+        ${S.paint.map(p=>`<text x="${p.x.toFixed(0)}" y="${(p.y+9).toFixed(0)}" font-size="26" text-anchor="middle" opacity=".92">${p.e}</text>`).join('')}
+        <path d="M84 175 Q86 64 200 62 Q314 64 316 175 Q290 112 236 120 Q205 92 172 124 Q118 108 84 175 Z" fill="${hc}" stroke="${hl}" stroke-width="2.5"/>
         <path d="M120 120 Q160 84 210 80" stroke="#fff" stroke-opacity=".35" stroke-width="7" fill="none" stroke-linecap="round"/>
         <g opacity="${A('stars')}"><polygon points="278,250 283,262 296,262 286,270 290,283 278,275 266,283 270,270 260,262 273,262" fill="#ffd21f" stroke="#c78a00" stroke-width="1.5"/></g>
         <g opacity="${A('glasses')}"><circle cx="150" cy="205" r="40" fill="rgba(180,220,255,.25)" stroke="#ff5d8f" stroke-width="7"/><circle cx="250" cy="205" r="40" fill="rgba(180,220,255,.25)" stroke="#ff5d8f" stroke-width="7"/><path d="M190 200 Q200 192 210 200" stroke="#ff5d8f" stroke-width="7" fill="none"/></g>
@@ -1325,30 +1679,58 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
         <g opacity="${A('butterfly')}"><ellipse cx="292" cy="96" rx="18" ry="13" fill="#8fd3ff" stroke="#2b2350" stroke-width="2" transform="rotate(-30 292 96)"/><ellipse cx="320" cy="96" rx="18" ry="13" fill="#ff9ad5" stroke="#2b2350" stroke-width="2" transform="rotate(30 320 96)"/><ellipse cx="306" cy="100" rx="4" ry="14" fill="#2b2350"/></g>
         <g opacity="${A('glitter')}">${[[110,232],[124,222],[290,232],[276,222],[118,246],[284,246],[200,150]].map(([x,y],i)=>`<path d="M${x} ${y-6} L${x+2} ${y-2} L${x+6} ${y} L${x+2} ${y+2} L${x} ${y+6} L${x-2} ${y+2} L${x-6} ${y} L${x-2} ${y-2} Z" fill="${['#ffd21f','#ff9ad5','#8fd3ff'][i%3]}"/>`).join('')}</g>
         <g opacity="${A('crown')}"><path d="M132 66 L142 14 L172 46 L200 4 L228 46 L258 14 L268 66 Z" fill="#ffc531" stroke="#c78a00" stroke-width="3"/><circle cx="200" cy="40" r="8" fill="#ff3d7f"/><circle cx="160" cy="52" r="6" fill="#2f9bff"/><circle cx="240" cy="52" r="6" fill="#3ccf9a"/></g>
-        <g id="guides">${guides()}</g>
-        <g id="fall"></g>
+        ${withGuides ? `<g id="guides">${guides()}</g><g id="fall"></g>` : ''}
       </svg>`;
     }
+    function render(){ box.innerHTML = svgDoc(true); }
     function guides(){
       const ell = (x,y,rx,ry) => `<ellipse class="guide" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
       if (ZONES[tool.id]) return ZONES[tool.id].map(([,x,y,rx,ry])=>ell(x,y,rx,ry)).join('');
+      if (tool.id === 'mascara') return EYES.map(([x,y,rx,ry])=>ell(x,y,rx,ry)).join('');
+      if (tool.id === 'face') return ell(200,215,104,112);
       if (tool.id === 'wipe') return Object.values(ZONES).flat().map(([,x,y,rx,ry])=>ell(x,y,rx,ry)).join('');
-      if (tool.id === 'cut' || tool.id === 'grow') return `<rect class="guide" x="38" y="230" width="98" height="200" rx="20"/><rect class="guide" x="268" y="230" width="98" height="200" rx="20"/>`;
-      if (tool.id === 'dye') return `<path class="guide" d="M44 230 Q42 40 200 36 Q358 40 356 230"/>`;
+      if (tool.id === 'wash') return `<rect class="guide" x="30" y="20" width="340" height="780" rx="60"/>`;
+      if (tool.id === 'cut' || tool.id === 'grow') return S.style === 'bun' ? '' : `<rect class="guide" x="26" y="230" width="110" height="210" rx="20"/><rect class="guide" x="264" y="230" width="110" height="210" rx="20"/>`;
+      if (tool.id === 'dye' || tool.id === 'style') return `<path class="guide" d="M44 230 Q42 40 200 36 Q358 40 356 230"/>`;
       if (tool.id === 'dress') return `<rect class="guide" x="56" y="360" width="288" height="440" rx="40"/>`;
       if (tool.id === 'acc'){ const [x,y,rx,ry] = SPOTS[accSel]; return ell(x,y,rx,ry); }
       return '';
     }
     const inEll = (p,x,y,rx,ry) => ((p.x-x)/rx)**2 + ((p.y-y)/ry)**2 <= 1;
-    const hairAt = p => (p.y < 230 && inEll(p,200,230,160,195) && !inEll(p,200,200,112,132)) || HX.some((x,i)=>p.x>=x-4 && p.x<=x+26 && p.y>=150 && p.y<=S.len[i]);
-    function happy(){ box.classList.remove('happy'); void box.offsetWidth; box.classList.add('happy'); uses++; }
-    function sparkleAt(p){ const r = box.getBoundingClientRect(); burst(r.left + p.x/400*r.width, r.top + p.y/820*r.height, ['✨','💖','⭐']); }
+    function hairAt(p){
+      if (p.y < 232 && inEll(p,200,230,165,200) && !inEll(p,200,200,112,132)) return true;
+      if (S.style === 'bun') return inEll(p,200,34,54,54);
+      if (S.style === 'pigtails') return (p.x < 140 && p.y > 150 && p.y < Math.max(...S.len.slice(0,5))+10) || (p.x > 260 && p.y > 150 && p.y < Math.max(...S.len.slice(5))+10);
+      return HX.some((x,i)=>p.x>=x-6 && p.x<=x+28 && p.y>=150 && p.y<=S.len[i]+8);
+    }
+    let wowN = 0;
+    function happy(){ box.classList.remove('happy'); void box.offsetWidth; box.classList.add('happy'); uses++; if (uses % 6 === 0) setTimeout(()=>alive && say('d_wow'+(1+(wowN++%3))), 900); }
+    function sparkleAt(p, items){ const r = box.getBoundingClientRect(); burst(r.left + p.x/400*r.width, r.top + p.y/820*r.height, items || ['✨','💖','⭐']); }
     function snip(){ try{ if (!actx) return; const o = actx.createOscillator(), g = actx.createGain(); o.type='square'; o.frequency.value = 900; g.gain.value = .05; g.gain.exponentialRampToValueAtTime(.001, actx.currentTime+.08); o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+.09); }catch(e){} }
-    let said = null;
+    let dragging = false, said = null, washT = 0;
+    function nudge(){ if (dragging) return; pulse(); say('here'); }
+    function pulse(){ const g = box.querySelector('#guides'); if (!g) return; g.classList.remove('pulse'); requestAnimationFrame(()=>g.classList.add('pulse')); }
+    function cutHair(p){
+      let cut = false;
+      const fall = (x, y, h) => { const piece = document.createElementNS('http://www.w3.org/2000/svg','rect');
+        piece.setAttribute('x', x); piece.setAttribute('y', y); piece.setAttribute('width', 22); piece.setAttribute('height', h); piece.setAttribute('rx', 11);
+        piece.setAttribute('fill', hairBase()); piece.setAttribute('class','fallpiece');
+        setTimeout(()=>{ const g = box.querySelector('#fall'); if (g){ g.appendChild(piece); setTimeout(()=>piece.remove(), 1100); } }, 0); };
+      if (S.style === 'bun') return false;
+      if (S.style === 'pigtails'){
+        const side = p.x < 140 ? [0,5] : p.x > 260 ? [5,10] : null; if (!side) return false;
+        const cur = Math.max(...S.len.slice(side[0], side[1]));
+        if (p.y > 232 && p.y < cur - 8){ for (let i=side[0];i<side[1];i++) S.len[i] = Math.round(p.y); fall(side[0]?300:56, p.y, cur-p.y); cut = true; }
+        return cut;
+      }
+      HX.forEach((x,i)=>{ if (p.x >= x-6 && p.x <= x+28 && p.y > 232 && p.y < S.len[i]-8){ fall(x, p.y, S.len[i]-p.y); S.len[i] = Math.round(p.y); cut = true; } });
+      return cut;
+    }
     function act(p, dist, first){
-      if (ZONES[tool.id]){
-        const z = ZONES[tool.id].find(([,x,y,rx,ry])=>inEll(p,x,y,rx,ry));
-        if (!z){ if (first) { nudge(); } return; }
+      const id = tool.id;
+      if (ZONES[id]){
+        const z = ZONES[id].find(([,x,y,rx,ry])=>inEll(p,x,y,rx,ry));
+        if (!z){ if (first) nudge(); return; }
         const zs = S.zones[z[0]];
         if (zs.c !== color.hex){ zs.c = color.hex; zs.a = Math.max(.15, zs.a*.3); }
         const before = zs.a; zs.a = Math.min(1, zs.a + dist/140 + (first?.12:0));
@@ -1356,65 +1738,75 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
         if (before < 1 && zs.a >= 1){ sparkleAt(p); happy(); if (S.zones.shL.a>=1 && S.zones.shR.a>=1) S.shimmer = true; }
         return render();
       }
-      if (tool.id === 'wipe'){
-        let hit = false; Object.values(ZONES).flat().forEach(([k,x,y,rx,ry])=>{ if (inEll(p,x,y,rx,ry)){ hit = true; const zs = S.zones[k]; zs.a = Math.max(0, zs.a - dist/90 - (first?.1:0)); } });
-        if (hit) render(); else if (first){ nudge(); }
-        return;
+      if (id === 'mascara'){
+        if (!EYES.some(([x,y,rx,ry])=>inEll(p,x,y,rx,ry))){ if (first) nudge(); return; }
+        const b = S.lash; S.lash = Math.min(1, S.lash + dist/160 + (first?.15:0)); if (b < 1 && S.lash >= 1){ sparkleAt(p); happy(); }
+        return render();
       }
-      if (tool.id === 'cut'){
-        let cut = false;
-        HX.forEach((x,i)=>{ if (p.x >= x-6 && p.x <= x+28 && p.y > 232 && p.y < S.len[i]-8){
-          const old = S.len[i]; S.len[i] = Math.round(p.y); cut = true;
-          const piece = document.createElementNS('http://www.w3.org/2000/svg','rect');
-          piece.setAttribute('x', x); piece.setAttribute('y', p.y); piece.setAttribute('width', 22); piece.setAttribute('height', old - p.y); piece.setAttribute('rx', 11);
-          piece.setAttribute('fill', S.hair); piece.setAttribute('class','fallpiece');
-          setTimeout(()=>{ const g = box.querySelector('#fall'); if (g){ g.appendChild(piece); setTimeout(()=>piece.remove(), 1100); } }, 0);
-        }});
-        if (cut){ snip(); render(); happy(); } else if (first && !hairAt(p)){ nudge(); }
-        return;
-      }
-      if (tool.id === 'grow'){
-        if (!hairAt(p) && !(p.y > 230 && (p.x < 140 || p.x > 262))){ if (first){ nudge(); } return; }
-        S.len = S.len.map(l=>Math.min(430, l + dist/2.5 + (first?6:0))); render();
-        if (S.len.every(l=>l>=430) && first) happy();
-        return;
-      }
-      if (tool.id === 'dye'){
-        if (!hairAt(p)){ if (first){ nudge(); } return; }
-        if (S.hair !== color.hex){ S.hair = color.hex; render(); sparkleAt(p); happy(); if (PH['c_'+color.k]) say('c_'+color.k); else burstAt(box,['🌈','✨']); }
-        return;
-      }
-      if (tool.id === 'dress'){
+      if (id === 'face'){
         if (!first) return;
+        if (!inEll(p,200,215,104,112) || inEll(p,150,205,30,24) || inEll(p,250,205,30,24)){ nudge(); return; }
+        S.paint.push({e:faceSel, x:p.x, y:p.y}); if (S.paint.length > 10) S.paint.shift();
+        render(); sparkleAt(p); happy(); return;
+      }
+      if (id === 'wipe' || id === 'wash'){
+        let hit = false;
+        const zonesHit = id === 'wash' ? Object.keys(S.zones) : Object.values(ZONES).flat().filter(([,x,y,rx,ry])=>inEll(p,x,y,rx,ry)).map(z=>z[0]);
+        zonesHit.forEach(k=>{ const zs = S.zones[k]; if (k==='lip'? zs.a>0 : zs.a>0){ zs.a = Math.max(0, zs.a - dist/90 - (first?.1:0)); hit = true; } });
+        if (id === 'wash' || EYES.some(([x,y,rx,ry])=>inEll(p,x,y,rx,ry))){ if (S.lash>0){ S.lash = Math.max(0, S.lash - dist/120 - (first?.1:0)); hit = true; } }
+        const n = S.paint.length; S.paint = S.paint.filter(q => id==='wash' ? Math.hypot(q.x-p.x,q.y-p.y) > 60 : Math.hypot(q.x-p.x,q.y-p.y) > 26); if (S.paint.length !== n) hit = true;
+        if (id === 'wash'){ if (S.shimmer){ S.shimmer = false; hit = true; } if (Date.now() - washT > 160){ washT = Date.now(); sparkleAt(p, ['🫧','🫧','💧']); } }
+        if (hit){ render(); const clean = Object.values(S.zones).every(z=>z.a===0) && !S.lash && !S.paint.length; if (clean && id==='wash') say('d_clean'); }
+        else if (first && id === 'wipe') nudge();
+        return;
+      }
+      if (id === 'cut'){
+        if (cutHair(p)){ snip(); render(); happy(); } else if (first && !hairAt(p)) nudge();
+        return;
+      }
+      if (id === 'grow'){
+        if (S.style === 'bun' || (!hairAt(p) && !(p.y > 230 && (p.x < 140 || p.x > 262)))){ if (first) nudge(); return; }
+        S.len = S.len.map(l=>Math.min(440, l + dist/2.5 + (first?6:0))); render();
+        return;
+      }
+      if (id === 'dye'){
+        if (!hairAt(p)){ if (first) nudge(); return; }
+        if (S.hair !== color.hex){ S.hair = color.hex; render(); sparkleAt(p); happy(); if (PH['c_'+color.k]) say('c_'+color.k); else sparkleAt(p, ['🌈','✨']); }
+        return;
+      }
+      if (!first) return;
+      if (id === 'style'){
+        if (!hairAt(p) && p.y > 240){ nudge(); return; }
+        S.style = styleSel; if (styleSel !== 'bun' && Math.max(...S.len) < 300) S.len = S.len.map(()=>380);
+        render(); sparkleAt(p, ['✨','💇','💖']); happy(); return;
+      }
+      if (id === 'dress'){
         if (p.y < 340 || p.y > 810){ nudge(); return; }
-        S.outfit = outfitSel; S.oc = color.hex; S.pat = patSel; if (outfitSel !== 5) S.shoe = pick(['#ff5d8f','#2f9bff','#ffd21f','#8b5cf6','#ffffff','#e63950']); render(); sparkleAt(p); happy(); say('c_'+color.k);
-        return;
+        S.outfit = outfitSel; S.oc = color.hex; S.pat = patSel; if (outfitSel !== 5) S.shoe = pick(['#ff5d8f','#2f9bff','#ffd21f','#8b5cf6','#ffffff','#e63950']);
+        render(); sparkleAt(p); happy(); say('c_'+color.k); return;
       }
-      if (tool.id === 'acc'){
-        if (!first) return;
+      if (id === 'acc'){
         const [x,y,rx,ry] = SPOTS[accSel];
         if (!inEll(p,x,y,rx,ry)){ nudge(); return; }
         S.acc[accSel] = !S.acc[accSel]; if (S.acc[accSel] && HEAD.includes(accSel)) HEAD.forEach(h=>{ if (h!==accSel) S.acc[h] = false; });
         render(); if (S.acc[accSel]){ sparkleAt(p); happy(); }
       }
     }
-    let dragging = false;
-    function nudge(){ if (dragging) return; pulse(); say('here'); }
-    function pulse(){ const g = box.querySelector('#guides'); if (!g) return; g.classList.remove('pulse'); void g.getBBox; requestAnimationFrame(()=>g.classList.add('pulse')); }
 
-    // pointer handling on the doll
-    let last = null, firstMove = false;
+    /* ----- touching the doll ----- */
+    let last = null;
     const svgPt = e => { const r = box.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*400, y:(e.clientY-r.top)/r.height*820}; };
-    function showCursor(e){ cursor.hidden = false; cursor.textContent = tool.id==='acc' ? (ACC.find(a=>a[0]===accSel)||[])[1] : tool.id==='dress' ? OUTFITS[outfitSel][0] : tool.ic; cursor.style.left = e.clientX+'px'; cursor.style.top = e.clientY+'px'; }
-    box.onpointerdown = e => { e.preventDefault(); try{box.setPointerCapture(e.pointerId);}catch(_){} said = null; last = svgPt(e); showCursor(e); act(last, 0, true); };
+    function cursorIcon(){ return tool.id==='acc' ? (ACC.find(a=>a[0]===accSel)||[])[1] : tool.id==='dress' ? OUTFITS[outfitSel][0] : tool.id==='face' ? faceSel : tool.id==='style' ? (STYLES.find(s=>s[0]===styleSel)||[])[1] : tool.ic; }
+    function showCursor(e){ cursor.hidden = false; cursor.textContent = cursorIcon(); cursor.style.left = e.clientX+'px'; cursor.style.top = e.clientY+'px'; }
+    box.onpointerdown = e => { e.preventDefault(); try{box.setPointerCapture(e.pointerId);}catch(_){} said = null; gestureStart(); last = svgPt(e); showCursor(e); act(last, 0, true); };
     box.onpointermove = e => { if (!last) return; showCursor(e); const p = svgPt(e); const d = Math.hypot(p.x-last.x, p.y-last.y); last = p; act(p, d, false); };
-    box.onpointerup = box.onpointercancel = () => { last = null; cursor.hidden = true; };
+    box.onpointerup = box.onpointercancel = () => { if (last) gestureEnd(); last = null; cursor.hidden = true; };
 
-    // Drag & drop: press a tool, outfit or accessory and slide it onto the doll.
-    const CONTINUOUS = ['lip','shadow','blush','cut','grow','dye','wipe'];
+    /* ----- drag & drop from the panel ----- */
+    const CONTINUOUS = ['lip','shadow','mascara','blush','nails','cut','grow','dye','wipe','wash'];
     function startDrag(e, src){
       e.preventDefault(); try{ src.setPointerCapture(e.pointerId); }catch(_){}
-      dragging = true; said = null; let dl = null;
+      dragging = true; said = null; let dl = null; gestureStart();
       const inside = ev => { const r = box.getBoundingClientRect(); return ev.clientX>=r.left && ev.clientX<=r.right && ev.clientY>=r.top && ev.clientY<=r.bottom; };
       src.onpointermove = ev => {
         showCursor(ev); src.classList.add('dragging');
@@ -1426,43 +1818,75 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
         src.onpointermove = src.onpointerup = src.onpointercancel = null; cursor.hidden = true; src.classList.remove('dragging');
         dragging = false;
         if (ev.type === 'pointerup' && inside(ev) && !CONTINUOUS.includes(tool.id)) act(svgPt(ev), 0, true);
+        gestureEnd();
       };
     }
-    // tool tray + options
+    const dragBtn = (b, pickIt) => { b.onpointerdown = e => { pickIt(); startDrag(e, b); }; b.onclick = e => { if (e.detail === 0) pickIt(); }; };
+
+    /* ----- panel: dolls, tools, actions, options ----- */
+    DOLLS.forEach((d,i)=>{
+      const b = el('button','dollface'+(i===S.doll?' on':''), `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="${d.hair}"/><circle cx="30" cy="34" r="19" fill="${d.skin}"/><circle cx="24" cy="33" r="2.6" fill="${d.iris}"/><circle cx="36" cy="33" r="2.6" fill="${d.iris}"/><path d="M25 41 Q30 45 35 41" stroke="#c2335b" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M11 30 Q14 8 30 8 Q46 8 49 30 Q40 18 30 20 Q20 18 11 30 Z" fill="${d.hair}"/></svg>`);
+      b.setAttribute('aria-label', d.nm);
+      b.onclick = () => { commit(()=>{ S.doll = i; S.skin = d.skin; S.hair = d.hair; S.iris = d.iris; S.style = d.style; }); picker.querySelectorAll('.dollface').forEach(x=>x.classList.toggle('on', x===b)); render(); burstAt(box,['💖','✨']); happy(); };
+      picker.appendChild(b);
+    });
     function showOpts(){
       opts.innerHTML = ''; opts.classList.toggle('col', tool.id === 'dress');
       const sw = (k, on) => { const c = C(k); const s = el('button','sw'+(on?' on':'')); s.style.background = k==='rainbow' ? 'conic-gradient(#ff5a7a,#ff9f1c,#ffd21f,#3ccf9a,#2f9bff,#8b5cf6,#ff5a7a)' : c.hex; s.setAttribute('aria-label', PH['c_'+k] || 'ծիածան');
         s.onclick = () => { color = c; opts.querySelectorAll('.sw').forEach(x=>x.classList.remove('on')); s.classList.add('on'); if (PH['c_'+k]) say('c_'+k); }; return s; };
+      const pickRow = (items, isOn, onPick) => items.forEach(([key, ic, label]) => { const b = el('button','tool big'+(isOn(key)?' on':''), ic); b.setAttribute('aria-label', label || key);
+        dragBtn(b, () => { onPick(key); opts.querySelectorAll('.tool.big').forEach(x=>x.classList.remove('on')); b.classList.add('on'); }); opts.appendChild(b); });
       if (tool.cols){ if (!tool.cols.includes(color.k)) color = C(tool.cols[0]); tool.cols.forEach(k=>opts.appendChild(sw(k, k===color.k))); }
+      if (tool.id === 'face') pickRow(FACEP.map(e=>[e,e]), k=>k===faceSel, k=>{ faceSel = k; });
+      if (tool.id === 'style') pickRow(STYLES.map(([k,ic])=>[k,ic]), k=>k===styleSel, k=>{ styleSel = k; });
+      if (tool.id === 'acc') pickRow(ACC.map(([k,ic])=>[k,ic]), k=>k===accSel, k=>{ accSel = k; render(); pulse(); });
       if (tool.id === 'dress'){
         const row1 = el('div','pal'); OUTFITS.forEach(([ic,nm],i)=>{ const b = el('button','tool big'+(i===outfitSel?' on':''), ic); b.setAttribute('aria-label', nm);
-          const pickIt = () => { outfitSel=i; row1.querySelectorAll('.tool').forEach(x=>x.classList.remove('on')); b.classList.add('on'); };
-          b.onpointerdown = e => { pickIt(); startDrag(e, b); }; b.onclick = e => { if (e.detail === 0) pickIt(); }; row1.appendChild(b); });
+          dragBtn(b, () => { outfitSel=i; row1.querySelectorAll('.tool').forEach(x=>x.classList.remove('on')); b.classList.add('on'); }); row1.appendChild(b); });
         const row2 = el('div','pal'); PATS.forEach(pt=>{ const b = el('button','patsw'+(pt===patSel?' on':'')); b.dataset.p = pt; b.setAttribute('aria-label', pt);
           b.onclick=()=>{ patSel=pt; row2.querySelectorAll('.patsw').forEach(x=>x.classList.remove('on')); b.classList.add('on'); }; row2.appendChild(b); });
         const dice = el('button','tool big','🎲'); dice.setAttribute('aria-label','Անակնկալ');
-        dice.onclick = () => { S.outfit = rnd(OUTFITS.length); const c = pick(COLORS); S.oc = c.hex; S.pat = pick(PATS); render(); burstAt(box,['✨','👗','💖']); happy(); say('c_'+c.k); };
+        dice.onclick = () => { const c = pick(COLORS); commit(()=>{ S.outfit = rnd(OUTFITS.length); S.oc = c.hex; S.pat = pick(PATS); }); render(); burstAt(box,['✨','👗','💖']); happy(); say('c_'+c.k); };
         row2.appendChild(dice);
         const cols = el('div','pal'); COLORS.forEach(c=>cols.appendChild(sw(c.k, c.k===color.k)));
         opts.append(row1, row2, cols);
       }
-      if (tool.id === 'acc'){
-        ACC.forEach(([id,ic])=>{ const b = el('button','tool big'+(id===accSel?' on':''), ic); b.setAttribute('aria-label', id);
-          const pickIt = () => { accSel=id; opts.querySelectorAll('.tool').forEach(x=>x.classList.remove('on')); b.classList.add('on'); render(); pulse(); };
-          b.onpointerdown = e => { pickIt(); startDrag(e, b); }; b.onclick = e => { if (e.detail === 0) pickIt(); }; opts.appendChild(b); });
-      }
     }
     TOOLS.forEach(t=>{ const b = el('button','tool big', t.ic); b.setAttribute('aria-label', PH[t.say]);
-      const pickIt = () => { if (tool !== t){ tool = t; tray.querySelectorAll('.tool').forEach(x=>x.classList.toggle('on', x===b)); showOpts(); render(); pulse(); } say(t.say); };
-      b.onpointerdown = e => { pickIt(); startDrag(e, b); }; b.onclick = e => { if (e.detail === 0) pickIt(); };
+      dragBtn(b, () => { if (tool !== t){ tool = t; tray.querySelectorAll('.tool').forEach(x=>x.classList.toggle('on', x===b)); showOpts(); render(); pulse(); } say(t.say); });
       tray.appendChild(b); if (t===tool) b.classList.add('on'); });
-    const done = el('button','tool big','✅'); done.setAttribute('aria-label','Պատրաստ է');
-    done.onclick = () => { say('doll_done'); burstAt(box, ['💖','✨','🌟','💄']); happy(); if (uses >= 4){ addStar(); levelProgress('doll'); uses = 0; } };
-    const reset = el('button','tool big','↩️'); reset.setAttribute('aria-label','Սկզբից'); reset.style.marginLeft = '18px';
-    holdBtn(reset, () => openMode('doll'));
-    tray.append(done, reset);
-    showOpts(); render(); say('p_doll');
-    return () => { alive = false; cursor.remove(); };
+
+    const undoB = el('button','tool big act','↩️'); undoB.setAttribute('aria-label','Հետ');
+    undoB.onclick = () => { if (!history.length){ undoB.classList.remove('wrong'); void undoB.offsetWidth; undoB.classList.add('wrong'); return; }
+      S = JSON.parse(history.pop()); render(); picker.querySelectorAll('.dollface').forEach((x,i)=>x.classList.toggle('on', i===S.doll)); burstAt(undoB, ['↩️','✨']); };
+    const sceneB = el('button','tool big act','🏞️'); sceneB.setAttribute('aria-label','Տեղը');
+    sceneB.onclick = () => { commit(()=>{ S.scene = (S.scene + 1) % SCENES.length; }); render(); burstAt(box, [SCENES[S.scene][0],'✨']); say('t_scene'); };
+    const photoB = el('button','tool big act','📸'); photoB.setAttribute('aria-label','Լուսանկար');
+    photoB.onclick = () => {
+      say('t_photo');
+      setTimeout(()=>{ if (!alive) return;
+        const fl = el('div','camflash'); document.body.appendChild(fl); setTimeout(()=>fl.remove(), 700);
+        const photos = store.get('doll_photos', []); photos.unshift(svgDoc(false)); store.set('doll_photos', photos.slice(0, 12));
+        happy(); addStar(); levelProgress('doll'); setTimeout(()=>alive && say('d_wow'+(1+rnd(3))), 900);
+      }, 1300);
+    };
+    const albumB = el('button','tool big act','🖼️'); albumB.setAttribute('aria-label','Ալբոմ');
+    albumB.onclick = () => {
+      const photos = store.get('doll_photos', []);
+      const m = el('div','modal'); const sh = el('div','sheet'); sh.innerHTML = `<h2>Իմ լուսանկարները</h2>`;
+      const g = el('div','photogrid');
+      if (!photos.length) g.appendChild(el('p', null, 'Դեռ լուսանկար չկա։ Սեղմի՛ր 📸'));
+      photos.forEach(svg => { const img = el('img'); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); img.alt = 'Տիկնիկ'; g.appendChild(img); });
+      const close = el('button','big-go','Լավ'); close.onclick = () => m.remove();
+      sh.append(g, close); m.appendChild(sh); document.body.appendChild(m);
+      m.onclick = e => { if (e.target === m) m.remove(); };
+    };
+    const doneB = el('button','tool big act','✅'); doneB.setAttribute('aria-label','Պատրաստ է');
+    doneB.onclick = () => { say('doll_done'); burstAt(box, ['💖','✨','🌟','💄']); happy(); if (uses >= 4){ addStar(); levelProgress('doll'); uses = 0; } };
+    actions.append(undoB, sceneB, photoB, albumB, doneB);
+
+    showOpts(); render(); say('t_pickdoll');
+    return () => { alive = false; cursor.remove(); document.querySelectorAll('body > .modal:not(#albumModal):not(#parentModal):not(#stkModal)').forEach(m=>m.remove()); };
   }};
 
 /* ---------- home ---------- */
