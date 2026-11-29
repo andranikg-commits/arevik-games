@@ -78,7 +78,11 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .hold::after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:6px solid var(--berry);opacity:0;clip-path:inset(0 100% 0 0)}
 .hold.holding::after{opacity:1;animation:fillring var(--hold,800ms) linear forwards}
 @keyframes fillring{to{clip-path:inset(0 0 0 0)}}
-.levels{display:flex;gap:8px;margin-left:auto}
+.levels{display:flex;gap:8px}
+.prog{display:flex;gap:6px;margin-left:auto;background:#fff;border-radius:999px;padding:8px 12px;box-shadow:0 4px 0 rgba(43,35,80,.12)}
+.prog span{width:30px;height:30px;border-radius:50%;background:#ece7ff;display:grid;place-items:center;font-size:20px;line-height:1}
+.prog span.on{background:#fff3c4;animation:pop .5s}
+.prog[hidden]+.levels{margin-left:auto}
 .lv{width:56px;height:56px;border-radius:18px;background:#fff;font-size:24px;font-weight:900;box-shadow:0 4px 0 rgba(43,35,80,.15)}
 .lv.on{background:var(--sun);box-shadow:0 4px 0 var(--sun2)}
 .gbubble{position:relative;z-index:2;align-self:center;margin:2px 0 6px;font-size:24px}
@@ -102,6 +106,18 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .patrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:rgba(255,255,255,.7);border-radius:30px;padding:16px 20px;font-size:68px;line-height:1;max-width:100%}
 .patrow .q{display:inline-grid;place-items:center;width:84px;height:84px;border:4px dashed var(--grape);border-radius:22px;font-size:50px;animation:glow 1.6s ease-in-out infinite}
 .patrow .q.filled{border-style:solid;font-size:68px;animation:pop .5s}
+.fsletter{font-size:110px;font-weight:900;color:var(--berry);line-height:1;background:#fff;border-radius:30px;padding:8px 36px;box-shadow:0 6px 0 rgba(43,35,80,.12)}
+.reveal b{font-weight:900}
+.tracewrap{position:relative;background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,.15);max-width:100%}
+.tracewrap canvas{position:absolute;inset:0;touch-action:none;border-radius:30px}
+.opt.grp{width:240px}
+.grpin{font-size:44px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:12px;line-height:1}
+.sortitem{font-size:140px;line-height:1;min-height:150px;transition:transform .5s,opacity .5s}
+.sortitem.drop{transform:translateY(170px) scale(.3);opacity:0}
+.bins{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+.bin{width:200px;height:170px;border-radius:30px 30px 64px 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:inset 0 -12px 0 rgba(0,0,0,.15),0 8px 0 rgba(43,35,80,.15)}
+.bin .basket{font-size:80px;line-height:1}.bin .binic{font-size:42px;line-height:1}
+.bin.wrong{animation:shake .4s}.bin.hintme{animation:glow 1s ease-in-out infinite}
 .opts.wait .opt{opacity:.3;pointer-events:none}
 .numwrap{display:flex;flex-direction:column;align-items:center;gap:4px}
 .numwrap .num{font-size:96px}
@@ -130,7 +146,10 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .bub{width:86px;height:86px;border-radius:50%;box-shadow:inset 0 -10px 14px rgba(0,0,0,.18),inset 0 10px 12px rgba(255,255,255,.65),0 6px 0 rgba(0,0,0,.12);transition:transform .12s, box-shadow .12s}
 .bub.popped{transform:scale(.92);box-shadow:inset 0 12px 18px rgba(0,0,0,.28),inset 0 -6px 10px rgba(255,255,255,.35)}
 .popcount{font-size:64px;font-weight:900;min-height:80px}
-.popshape{display:flex;gap:12px}
+.poprow{display:flex;gap:14px;justify-content:center}
+.popboard{display:flex;flex-direction:column;gap:14px}
+.bubgap{width:86px;height:86px;flex:none}
+.popdots{font-size:34px;min-height:42px}
 
 /* blocks */
 .bwrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center}
@@ -153,7 +172,7 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .pic svg{width:100%;height:100%;display:block}
 .pic .r{stroke:#2b2350;stroke-width:3;stroke-linejoin:round;transition:fill .25s}
 .thumbs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.thumb{width:76px;height:76px;border-radius:20px;background:#fff;font-size:44px;box-shadow:0 4px 0 rgba(43,35,80,.15)}
+.thumb{width:62px;height:62px;border-radius:18px;background:#fff;font-size:34px;box-shadow:0 4px 0 rgba(43,35,80,.15)}
 .thumb.on{background:var(--sun)}
 canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,.15);touch-action:none;max-width:100%}
 .tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -164,6 +183,32 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
 .eyes{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .acc{transition:opacity .25s}
+.doll{touch-action:none;cursor:crosshair}
+.doll.happy svg{animation:dollhappy .5s}
+@keyframes dollhappy{30%{transform:translateY(-8px) scale(1.02)}60%{transform:translateY(0) scale(1)}}
+.doll .guide{fill:none;stroke:#ff3d7f;stroke-width:4;stroke-dasharray:10 8;opacity:.55;pointer-events:none;animation:dash 1.2s linear infinite}
+.doll #guides.pulse .guide{animation:dash 1.2s linear infinite,guidepulse .9s ease-in-out 2}
+@keyframes dash{to{stroke-dashoffset:-36}}
+@keyframes guidepulse{50%{opacity:1;stroke-width:8}}
+.fallpiece{animation:hairfall 1.1s ease-in forwards;transform-box:fill-box;transform-origin:center}
+@keyframes hairfall{to{transform:translateY(140px) rotate(35deg);opacity:0}}
+.dollcursor{position:fixed;z-index:45;pointer-events:none;font-size:56px;line-height:1;transform:translate(-20%,-90%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.tool.big{height:68px;min-width:68px;font-size:36px}
+.dolllay{flex:1;min-height:0;width:100%;display:flex;gap:26px;align-items:center;justify-content:center}
+.dollpanel{display:flex;flex-direction:column;gap:16px;align-items:center;max-width:480px;min-width:0}
+.dollpanel .doll{flex:none}
+.dollopts{gap:10px}
+.dollopts.col{flex-direction:column;align-items:center}
+@media (orientation:landscape){ .dolllay .doll{width:min(calc((100vh - 200px) * .833), 470px);width:min(calc((100dvh - 200px) * .833), 470px)} }
+@media (orientation:portrait){ .dolllay{flex-direction:column;gap:14px} .dolllay .doll{width:min(100%, calc((100vh - 600px) * .833), 470px);width:min(100%, calc((100dvh - 600px) * .833), 470px)} .dollpanel{max-width:760px} }
+.dollopts .pal{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.dolltray{gap:8px}
+.patsw{width:58px;height:58px;border-radius:16px;border:3px solid #fff;box-shadow:0 4px 0 rgba(43,35,80,.15);background:#ff7ab8}
+.patsw.on{border-color:var(--ink);transform:scale(1.1)}
+.patsw[data-p="dots"]{background:radial-gradient(circle,#fff 28%,transparent 30%) 0 0/16px 16px,#ff7ab8}
+.patsw[data-p="stripes"]{background:repeating-linear-gradient(0deg,#fff 0 5px,#ff7ab8 5px 12px)}
+.patsw[data-p="hearts"]::before{content:"♥ ♥";color:#fff;font-size:18px}
+.patsw[data-p="stars"]::before{content:"★ ★";color:#fff;font-size:18px}
 
 /* fx */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
@@ -185,16 +230,34 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
 #parentLock{position:absolute;right:max(18px, env(safe-area-inset-right, 0px));bottom:calc(18px + env(safe-area-inset-bottom, 0px));width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:28px}
 #stkModal .sheet{max-width:420px}
 #newStk{font-size:160px;line-height:1.1;animation:pop .8s}
+.parent{max-width:900px;text-align:left}
+.parent h2{text-align:center}.parent h3{font-size:20px;margin:22px 0 10px}
+.pnote{text-align:center;opacity:.7;font-size:16px}
+.days{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:20px;border-bottom:2px solid #ece7ff}
+.days .d{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;font-size:12px;font-variant-numeric:tabular-nums}
+.days .bar{width:100%;max-width:34px;background:var(--grape);border-radius:8px 8px 2px 2px;min-height:2px}
+.days .v{font-weight:700}
+.ptable-wrap{overflow-x:auto}
+.ptable{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+.ptable th,.ptable td{padding:8px 10px;border-bottom:1px solid #ece7ff;text-align:left;white-space:nowrap}
+.ptable th{font-size:13px;opacity:.7}
+.pgrid{display:flex;flex-wrap:wrap;gap:8px}
+.pgrid .c{min-width:52px;height:52px;padding:0 6px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:900;background:#f1f0f5;color:#9a97a8}
+.pgrid .c.mid{background:#fff0c2;color:#7a5a00}.pgrid .c.good{background:#d4f5e2;color:#14663c}
+.pgrid .c small{display:block;font-size:11px;font-weight:700}
+.plegend{font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lg{display:inline-block;width:16px;height:16px;border-radius:5px;background:#f1f0f5}.lg.mid{background:#fff0c2}.lg.good{background:#d4f5e2}
+.pbtns{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:26px;flex-wrap:wrap}
 #start{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:linear-gradient(180deg,var(--sky1),var(--sky2));text-align:center;padding:20px}
 #start h1{margin:0;font-size:54px;font-weight:900;text-wrap:balance}
 #start .sun{width:200px;height:200px}
 @media (max-width:700px){
   .opt{width:140px;height:140px}.opt .em,.opt .let,.opt .num{font-size:84px}
   .bubble{font-size:20px}.sun{width:80px;height:80px}.bc{width:32px;height:32px}.bbtn{height:84px;font-size:40px}.bctrl{grid-template-columns:repeat(2,84px)}
-  .card{width:100px;height:110px}.card .fa{font-size:60px}.bub{width:58px;height:58px}
+  .card{width:100px;height:110px}.card .fa{font-size:60px}.bub,.bubgap{width:58px;height:58px}
   .tile .ic{font-size:48px}.gtitle{font-size:20px}.lv{width:46px;height:46px}.round{width:56px;height:56px}
 }
-@media (max-height:760px){ .opt{width:150px;height:150px}.opt .em,.opt .let,.opt .num{font-size:92px} .bc{width:36px;height:36px} .card{width:118px;height:124px} .bub{width:70px;height:70px} .cobj{width:80px;height:80px;font-size:60px}}
+@media (max-height:760px){ .opt{width:150px;height:150px}.opt .em,.opt .let,.opt .num{font-size:92px} .bc{width:36px;height:36px} .card{width:118px;height:124px} .bub,.bubgap{width:70px;height:70px} .cobj{width:80px;height:80px;font-size:60px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
 </style>
 
@@ -206,6 +269,7 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
       <div class="sun" id="sunHome"></div>
       <div class="bubble" id="homeBubble">Բարև, սիրելիս։ Ընտրիր խաղը։</div>
       <div class="stars">
+        <button class="pill btn" id="parentBtn" aria-label="Ծնողի էջ՝ պահիր 2 վայրկյան">👪</button>
         <button class="pill btn" id="albumBtn" aria-label="Նալեփիկներ">🎁 <span id="stkCount">0</span></button>
         <div class="pill">⭐ <span id="starCount">0</span></div>
       </div>
@@ -218,6 +282,7 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
       <button class="round" id="homeBtn" aria-label="Տուն">🏠</button>
       <button class="round sunbtn" id="againBtn" aria-label="Կրկնել"><div class="sun" id="sunBar"></div></button>
       <div class="gtitle" id="gTitle"></div>
+      <div class="prog" id="prog" hidden></div>
       <div class="levels" id="levels"></div>
       <div class="pill">⭐ <span id="starCount2">0</span></div>
     </div>
@@ -241,6 +306,22 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
   <div id="breakTime">3:00</div>
   <button id="parentLock" aria-label="Ծնողի համար՝ պահիր 3 վայրկյան">🔒</button>
 </div>
+<div class="modal" id="parentModal" hidden>
+  <div class="sheet parent">
+    <h2>Ծնողի էջ</h2>
+    <p class="pnote">Պատմությունը պահվում է միայն այս iPad-ում։</p>
+    <h3>Խաղաժամանակը վերջին 14 օրում (րոպե)</h3>
+    <div class="days" id="pDays"></div>
+    <h3>Խաղեր</h3>
+    <div class="ptable-wrap"><table class="ptable"><thead><tr><th>Խաղ</th><th>Մակարդակ</th><th>Պատասխան</th><th>Առաջին փորձից</th><th>Րոպե</th><th>Վերջին անգամ</th></tr></thead><tbody id="pModes"></tbody></table></div>
+    <h3>Տառեր</h3>
+    <p class="plegend"><span class="lg good"></span> սովորել է <span class="lg mid"></span> սովորում է <span class="lg none"></span> դեռ չի հանդիպել</p>
+    <div class="pgrid" id="pLetters"></div>
+    <h3>Գույներ և թվեր</h3>
+    <div class="pgrid" id="pOther"></div>
+    <div class="pbtns"><button class="big-go" id="parentClose">Փակել</button><button class="tool" id="parentReset">Ջնջել պատմությունը (պահիր)</button></div>
+  </div>
+</div>
 <div id="start">
   <div class="sun" id="sunStart"></div>
   <h1>Արևիկի խաղեր</h1>
@@ -248,7 +329,7 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
 </div>
 
 <script>
-const PH = {"welcome": "Բարև, սիրելիս։ Ես Արևիկն եմ։ Ընտրիր խաղը։", "p_color": "Գտի՛ր գույնը՝", "p_animal": "Որտե՞ղ է", "p_shape": "Գտի՛ր ձևը՝", "p_letter": "Գտի՛ր տառը՝", "p_count": "Եկ հաշվենք։ Մատով դիպի՛ր ամեն մեկին։", "p_memory": "Գտի՛ր նույն նկարները։", "p_pop": "Սեղմի՛ր պղպջակները և հաշվի՛ր ինձ հետ։", "p_blocks": "Լցրո՛ւ շարքը գունավոր խորանարդներով։", "p_paint": "Ընտրի՛ր գույնը և ներկի՛ր նկարը։", "p_draw": "Նկարի՛ր ինչ ուզում ես։", "p_doll": "Եկ տիկնիկին սիրունացնենք և հագցնենք։", "ok1": "Ապրե՛ս։", "ok2": "Հիանալի է։", "ok3": "Շատ լավ է։", "ok4": "Բրավո՜, ինքդ գտար։", "ok5": "Ճիշտ է։ Կեցցե՛ս։", "no1": "Փորձի՛ր նորից։", "no2": "Համարյա ստացվեց։ Մեկ էլ փորձի՛ր։", "hint": "Նայի՛ր, ահա այստեղ է՝", "star": "Դու աստղ ստացար։", "levelup": "Նոր մակարդակ։ Դու շատ լավ ես աշխատել։", "pop_done": "Բոլոր պղպջակները պայթեցրիր։ Ապրե՛ս։", "row": "Շարքը լցվեց։ Հիանալի է։", "paint_done": "Ինչ գեղեցիկ նկար է։", "doll_done": "Տիկնիկը շատ գեղեցիկ է։", "c_red": "կարմիր", "c_blue": "կապույտ", "c_yellow": "դեղին", "c_green": "կանաչ", "c_orange": "նարնջագույն", "c_purple": "մանուշակագույն", "c_pink": "վարդագույն", "c_black": "սև", "c_brown": "շագանակագույն", "c_white": "սպիտակ", "n1": "մեկ", "n2": "երկու", "n3": "երեք", "n4": "չորս", "n5": "հինգ", "n6": "վեց", "n7": "յոթ", "n8": "ութ", "n9": "ինը", "n10": "տասը", "n11": "տասնմեկ", "n12": "տասներկու", "n13": "տասներեք", "n14": "տասնչորս", "n15": "տասնհինգ", "n16": "տասնվեց", "n17": "տասնյոթ", "n18": "տասնութ", "n19": "տասնինը", "n20": "քսան", "a_cat": "կատուն", "a_dog": "շունը", "a_cow": "կովը", "a_horse": "ձին", "a_sheep": "ոչխարը", "a_pig": "խոզը", "a_hen": "հավը", "a_rabbit": "նապաստակը", "a_bear": "արջը", "a_lion": "առյուծը", "a_elephant": "փիղը", "a_fish": "ձուկը", "a_bird": "թռչունը", "a_monkey": "կապիկը", "a_frog": "գորտը", "s_circle": "շրջան", "s_square": "քառակուսի", "s_triangle": "եռանկյուն", "s_star": "աստղ", "s_heart": "սիրտ", "s_rect": "ուղղանկյուն", "L1": "Այբ։ Արև։", "L2": "Բեն։ Բադ։", "L3": "Գիմ։ Գազար։", "L4": "Դա։ Դդում։", "L5": "Եչ։ Եղնիկ։", "L6": "Զա։ Զատիկ։", "L7": "Է։ Էշ։", "L8": "Ըթ։ Ընկույզ։", "L9": "Թո։ Թիթեռ։", "L10": "Ժե։ Ժամացույց։", "L11": "Ինի։ Ինքնաթիռ։", "L12": "Լյուն։ Լուսին։", "L13": "Խե։ Խնձոր։", "L14": "Ծա։ Ծաղիկ։", "L15": "Կեն։ Կատու։", "L16": "Հո։ Հավ։", "L17": "Ձա։ Ձուկ։", "L18": "Ղատ։ Ղողանջ։", "L19": "Ճե։ Ճուտիկ։", "L20": "Մեն։ Մեղու։", "L21": "Յի։ Յոթ։", "L22": "Նու։ Նապաստակ։", "L23": "Շա։ Շուն։", "L24": "Ո։ Ոզնի։", "L25": "Չա։ Չղջիկ։", "L26": "Պե։ Պանիր։", "L27": "Ջե։ Ջուր։", "L28": "Ռա։ Ռադիո։", "L29": "Սե։ Սունկ։", "L30": "Վեվ։ Վարդ։", "L31": "Տյուն։ Տուն։", "L32": "Րե։ Գիրք։", "L33": "Ցո։ Ցուլ։", "L34": "Ու։ Ուղտ։", "L35": "Փյուր։ Փիղ։", "L36": "Քե։ Քար։", "L37": "Եվ։ Երևան։", "L38": "Օ։ Օձ։", "L39": "Ֆե։ Ֆուտբոլ։", "restart": "Եկ նորից սկսենք։", "total": "Ընդամենը՝", "count_q": "Քանի՞ հատ կա։", "p_pattern": "Ի՞նչ է հաջորդը։ Շարունակի՛ր շարքը։", "break": "Արևիկը մի քիչ հոգնեց։ Եկ հանգստանանք, ջուր խմենք և մի քիչ խաղանք դրսում։", "break_end": "Հանգստացանք։ Եկ նորից խաղանք։"};
+const PH = {"welcome": "Բարև, սիրելիս։ Ես Արևիկն եմ։ Ընտրիր խաղը։", "p_color": "Գտի՛ր գույնը՝", "p_animal": "Որտե՞ղ է", "p_shape": "Գտի՛ր ձևը՝", "p_letter": "Գտի՛ր տառը՝", "p_count": "Եկ հաշվենք։ Մատով դիպի՛ր ամեն մեկին։", "p_memory": "Գտի՛ր նույն նկարները։", "p_pop": "Սեղմի՛ր պղպջակները և հաշվի՛ր ինձ հետ։", "p_blocks": "Լցրո՛ւ շարքը գունավոր խորանարդներով։", "p_paint": "Ընտրի՛ր գույնը և ներկի՛ր նկարը։", "p_draw": "Նկարի՛ր ինչ ուզում ես։", "p_doll": "Վերցրո՛ւ գործիքը և զարդարի՛ր տիկնիկին։", "ok1": "Ապրե՛ս։", "ok2": "Հիանալի է։", "ok3": "Շատ լավ է։", "ok4": "Բրավո՜, ինքդ գտար։", "ok5": "Ճիշտ է։ Կեցցե՛ս։", "no1": "Փորձի՛ր նորից։", "no2": "Համարյա ստացվեց։ Մեկ էլ փորձի՛ր։", "hint": "Նայի՛ր, ահա այստեղ է՝", "star": "Դու աստղ ստացար։", "levelup": "Նոր մակարդակ։ Դու շատ լավ ես աշխատել։", "pop_done": "Բոլոր պղպջակները պայթեցրիր։ Ապրե՛ս։", "row": "Շարքը լցվեց։ Հիանալի է։", "paint_done": "Ինչ գեղեցիկ նկար է։", "doll_done": "Տիկնիկը շատ գեղեցիկ է։", "c_red": "կարմիր", "c_blue": "կապույտ", "c_yellow": "դեղին", "c_green": "կանաչ", "c_orange": "նարնջագույն", "c_purple": "մանուշակագույն", "c_pink": "վարդագույն", "c_black": "սև", "c_brown": "շագանակագույն", "c_white": "սպիտակ", "n1": "մեկ", "n2": "երկու", "n3": "երեք", "n4": "չորս", "n5": "հինգ", "n6": "վեց", "n7": "յոթ", "n8": "ութ", "n9": "ինը", "n10": "տասը", "n11": "տասնմեկ", "n12": "տասներկու", "n13": "տասներեք", "n14": "տասնչորս", "n15": "տասնհինգ", "n16": "տասնվեց", "n17": "տասնյոթ", "n18": "տասնութ", "n19": "տասնինը", "n20": "քսան", "a_cat": "կատուն", "a_dog": "շունը", "a_cow": "կովը", "a_horse": "ձին", "a_sheep": "ոչխարը", "a_pig": "խոզը", "a_hen": "հավը", "a_rabbit": "նապաստակը", "a_bear": "արջը", "a_lion": "առյուծը", "a_elephant": "փիղը", "a_fish": "ձուկը", "a_bird": "թռչունը", "a_monkey": "կապիկը", "a_frog": "գորտը", "s_circle": "շրջան", "s_square": "քառակուսի", "s_triangle": "եռանկյուն", "s_star": "աստղ", "s_heart": "սիրտ", "s_rect": "ուղղանկյուն", "L1": "Այբ։ Արև։", "L2": "Բեն։ Բադ։", "L3": "Գիմ։ Գազար։", "L4": "Դա։ Դդում։", "L5": "Եչ։ Եղնիկ։", "L6": "Զա։ Զատիկ։", "L7": "Է։ Էշ։", "L8": "Ըթ։ Ընկույզ։", "L9": "Թո։ Թիթեռ։", "L10": "Ժե։ Ժամացույց։", "L11": "Ինի։ Ինքնաթիռ։", "L12": "Լյուն։ Լուսին։", "L13": "Խե։ Խնձոր։", "L14": "Ծա։ Ծաղիկ։", "L15": "Կեն։ Կատու։", "L16": "Հո։ Հավ։", "L17": "Ձա։ Ձուկ։", "L18": "Ղատ։ Ղողանջ։", "L19": "Ճե։ Ճուտիկ։", "L20": "Մեն։ Մեղու։", "L21": "Յի։ Յոթ։", "L22": "Նու։ Նապաստակ։", "L23": "Շա։ Շուն։", "L24": "Ո։ Ոզնի։", "L25": "Չա։ Չղջիկ։", "L26": "Պե։ Պանիր։", "L27": "Ջե։ Ջուր։", "L28": "Ռա։ Ռադիո։", "L29": "Սե։ Սունկ։", "L30": "Վեվ։ Վարդ։", "L31": "Տյուն։ Տուն։", "L32": "Րե։ Գիրք։", "L33": "Ցո։ Ցուլ։", "L34": "Ու։ Ուղտ։", "L35": "Փյուր։ Փիղ։", "L36": "Քե։ Քար։", "L37": "Եվ։ Երևան։", "L38": "Օ։ Օձ։", "L39": "Ֆե։ Ֆուտբոլ։", "restart": "Եկ նորից սկսենք։", "total": "Ընդամենը՝", "count_q": "Քանի՞ հատ կա։", "p_pattern": "Ի՞նչ է հաջորդը։ Շարունակի՛ր շարքը։", "break": "Արևիկը մի քիչ հոգնեց։ Եկ հանգստանանք, ջուր խմենք և մի քիչ խաղանք դրսում։", "break_end": "Հանգստացանք։ Եկ նորից խաղանք։", "W1": "Արև։", "fs1": "Ո՞ր նկարն է սկսվում «ա» ձայնով։", "W2": "Բադ։", "fs2": "Ո՞ր նկարն է սկսվում «բը» ձայնով։", "W3": "Գազար։", "fs3": "Ո՞ր նկարն է սկսվում «գը» ձայնով։", "W4": "Դդում։", "fs4": "Ո՞ր նկարն է սկսվում «դը» ձայնով։", "W5": "Եղնիկ։", "fs5": "Ո՞ր նկարն է սկսվում «յե» ձայնով։", "W6": "Զատիկ։", "fs6": "Ո՞ր նկարն է սկսվում «զը» ձայնով։", "W7": "Էշ։", "fs7": "Ո՞ր նկարն է սկսվում «է» ձայնով։", "W8": "Ընկույզ։", "fs8": "Ո՞ր նկարն է սկսվում «ը» ձայնով։", "W9": "Թիթեռ։", "fs9": "Ո՞ր նկարն է սկսվում «թը» ձայնով։", "W10": "Ժամացույց։", "fs10": "Ո՞ր նկարն է սկսվում «ժը» ձայնով։", "W11": "Ինքնաթիռ։", "fs11": "Ո՞ր նկարն է սկսվում «ի» ձայնով։", "W12": "Լուսին։", "fs12": "Ո՞ր նկարն է սկսվում «լը» ձայնով։", "W13": "Խնձոր։", "fs13": "Ո՞ր նկարն է սկսվում «խը» ձայնով։", "W14": "Ծաղիկ։", "fs14": "Ո՞ր նկարն է սկսվում «ծը» ձայնով։", "W15": "Կատու։", "fs15": "Ո՞ր նկարն է սկսվում «կը» ձայնով։", "W16": "Հավ։", "fs16": "Ո՞ր նկարն է սկսվում «հը» ձայնով։", "W17": "Ձուկ։", "fs17": "Ո՞ր նկարն է սկսվում «ձը» ձայնով։", "W18": "Ղողանջ։", "fs18": "Ո՞ր նկարն է սկսվում «ղը» ձայնով։", "W19": "Ճուտիկ։", "fs19": "Ո՞ր նկարն է սկսվում «ճը» ձայնով։", "W20": "Մեղու։", "fs20": "Ո՞ր նկարն է սկսվում «մը» ձայնով։", "W21": "Յոթ։", "fs21": "Ո՞ր նկարն է սկսվում «յը» ձայնով։", "W22": "Նապաստակ։", "fs22": "Ո՞ր նկարն է սկսվում «նը» ձայնով։", "W23": "Շուն։", "fs23": "Ո՞ր նկարն է սկսվում «շը» ձայնով։", "W24": "Ոզնի։", "fs24": "Ո՞ր նկարն է սկսվում «վո» ձայնով։", "W25": "Չղջիկ։", "fs25": "Ո՞ր նկարն է սկսվում «չը» ձայնով։", "W26": "Պանիր։", "fs26": "Ո՞ր նկարն է սկսվում «պը» ձայնով։", "W27": "Ջուր։", "fs27": "Ո՞ր նկարն է սկսվում «ջը» ձայնով։", "W28": "Ռադիո։", "fs28": "Ո՞ր նկարն է սկսվում «ռը» ձայնով։", "W29": "Սունկ։", "fs29": "Ո՞ր նկարն է սկսվում «սը» ձայնով։", "W30": "Վարդ։", "fs30": "Ո՞ր նկարն է սկսվում «վը» ձայնով։", "W31": "Տուն։", "fs31": "Ո՞ր նկարն է սկսվում «տը» ձայնով։", "W32": "Գիրք։", "W33": "Ցուլ։", "fs33": "Ո՞ր նկարն է սկսվում «ցը» ձայնով։", "W34": "Ուղտ։", "fs34": "Ո՞ր նկարն է սկսվում «ու» ձայնով։", "W35": "Փիղ։", "fs35": "Ո՞ր նկարն է սկսվում «փը» ձայնով։", "W36": "Քար։", "fs36": "Ո՞ր նկարն է սկսվում «քը» ձայնով։", "W37": "Երևան։", "W38": "Օձ։", "fs38": "Ո՞ր նկարն է սկսվում «օ» ձայնով։", "W39": "Ֆուտբոլ։", "fs39": "Ո՞ր նկարն է սկսվում «ֆը» ձայնով։", "p_trace": "Մատով նկարի՛ր տառը։", "op_big": "Ցույց տո՛ւր մեծը։", "op_small": "Ցույց տո՛ւր փոքրը։", "op_many": "Որտե՞ղ են ավելի շատ։", "op_few": "Որտե՞ղ են ավելի քիչ։", "op_biggest": "Ցույց տո՛ւր ամենամեծը։", "op_smallest": "Ցույց տո՛ւր ամենափոքրը։", "p_sort": "Դի՛ր ճիշտ զամբյուղի մեջ։", "t_lip": "Ընտրի՛ր գույնը և ներկի՛ր շրթունքները։", "t_shadow": "Վրձինով ներկի՛ր աչքերի կոպերը։", "t_blush": "Ներկի՛ր այտերը։", "t_cut": "Մկրատով կտրի՛ր մազերը։", "t_grow": "Շփի՛ր մազերը, որ երկարեն։", "t_dye": "Ընտրի՛ր գույնը և դիպի՛ր մազերին։", "t_dress": "Ընտրի՛ր հագուստը և դիպի՛ր տիկնիկին։", "t_acc": "Զարդը դի՛ր իր տեղը։", "t_wipe": "Սպունգով մաքրի՛ր շպարը։", "here": "Այստեղ, գծիկներով տեղում։"};
 const $ = s => document.querySelector(s);
 const rnd = n => Math.floor(Math.random()*n);
 const pick = a => a[rnd(a.length)];
@@ -316,8 +397,9 @@ function say(keys, text){
     if (actx && buffers[k]){
       try{ const s = actx.createBufferSource(); s.buffer = buffers[k]; s.connect(actx.destination); s.onended = go; curSrc = s; s.start(0); return; }catch(e){}
     }
+    let fb = false;
     const fallback = () => {
-      if (done || my !== sayToken) return;
+      if (done || fb || my !== sayToken) return; fb = true;
       if (hyVoice && PH[k]){ try{ const u=new SpeechSynthesisUtterance(PH[k]); u.voice=hyVoice; u.lang=hyVoice.lang; u.rate=.9; u.onend=go; speechSynthesis.speak(u); return; }catch(e){} }
       setTimeout(go, 500);
     };
@@ -332,7 +414,7 @@ function shh(){ sayToken++; stopAll(); talking(false); }
 function holdBtn(b, fn, ms){
   ms = ms || 800; let t = null; b.classList.add('hold'); b.style.setProperty('--hold', ms+'ms');
   const end = () => { clearTimeout(t); b.classList.remove('holding'); };
-  b.onpointerdown = e => { e.preventDefault(); b.classList.add('holding'); t = setTimeout(()=>{ end(); fn(); }, ms); };
+  b.onpointerdown = e => { e.preventDefault(); clearTimeout(t); b.classList.add('holding'); t = setTimeout(()=>{ end(); fn(); }, ms); };
   b.onpointerup = b.onpointerleave = b.onpointercancel = end;
   b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') fn(); };
 }
@@ -413,10 +495,11 @@ function openMode(id){
     for (let i=1;i<=3;i++){
       const b = el('button','lv'+(level(id)===i?' on':''), String(i));
       b.setAttribute('aria-label','Մակարդակ '+i);
-      holdBtn(b, () => { setLevel(id,i); store.set('hist_'+id, []); openMode(id); });
+      b.onclick = () => { setLevel(id,i); store.set('prog_'+id, {n:0,g:0}); openMode(id); };
       lv.appendChild(b);
     }
   }
+  showProgress(id);
   const st = $('#stage'); st.innerHTML = ''; st.removeAttribute('style');
   cleanup = m.start(st, level(id)) || null;
 }
@@ -426,18 +509,50 @@ function goHome(){
   say('welcome');
 }
 $('#againBtn').onclick = () => { if (lastSay) say(lastSay.keys, lastSay.text); };
+/* ---------- history for the parent page (kept only on this device) ---------- */
+let STATS = store.get('stats', null) || {modes:{}, days:{}, items:{}, since: Date.now()};
+const today = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+function saveStats(){ store.set('stats', STATS); }
+function statMode(id){ return STATS.modes[id] || (STATS.modes[id] = {wins:0, answers:0, first:0, sec:0, last:0}); }
+function trackResult(id, target, first){
+  let cat = null, key = null;
+  if (id==='letters' || id==='firstsound' || id==='trace'){ cat = 'L'; key = target; }
+  else if (id==='colors'){ cat = 'C'; key = target.k; }
+  else if (id==='count'){ cat = 'N'; key = target; }
+  else if (id==='animals'){ cat = 'A'; key = target[0]; }
+  if (cat === null) return;
+  const t = STATS.items[cat] || (STATS.items[cat] = {}); const it = t[key] || (t[key] = [0,0]);
+  it[0]++; if (first) it[1]++; saveStats();
+}
+setInterval(() => {   // play time, counted in 15-second steps while a game screen is open
+  if (!playStart || document.hidden || !$('#breakScreen').hidden || !$('#start').hidden) return;
+  const d = today(); STATS.days[d] = (STATS.days[d]||0) + 15;
+  if (current){ const m = statMode(current); m.sec += 15; m.last = Date.now(); }
+  saveStats();
+}, 15000);
+
+function roundsFor(id){ return (MODES[id] && MODES[id].rounds) || 5; }
 function levelProgress(id, firstTry){
-  // Every success counts toward stars; only first-try answers move the level.
-  // Up when 7 of the last 10 were first-try; down when fewer than 4 of 10.
+  // Short stages: after N rounds (5 by default), move up if at least 60% were right on the first try.
   const key = 'wins_'+id; const w = (store.get(key,0)+1); store.set(key, w);
   if (w % 3 === 0) addStar();
+  const sm = statMode(id); sm.wins++; sm.last = Date.now();
+  if (firstTry !== undefined){ sm.answers++; if (firstTry) sm.first++; }
+  saveStats();
   if (firstTry === undefined) return false;
-  const hk = 'hist_'+id; const h = store.get(hk, []).concat(firstTry ? 1 : 0).slice(-10); store.set(hk, h);
-  if (h.length < 10) return false;
-  const good = h.reduce((a,b)=>a+b,0);
-  if (good >= 7 && level(id) < 3){ setLevel(id, level(id)+1); store.set(hk, []); return 'up'; }
-  if (good < 4 && level(id) > 1){ setLevel(id, level(id)-1); store.set(hk, []); return 'down'; }
-  return false;
+  const pk = 'prog_'+id; const pr = store.get(pk, {n:0, g:0}); pr.n++; if (firstTry) pr.g++;
+  let res = false; const R = roundsFor(id);
+  if (pr.n >= R){
+    if (pr.g >= Math.ceil(R*0.6)){ if (level(id) < 3){ setLevel(id, level(id)+1); res = 'up'; } else res = 'top'; }
+    pr.n = 0; pr.g = 0;
+  }
+  store.set(pk, pr); showProgress(id); return res;
+}
+function showProgress(id){
+  const box = $('#prog'); const m = MODES[id];
+  if (!m || !m.levels || id === 'popit'){ box.hidden = true; return; }
+  const R = roundsFor(id), n = store.get('prog_'+id, {n:0}).n; box.hidden = false;
+  box.innerHTML = Array.from({length:R}, (_,i)=>`<span class="${i<n?'on':''}">${i<n?'⭐':''}</span>`).join('');
 }
 
 /* ---------- generic quiz ---------- */
@@ -451,7 +566,7 @@ function quiz(st, cfg){
   const idleTimer = setInterval(()=>{ if (!alive || busy || !cur || document.hidden || !$('#breakScreen').hidden) return;
     idle++; if (idle === 9 || idle === 18) say(cur.ask);
     if (idle === 27){ const g = [...opts.children][cur.options.findIndex(x=>x.ok)]; if (g && !opts.classList.contains('wait')) g.classList.add('hintme'); } }, 1000);
-  st.addEventListener('pointerdown', ()=>{ idle = 0; });
+  const resetIdle = () => { idle = 0; }; st.addEventListener('pointerdown', resetIdle);
   function round(){
     if (!alive) return;
     idle = 0;
@@ -462,24 +577,24 @@ function quiz(st, cfg){
     r.options.forEach(o => {
       const b = el('button','opt '+(o.cls||''), o.html);
       if (o.bg) b.style.background = o.bg;
-      b.setAttribute('aria-label', o.label||'');
+      b.setAttribute('aria-label', o.label||''); if (o.ok) b.dataset.ok = '1';
       const choose = () => {
         if (busy) return;
         if (o.ok){
           busy = true; b.classList.add('right'); burstAt(b);
           if (r.onRight) r.onRight(reveal);
-          const up = levelProgress(cfg.id, misses === 0);
+          const up = levelProgress(cfg.id, misses === 0); trackResult(cfg.id, r.target, misses === 0);
           praise(r.rightSay);
           setTimeout(()=>{ if(!alive) return;
             if (up === 'up'){ say('levelup'); burst(innerWidth/2, innerHeight/2); setTimeout(()=>alive&&openMode(cfg.id), 2600); }
-            else if (up === 'down'){ openMode(cfg.id); }
+            else if (up === 'top'){ burst(innerWidth/2, innerHeight/2, ['🏆','⭐','🌟','🎉']); round(); }
             else round(); }, 2600);
         } else {
           misses++; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
           if (misses >= 2){
             const good = [...opts.children][r.options.findIndex(x=>x.ok)];
             good.classList.add('hintme'); say(['hint'].concat(r.ask.slice(1)));
-          } else say(misses===1?'no1':'no2');
+          } else say([o.tapSay, misses===1?'no1':'no2'].filter(Boolean));
         }
       };
       // pointerup tolerates a little finger drift; click (detail 0) keeps keyboard use working
@@ -490,20 +605,31 @@ function quiz(st, cfg){
     say(r.ask);
   }
   round();
-  return () => { alive = false; clearInterval(idleTimer); };
+  return () => { alive = false; clearInterval(idleTimer); st.removeEventListener('pointerdown', resetIdle); };
 }
 function nOpts(lv){ return [0,2,3,4][lv]; }
-function choose(pool, n, prev){
-  let target; do { target = pick(pool); } while (pool.length>1 && target===prev);
-  const others = shuffle(pool.filter(x=>x!==target)).slice(0, n-1);
-  return {target, list: shuffle([target, ...others])};
+// "Bag" picking: go through the whole pool in random order before anything repeats.
+const BAGS = {};
+function fromBag(key, pool){
+  let b = BAGS[key];
+  if (!b || !b.left.length || b.size !== pool.length){
+    const last = b && b.last; const left = shuffle(pool);
+    if (left.length > 1 && left[0] === last) left.push(left.shift());
+    b = BAGS[key] = {left, last, size: pool.length};
+  }
+  const v = b.left.shift(); b.last = v; return v;
+}
+function choose(pool, n, key, bad){
+  const target = fromBag(key, pool); let list, tries = 0;
+  do { list = shuffle([target, ...shuffle(pool.filter(x=>x!==target)).slice(0, n-1)]); } while (bad && bad(list) && ++tries < 40);
+  return {target, list};
 }
 
 MODES.colors = { title:'Գույներ', icon:'🎨', bg:'#ff5d8f', levels:true, sec:'learn',
   start(st, lv){
     const pool = COLORS.slice(0, [0,5,8,10][lv]);
     return quiz(st, {id:'colors', make(prev){
-      const {target, list} = choose(pool, nOpts(lv), prev);
+      const {target, list} = choose(pool, nOpts(lv), current+lv);
       return { target, ask:['p_color','c_'+target.k],
         options: list.map(c=>({ok:c===target, cls:'blob', bg:c.hex, label:PH['c_'+c.k]})),
         rightSay:['c_'+target.k] };
@@ -513,7 +639,7 @@ MODES.animals = { title:'Կենդանիներ', icon:'🐶', bg:'#ff9f1c', level
   start(st, lv){
     const pool = ANIMALS.slice(0, [0,6,10,15][lv]);
     return quiz(st, {id:'animals', make(prev){
-      const {target, list} = choose(pool, nOpts(lv), prev);
+      const {target, list} = choose(pool, nOpts(lv), current+lv);
       return { target, ask:['p_animal','a_'+target[0]],
         options: list.map(a=>({ok:a===target, html:`<span class="em">${a[1]}</span>`, label:PH['a_'+a[0]]})),
         rightSay:['a_'+target[0]] };
@@ -523,7 +649,7 @@ MODES.shapes = { title:'Ձևեր', icon:'🔺', bg:'#2f9bff', levels:true, sec:'
   start(st, lv){
     const pool = [['circle','square','triangle'],['circle','square','triangle','star','heart'],Object.keys(SHAPES)][lv-1];
     return quiz(st, {id:'shapes', make(prev){
-      const {target, list} = choose(pool, Math.min(nOpts(lv), pool.length), prev);
+      const {target, list} = choose(pool, Math.min(nOpts(lv), pool.length), current+lv);
       const cols = shuffle(COLORS.slice(0,7));
       return { target, ask:['p_shape','s_'+target],
         options: list.map((s,i)=>({ok:s===target, html:`<svg viewBox="0 0 100 100" width="140" height="140" fill="${cols[i].hex}" stroke="#2b2350" stroke-width="3">${SHAPES[s]}</svg>`, label:PH['s_'+s]})),
@@ -534,9 +660,7 @@ MODES.letters = { title:'Տառեր', icon:'Ա', bg:'#8b5cf6', levels:true, sec:
   start(st, lv){
     const pool = LETTER_ORDER.slice(0, [0,12,24,39][lv]);
     return quiz(st, {id:'letters', make(prev){
-      let target, list;
-      do { ({target, list} = choose(pool, nOpts(lv), prev)); }
-      while (CONFUSABLE.some(([a,b])=>list.includes(a)&&list.includes(b)));
+      const {target, list} = choose(pool, nOpts(lv), current+lv, l=>CONFUSABLE.some(([a,b])=>l.includes(a)&&l.includes(b)));
       return { target, ask:['p_letter','L'+(target+1)],
         options: list.map((i,j)=>({ok:i===target, html:`<span class="let" style="color:${LETTER_TINT[(i+j)%LETTER_TINT.length]}${LETTERS[i].length>2?';font-size:78px':''}">${LETTERS[i]}</span>`, label:LETTERS[i]})),
         onRight(rv){ rv.innerHTML = `<span class="big">${LETTER_EMOJI[target]}</span><span>${PH['L'+(target+1)].split('։')[1]||''}</span>`; },
@@ -547,8 +671,8 @@ MODES.count = { title:'Հաշվենք', icon:'🔢', bg:'#3ccf9a', levels:true, 
   start(st, lv){
     const max = [0,3,5,10][lv];
     return quiz(st, {id:'count', make(prev){
-      let n; do { n = 1+rnd(max); } while (n===prev && max>1);
-      const em = pick(COUNT_EMOJI);
+      const n = fromBag('count'+lv, Array.from({length:max},(_,i)=>i+1));
+      const em = fromBag('countem', COUNT_EMOJI);
       const box = el('div','countbox'); let tapped = 0;
       for (let i=0;i<n;i++){
         const o = el('button','cobj', em); o.setAttribute('aria-label', em);
@@ -570,7 +694,7 @@ MODES.pattern = { title:'Շարքեր', icon:'🍎🍌', bg:'#e0457b', levels:tr
     const ITEMS = ['🍎','🍌','🍇','⭐','🌙','🐱','🐶','🌸','🚗','🎈','🐟','🍓'];
     const PAT = [null, [[0,1]], [[0,0,1],[0,1,1],[0,1]], [[0,1,2],[0,0,1],[0,1,1],[0,1,2,1]]];
     return quiz(st, {id:'pattern', make(prev){
-      const p = pick(PAT[lv]); const k = Math.max(...p)+1;
+      const p = fromBag('pattern'+lv, PAT[lv]); const k = Math.max(...p)+1;
       const its = shuffle(ITEMS).slice(0, Math.max(k, nOpts(lv)));
       const shown = p.length*2 + rnd(p.length);
       const seq = Array.from({length:shown}, (_,i)=>its[p[i%p.length]]);
@@ -582,8 +706,137 @@ MODES.pattern = { title:'Շարքեր', icon:'🍎🍌', bg:'#e0457b', levels:tr
     }});
   }};
 
+/* ---------- first sound ---------- */
+// Letters whose sounds a 4-year-old may confuse never appear together (Բ/Պ/Փ, Գ/Կ/Ք, Դ/Թ/Տ, Ծ/Ձ/Ց, Ճ/Չ/Ջ, Ե/Է/Յ, Ո/Վ/Օ, Խ/Ղ, Ը/Ի)
+const SOUND_GROUP = {};
+[[1,25,34],[2,14,35],[3,8,30],[13,16,32],[18,24,26],[4,6,20],[23,29,37],[12,17],[7,10]].forEach((g,i)=>g.forEach(x=>SOUND_GROUP[x]=i));
+const sg = i => (i in SOUND_GROUP) ? SOUND_GROUP[i] : 'x'+i;
+const firstChars = i => LETTERS[i] === 'Ուու' ? 2 : 1;
+MODES.firstsound = { title:'Առաջին ձայնը', icon:'👂', bg:'#14a37f', levels:true, sec:'learn',
+  start(st, lv){
+    const has = i => !!PH['fs'+(i+1)];
+    const pool = LETTER_ORDER.slice(0,[0,12,24,39][lv]).filter(has);
+    const all = LETTER_ORDER.filter(has);
+    return quiz(st, {id:'firstsound', make(prev){
+      const t = fromBag('firstsound'+lv, pool);
+      const opts = [t];
+      for (const o of shuffle(all)){ if (opts.length >= nOpts(lv)) break; if (opts.every(x=>sg(x)!==sg(o))) opts.push(o); }
+      const big = el('div','fsletter', LETTERS[t].slice(0, firstChars(t)));
+      return { target:t, top:big, ask:['fs'+(t+1)],
+        options: shuffle(opts).map(i=>({ok:i===t, html:`<span class="em">${LETTER_EMOJI[i]}</span>`, label:PH['W'+(i+1)].replace('։',''), tapSay:'W'+(i+1)})),
+        onRight(rv){ const w = PH['W'+(t+1)].replace('։',''); const n = firstChars(t);
+          rv.innerHTML = `<span class="big">${LETTER_EMOJI[t]}</span><span><b style="color:var(--berry)">${w.slice(0,n)}</b>${w.slice(n)}</span>`; },
+        rightSay:['W'+(t+1)] };
+    }});
+  }};
+
+/* ---------- letter tracing ---------- */
+MODES.trace = { title:'Գծենք տառը', icon:'✍️', bg:'#5b6cff', levels:true, sec:'learn', rounds:4,
+  start(st, lv){
+    const order = shuffle(LETTER_ORDER.slice(0,[0,12,24,39][lv]).filter(i=>i!==36));
+    const wrap = el('div','tracewrap'); const guide = el('canvas'); const ink = el('canvas'); wrap.append(guide, ink);
+    const tools = el('div','tools'); const clr = el('button','tool','🧽'); const nxt = el('button','tool','➡️');
+    clr.setAttribute('aria-label','Ջնջել'); nxt.setAttribute('aria-label','Հաջորդ տառը');
+    tools.append(clr, nxt); st.append(wrap, tools);
+    const gctx = guide.getContext('2d'), ictx = ink.getContext('2d'); const dpr = Math.min(2, window.devicePixelRatio||1);
+    let S = 0, idx = 0, cur = 0, maskPts = [], done = false, alive = true, hue = rnd(360), nextT = null;
+    const lasts = new Map();
+    function size(){
+      S = Math.round(Math.max(240, Math.min(st.clientWidth-20, st.clientHeight-120, 560)));
+      [guide, ink].forEach(c=>{ c.width = S*dpr; c.height = S*dpr; c.style.width = c.style.height = S+'px'; });
+      wrap.style.width = wrap.style.height = S+'px';
+    }
+    function load(){
+      if (!alive) return; clearTimeout(nextT); done = false; cur = order[idx % order.length]; size();
+      const ch = LETTERS[cur].slice(0, firstChars(cur));
+      gctx.setTransform(dpr,0,0,dpr,0,0); gctx.clearRect(0,0,S,S);
+      gctx.font = `900 ${ch.length>1 ? S*0.5 : S*0.72}px "Noto Sans Armenian", sans-serif`; gctx.textAlign = 'center'; gctx.textBaseline = 'middle';
+      gctx.fillStyle = '#ece7ff'; gctx.fillText(ch, S/2, S*0.53);
+      const img = gctx.getImageData(0,0,guide.width,guide.height).data; maskPts = [];
+      const step = Math.round(7*dpr);
+      for (let y=0;y<guide.height;y+=step) for (let x=0;x<guide.width;x+=step) if (img[(y*guide.width+x)*4+3] > 128) maskPts.push([x,y]);
+      gctx.setLineDash([12,10]); gctx.lineWidth = 3; gctx.strokeStyle = '#8b5cf6'; gctx.strokeText(ch, S/2, S*0.53); gctx.setLineDash([]);
+      clearInk(); hue = (hue + 70) % 360;
+      say(['p_trace','L'+(cur+1)]);
+    }
+    function clearInk(){ ictx.setTransform(1,0,0,1,0,0); ictx.clearRect(0,0,ink.width,ink.height); ictx.setTransform(dpr,0,0,dpr,0,0); ictx.lineCap='round'; ictx.lineJoin='round'; }
+    function check(){
+      if (done || !maskPts.length) return;
+      const d = ictx.getImageData(0,0,ink.width,ink.height).data; let hit = 0;
+      for (const [x,y] of maskPts) if (d[(y*ink.width+x)*4+3] > 0) hit++;
+      if (hit / maskPts.length > 0.6){
+        done = true; burstAt(wrap, ['⭐','✨','🌟']); praise(['L'+(cur+1)]); const up = levelProgress('trace', true); trackResult('trace', cur, true);
+        nextT = setTimeout(()=>{ if (!alive) return; if (up === 'up'){ say('levelup'); setTimeout(()=>alive&&openMode('trace'), 2400); } else { idx++; load(); } }, 3400);
+      }
+    }
+    const pos = e => { const r = ink.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
+    function stroke(a,b){ ictx.strokeStyle = `hsl(${hue} 85% 55%)`; ictx.lineWidth = S*0.085; ictx.beginPath(); ictx.moveTo(a[0],a[1]); ictx.lineTo(b[0]+.01,b[1]); ictx.stroke(); }
+    ink.onpointerdown = e => { e.preventDefault(); if (done) return; try{ink.setPointerCapture(e.pointerId);}catch(_){} const p = pos(e); lasts.set(e.pointerId,p); stroke(p,p); };
+    ink.onpointermove = e => { const l = lasts.get(e.pointerId); if (!l) return; const p = pos(e); stroke(l,p); lasts.set(e.pointerId,p); };
+    ink.onpointerup = ink.onpointercancel = e => { lasts.delete(e.pointerId); check(); };
+    clr.onclick = clearInk; nxt.onclick = () => { idx++; load(); };
+    const ready = (document.fonts && document.fonts.load) ? Promise.race([document.fonts.load('900 100px "Noto Sans Armenian"'), new Promise(r=>setTimeout(r,1500))]) : Promise.resolve();
+    ready.then(()=>requestAnimationFrame(load));
+    return () => { alive = false; };
+  }};
+
+/* ---------- big & small, many & few ---------- */
+MODES.opposites = { title:'Մեծ ու փոքր', icon:'🐘', bg:'#ff6b4a', levels:true, sec:'learn',
+  start(st, lv){
+    const EM = ['🍎','🐻','⭐','🎈','🐟','🌸','🚗','🐱','🍓','🐥','🐘','🧸'];
+    const kinds = lv===1 ? ['big','small'] : lv===2 ? ['big','small','many','few'] : ['biggest','smallest','many','few'];
+    return quiz(st, {id:'opposites', make(prev){
+      const k = fromBag('opp'+lv, kinds);
+      const e = fromBag('oppem', EM);
+      if (k==='many' || k==='few'){
+        const a = 1+rnd(3), b = a+2+rnd(3), want = k==='many' ? b : a;
+        return { target:k, ask:['op_'+k], options: shuffle([a,b]).map(n=>({ok:n===want, cls:'grp', html:`<span class="grpin">${Array(n).fill(e).join('')}</span>`, label:String(n)})) };
+      }
+      const sizes = (k==='big'||k==='small') ? [56,140] : [48,96,148];
+      const want = (k==='big'||k==='biggest') ? Math.max(...sizes) : Math.min(...sizes);
+      return { target:k, ask:['op_'+k], options: shuffle(sizes).map(z=>({ok:z===want, html:`<span style="font-size:${z}px;line-height:1">${e}</span>`, label:''})) };
+    }});
+  }};
+
+/* ---------- sorting into baskets ---------- */
+MODES.sort = { title:'Տեսակավորենք', icon:'🧺', bg:'#b8742f', levels:true, sec:'learn',
+  start(st, lv){
+    const BY_COLOR = {red:['🍎','🍓','🍒','🌹','🍅','🚒'], yellow:['🍌','🌻','🐥','⭐','🍋','🧀'], green:['🥒','🐸','🥦','🍏','🌲','🦖'], blue:['🫐','🐳','💙','🧢','🐬','🦋']};
+    const CATS = [{ic:'🐾', items:['🐶','🐱','🐰','🐻','🐸','🐘']},{ic:'🍎', items:['🍌','🍇','🍓','🍐','🍒','🍉']},{ic:'🚗', items:['🚌','🚀','✈️','🚲','🚂','🚕']}];
+    const bins = lv===3 ? CATS.map(c=>({ic:c.ic, items:c.items, bg:'#ffffff'}))
+      : shuffle(Object.keys(BY_COLOR)).slice(0, lv===1?2:3).map(k=>({k, items:BY_COLOR[k], bg:COLORS.find(c=>c.k===k).hex}));
+    const item = el('div','sortitem'); const row = el('div','bins'); st.append(item, row);
+    let curBin = null, misses = 0, busy = false, alive = true, lastItem = ''; const sortKey = 'sort'+Date.now();
+    bins.forEach(b => {
+      const btn = el('button','bin', `<span class="basket">🧺</span>${b.ic?`<span class="binic">${b.ic}</span>`:''}`);
+      btn.style.background = b.bg; btn.setAttribute('aria-label', b.k ? PH['c_'+b.k] : b.ic); b.node = btn;
+      const choose = () => {
+        if (busy) return;
+        if (b === curBin){
+          busy = true; item.classList.add('drop'); burstAt(btn);
+          const up = levelProgress('sort', misses===0); praise(b.k ? ['c_'+b.k] : null);
+          setTimeout(()=>{ if (!alive) return;
+            if (up==='up'){ say('levelup'); burst(innerWidth/2, innerHeight/2); setTimeout(()=>alive&&openMode('sort'), 2400); }
+            else next(); }, 1800);
+        } else {
+          misses++; btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong');
+          if (misses >= 2){ curBin.node.classList.add('hintme'); say(curBin.k ? ['hint','c_'+curBin.k] : 'hint'); } else say('no1');
+        }
+      };
+      btn.onpointerup = e => { e.preventDefault(); choose(); }; btn.onclick = e => { if (e.detail === 0) choose(); };
+      row.appendChild(btn);
+    });
+    function next(){
+      busy = false; misses = 0; bins.forEach(b=>b.node.classList.remove('hintme'));
+      curBin = fromBag(sortKey, bins); const it = fromBag(sortKey+bins.indexOf(curBin), curBin.items); lastItem = it;
+      item.classList.remove('drop'); item.textContent = it; say('p_sort');
+    }
+    next();
+    return () => { alive = false; };
+  }};
+
 /* ---------- memory ---------- */
-MODES.memory = { title:'Զույգեր', icon:'🃏', bg:'#0fb5ae', levels:true, sec:'learn',
+MODES.memory = { title:'Զույգեր', icon:'🃏', bg:'#0fb5ae', levels:true, sec:'learn', rounds:2,
   start(st, lv){
     const pairs = [0,3,4,6][lv];
     const deck = shuffle(shuffle(ANIMALS).slice(0,pairs).flatMap(a=>[a,a]));
@@ -614,37 +867,64 @@ MODES.memory = { title:'Զույգեր', icon:'🃏', bg:'#0fb5ae', levels:true,
 
 /* ---------- pop-it ---------- */
 MODES.popit = { title:'Pop-it', icon:'🫧', bg:'#ff7ab8', levels:true, sec:'play',
+  // Each level has several board shapes; after 2 finished boards she moves up a level, so it never repeats for long.
   start(st, lv){
-    const rows = [0,2,3,4][lv], cols = 5, total = rows*cols;
-    const rainbow = ['#ff5a5a','#ff9f1c','#ffd21f','#3ccf9a','#2f9bff','#8b5cf6'];
-    const cnt = el('div','popcount','0'); const board = el('div','popboard');
-    board.style.gridTemplateColumns = `repeat(${cols}, auto)`;
-    st.append(cnt, board);
-    let popped = 0, alive = true;
+    const SHAPES = {
+      1: [['XXXXX','XXXXX'], ['X','XX','XXX','XXXX'], ['XXX','XXXX','XXX']],
+      2: [['XXXXX','XXXXX','XXXXX'], ['X','XX','XXX','XXXX','XXXXX'], ['X','XXX','XXXXX','XXX','X']],
+      3: [['.XX.XX.','XXXXXXX','.XXXXX.','..XXX..','...X...'], ['XXXXX','XXXXX','XXXXX','XXXXX'], ['XXX','XXXXX','XXXXXXX','XXXXX']]
+    };
+    const BOARD_BG = ['#ffd6e8','#d4ecff','#d9f7e8','#fff0c2','#eadcff'];
+    const PALETTES = [
+      ['#ff5a5a','#ff9f1c','#ffd21f','#3ccf9a','#2f9bff','#8b5cf6','#ff7ab8'],
+      ['#ff7ab8','#c056e0','#8b5cf6','#2f9bff','#0fb5ae','#3ccf9a','#ffd21f'],
+      ['#2f9bff','#0fb5ae','#3ccf9a','#ffd21f','#ff9f1c','#ff5a5a','#ff7ab8']
+    ];
+    let level = lv, boardsDone = 0, lastShape = -1, alive = true, popped = 0, total = 0;
+    const cnt = el('div','popcount','0'); const board = el('div','popboard'); const dots = el('div','popdots');
+    st.append(cnt, board, dots);
     function build(){
-      board.innerHTML = ''; popped = 0; cnt.textContent = '0';
-      const shift = rnd(6);
-      for (let r=0;r<rows;r++) for (let c=0;c<cols;c++){
-        const b = el('button','bub'); b.style.background = rainbow[(r+shift)%6]; b.setAttribute('aria-label','Պղպջակ');
-        b.onpointerdown = (e) => {
-          e.preventDefault();
-          if (b.classList.contains('popped')) return;
-          b.classList.add('popped'); popped++; cnt.textContent = popped; say('n'+popped, String(popped));
-          if (navigator.vibrate) try{navigator.vibrate(15);}catch(_){}
-          if (popped === total){
-            setTimeout(()=>{ if(!alive) return; say('pop_done'); burstAt(board,['🫧','💖','⭐']); addStar(); levelProgress('popit');
-              board.classList.add('flip'); setTimeout(()=>{ if(alive){ board.classList.remove('flip'); build(); } }, 1400); }, 700);
-          }
-        };
-        board.appendChild(b);
-      }
+      const list = SHAPES[level]; let si; do { si = rnd(list.length); } while (list.length > 1 && si === lastShape); lastShape = si;
+      const shape = list[si]; const pal = pick(PALETTES);
+      board.innerHTML = ''; board.style.background = pick(BOARD_BG); popped = 0; total = 0; cnt.textContent = '0';
+      dots.textContent = boardsDone ? '⭐'.repeat(boardsDone) : '';
+      shape.forEach((row, r) => {
+        const rowEl = el('div','poprow');
+        [...row].forEach(ch => {
+          if (ch !== 'X'){ rowEl.appendChild(el('span','bubgap')); return; }
+          total++;
+          const b = el('button','bub'); b.style.background = pal[r % pal.length]; b.setAttribute('aria-label','Պղպջակ');
+          b.onpointerdown = e => {
+            e.preventDefault();
+            if (b.classList.contains('popped') || !alive) return;
+            b.classList.add('popped'); popped++; cnt.textContent = popped; say('n'+popped, String(popped));
+            if (popped === total) finish();
+          };
+          rowEl.appendChild(b);
+        });
+        board.appendChild(rowEl);
+      });
+    }
+    function finish(){
+      setTimeout(()=>{ if (!alive) return;
+        boardsDone++; addStar(); levelProgress('popit');
+        burstAt(board, ['🫧','💖','⭐']);
+        if (boardsDone >= 2 && level < 3){
+          level++; setLevel('popit', level); boardsDone = 0; say('levelup');
+          setTimeout(()=>{ if (alive) openMode('popit'); }, 2600);
+          return;
+        }
+        if (boardsDone >= 2) boardsDone = 0;   // at the top level keep cycling new shapes
+        say('pop_done'); board.classList.add('flip');
+        setTimeout(()=>{ if (!alive) return; board.classList.remove('flip'); build(); }, 1500);
+      }, 600);
     }
     build(); say('p_pop');
     return () => { alive = false; };
   }};
 
 /* ---------- falling blocks ---------- */
-MODES.blocks = { title:'Գունավոր խորանարդներ', icon:'🧱', bg:'#2f7bff', levels:true, sec:'play',
+MODES.blocks = { title:'Գունավոր խորանարդներ', icon:'🧱', bg:'#2f7bff', levels:true, sec:'play', rounds:3,
   start(st, lv){
     const W = lv===1 ? 5 : 7, H = 11;
     const SETS = [null,
@@ -671,17 +951,20 @@ MODES.blocks = { title:'Գունավոր խորանարդներ', icon:'🧱', b
       const w = Math.max(...shape.map(p=>p[0]))+1; const ox = Math.floor((W-w)/2);
       piece = {cells: shape.map(([x,y])=>[x+ox,y]), col};
       if (!fits(piece.cells)){ // board full: clear gently
-        for (const r of grid) r.fill(null); say('restart');
-      }
-      if (lv===1) say('c_'+col.k);
+        for (const r of grid) r.fill(null); say(lv===1 ? ['restart','c_'+col.k] : 'restart');
+      } else if (lv===1) say('c_'+col.k);
       draw();
     }
     function fits(cs){ return cs.every(([x,y])=>x>=0&&x<W&&y<H&&(y<0||!grid[y][x])); }
     function move(dx,dy){ if(!piece) return false; const n = piece.cells.map(([x,y])=>[x+dx,y+dy]); if (fits(n)){ piece.cells=n; draw(); return true;} return false; }
-    function rotate(){ if(!piece) return; const [px,py] = piece.cells[1]||piece.cells[0];
-      const n = piece.cells.map(([x,y])=>[px-(y-py), py+(x-px)]);
+    function rotate(){ if(!piece) return;
+      const xs = piece.cells.map(c=>c[0]), ys = piece.cells.map(c=>c[1]);
+      if (piece.cells.length === 4 && new Set(xs).size === 2 && new Set(ys).size === 2) return; // square
+      const [px,py] = piece.cells[1]||piece.cells[0];
+      let n = piece.cells.map(([x,y])=>[px-(y-py), py+(x-px)]);
+      const dy = Math.max(...ys) - Math.max(...n.map(c=>c[1])); n = n.map(([x,y])=>[x, y+dy]); // keep the bottom where it was
       for (const k of [0,-1,1,-2,2]){ const m = n.map(([x,y])=>[x+k,y]); if (fits(m)){ piece.cells=m; draw(); return; } } }
-    function drop(){ while(move(0,1)); land(); }
+    function drop(){ if (!piece) return; while(move(0,1)); land(); }
     function land(){
       piece.cells.forEach(([x,y])=>{ if(y>=0) grid[y][x]=piece.col.hex; });
       piece = null;
@@ -693,7 +976,9 @@ MODES.blocks = { title:'Գունավոր խորանարդներ', icon:'🧱', b
           full.forEach(i=>{ grid.splice(i,1); grid.unshift(Array(W).fill(null)); });
           cells.forEach(c=>c.classList.remove('flash'));
           rowsDone += full.length; score.textContent = '⭐ '+rowsDone; say('row'); burstAt(g);
-          addStar(); levelProgress('blocks'); spawn(); }, 380);
+          addStar(); const up = levelProgress('blocks', true);
+          if (up === 'up'){ clearInterval(timer); say('levelup'); burst(innerWidth/2, innerHeight/2); setTimeout(()=>alive&&openMode('blocks'), 2600); return; }
+          spawn(); }, 380);
       } else spawn();
     }
     function tick(){ if (!piece) return; if (!move(0,1)) land(); }
@@ -784,7 +1069,30 @@ const PICS = [
    <path d="M196 105 Q180 70 160 62 M224 105 Q240 70 260 62" stroke="#2b2350" stroke-width="4" fill="none" stroke-linecap="round"/>
    <circle class="r" cx="210" cy="125" r="40"/><circle class="r" cx="210" cy="225" r="95"/>
    <path d="M210 132 L210 318" stroke="#2b2350" stroke-width="4"/>
-   <circle class="r" cx="168" cy="190" r="18"/><circle class="r" cx="252" cy="190" r="18"/><circle class="r" cx="160" cy="255" r="16"/><circle class="r" cx="260" cy="255" r="16"/><circle class="r" cx="185" cy="295" r="12"/><circle class="r" cx="235" cy="295" r="12"/>`}
+   <circle class="r" cx="168" cy="190" r="18"/><circle class="r" cx="252" cy="190" r="18"/><circle class="r" cx="160" cy="255" r="16"/><circle class="r" cx="260" cy="255" r="16"/><circle class="r" cx="185" cy="295" r="12"/><circle class="r" cx="235" cy="295" r="12"/>`},
+ {ic:'🦄', svg:`<rect class="r" x="2" y="2" width="396" height="320"/><rect class="r" x="2" y="320" width="396" height="78"/>
+   <polygon class="r" points="60,60 66,76 84,76 70,86 75,103 60,93 45,103 50,86 36,76 54,76"/><polygon class="r" points="350,250 355,262 368,262 358,270 362,283 350,275 338,283 342,270 332,262 345,262"/>
+   <circle class="r" cx="150" cy="120" r="32"/><circle class="r" cx="132" cy="172" r="34"/><circle class="r" cx="126" cy="228" r="32"/><circle class="r" cx="138" cy="280" r="30"/>
+   <path class="r" d="M150 340 Q140 210 200 118 Q262 96 304 146 Q336 196 304 214 Q274 226 252 204 Q238 266 262 340 Z"/>
+   <polygon class="r" points="198,118 210,74 228,114"/><polygon class="r" points="236,104 252,30 262,108"/>
+   <circle class="r" cx="292" cy="196" r="8"/><circle cx="258" cy="152" r="8" fill="#2b2350"/>`},
+ {ic:'🏰', svg:`<rect class="r" x="2" y="2" width="396" height="330"/><rect class="r" x="2" y="330" width="396" height="68"/>
+   <rect class="r" x="60" y="140" width="62" height="200"/><rect class="r" x="278" y="140" width="62" height="200"/>
+   <polygon class="r" points="50,142 91,62 132,142"/><polygon class="r" points="268,142 309,62 350,142"/>
+   <polygon class="r" points="91,62 91,34 116,44"/><polygon class="r" points="309,62 309,34 334,44"/>
+   <rect class="r" x="118" y="190" width="164" height="150"/><rect class="r" x="162" y="112" width="76" height="80"/>
+   <polygon class="r" points="152,114 200,40 248,114"/><polygon class="r" points="200,40 200,14 224,24"/>
+   <path class="r" d="M176 340 L176 282 Q200 250 224 282 L224 340 Z"/>
+   <rect class="r" x="80" y="180" width="22" height="34" rx="10"/><rect class="r" x="298" y="180" width="22" height="34" rx="10"/><circle class="r" cx="200" cy="150" r="16"/>
+   <circle class="r" cx="140" cy="230" r="12"/><circle class="r" cx="260" cy="230" r="12"/><circle class="r" cx="350" cy="50" r="24"/>`},
+ {ic:'🦖', svg:`<rect class="r" x="2" y="2" width="396" height="320"/><rect class="r" x="2" y="320" width="396" height="78"/>
+   <circle class="r" cx="70" cy="70" r="34"/>
+   <polygon class="r" points="150,236 168,198 186,230"/><polygon class="r" points="186,218 206,180 224,212"/><polygon class="r" points="224,206 244,170 262,204"/>
+   <rect class="r" x="160" y="290" width="34" height="70" rx="10"/><rect class="r" x="246" y="290" width="34" height="70" rx="10"/>
+   <path class="r" d="M30 300 Q110 286 150 236 Q196 196 262 202 Q306 212 312 262 Q316 302 280 318 L150 318 Q86 318 30 300 Z"/>
+   <path class="r" d="M262 210 Q268 122 300 92 Q344 70 366 100 Q372 128 334 134 Q310 138 306 214 Z"/>
+   <ellipse class="r" cx="226" cy="286" rx="58" ry="22"/><circle cx="342" cy="100" r="6" fill="#2b2350"/>
+   <path d="M336 124 Q350 128 362 120" stroke="#2b2350" stroke-width="3" fill="none"/>`}
 ];
 function palette(onPick, list, startIdx){
   const p = el('div','pal'); let cur = list[startIdx||0];
@@ -857,73 +1165,241 @@ MODES.draw = { title:'Նկարենք', icon:'✏️', bg:'#ffb020', levels:false
     return () => window.removeEventListener('resize', onResize);
   }};
 
-/* ---------- doll makeup ---------- */
-MODES.doll = { title:'Տիկնիկի շպար', icon:'💄', bg:'#c056e0', levels:false, sec:'create',
+/* ---------- doll salon: pick a tool, use it on the exact spot ---------- */
+MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', levels:false, sec:'create',
   start(st){
-    const box = el('div','doll');
-    box.innerHTML = `<svg viewBox="0 0 400 480" aria-label="Տիկնիկ">
-      <path id="hairBack" d="M48 215 Q45 40 200 38 Q355 40 352 215 L358 420 Q310 446 272 402 L128 402 Q90 446 42 420 Z" fill="#8a5a33" stroke="#2b2350" stroke-width="3"/>
-      <path id="dress" d="M80 480 Q92 368 200 358 Q308 368 320 480 Z" fill="#ff7ab8" stroke="#2b2350" stroke-width="3"/>
-      <g id="necklace" class="acc" opacity="0">${[150,170,190,210,230,250].map((x,i)=>`<circle cx="${x}" cy="${372+Math.abs(2.5-i)*-3+8}" r="7" fill="#fff" stroke="#c9a2ff" stroke-width="2"/>`).join('')}</g>
-      <rect x="176" y="300" width="48" height="66" fill="#f6d2b8" class="skin"/>
-      <circle cx="84" cy="212" r="20" fill="#f6d2b8" stroke="#2b2350" stroke-width="3" class="skin"/><circle cx="316" cy="212" r="20" fill="#f6d2b8" stroke="#2b2350" stroke-width="3" class="skin"/>
-      <g id="earrings" class="acc" opacity="0"><circle cx="84" cy="244" r="10" fill="#ffc531" stroke="#c78a00" stroke-width="2"/><circle cx="316" cy="244" r="10" fill="#ffc531" stroke="#c78a00" stroke-width="2"/></g>
-      <ellipse cx="200" cy="200" rx="118" ry="138" fill="#f6d2b8" stroke="#2b2350" stroke-width="3" class="skin"/>
-      <ellipse id="shL" cx="150" cy="190" rx="34" ry="22" fill="#8b4cf0" opacity="0"/><ellipse id="shR" cx="250" cy="190" rx="34" ry="22" fill="#8b4cf0" opacity="0"/>
-      <g class="eyes">
-        <ellipse cx="150" cy="205" rx="25" ry="19" fill="#fff" stroke="#2b2350" stroke-width="3"/><ellipse cx="250" cy="205" rx="25" ry="19" fill="#fff" stroke="#2b2350" stroke-width="3"/>
-        <circle id="irisL" cx="152" cy="207" r="13" fill="#6b4226"/><circle id="irisR" cx="252" cy="207" r="13" fill="#6b4226"/>
-        <circle cx="152" cy="207" r="6" fill="#1b1530"/><circle cx="252" cy="207" r="6" fill="#1b1530"/>
-        <circle cx="157" cy="202" r="4" fill="#fff"/><circle cx="257" cy="202" r="4" fill="#fff"/>
-      </g>
-      <path d="M124 196 L116 186 M134 189 L130 178 M146 186 L145 175 M276 196 L284 186 M266 189 L270 178 M254 186 L255 175" stroke="#2b2350" stroke-width="3" stroke-linecap="round"/>
-      <path d="M122 166 Q150 152 178 164 M222 164 Q250 152 278 166" stroke="#5b3a22" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <circle id="blL" cx="124" cy="256" r="24" fill="#ff7ab8" opacity="0"/><circle id="blR" cx="276" cy="256" r="24" fill="#ff7ab8" opacity="0"/>
-      <path d="M194 236 Q200 248 207 236" stroke="#c98b6b" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path id="lips" d="M164 284 Q182 271 200 279 Q218 271 236 284 Q200 316 164 284 Z" fill="#e3a0a0" stroke="#2b2350" stroke-width="2.5"/>
-      <path d="M168 285 Q200 292 232 285" stroke="#2b2350" stroke-width="2" fill="none" opacity=".5"/>
-      <path id="hairFront" d="M84 175 Q86 64 200 62 Q314 64 316 175 Q290 112 236 120 Q205 92 172 124 Q118 108 84 175 Z" fill="#8a5a33" stroke="#2b2350" stroke-width="3"/>
-      <g id="freckles" class="acc" opacity="0">${[[118,236],[130,244],[110,248],[282,236],[270,244],[290,248]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#b07a55"/>`).join('')}</g>
-      <g id="stars" class="acc" opacity="0"><polygon points="290,262 295,274 308,274 298,282 302,295 290,287 278,295 282,282 272,274 285,274" fill="#ffd21f" stroke="#c78a00" stroke-width="1.5"/></g>
-      <g id="glasses" class="acc" opacity="0"><circle cx="150" cy="205" r="40" fill="rgba(180,220,255,.25)" stroke="#ff5d8f" stroke-width="7"/><circle cx="250" cy="205" r="40" fill="rgba(180,220,255,.25)" stroke="#ff5d8f" stroke-width="7"/><path d="M190 200 Q200 192 210 200" stroke="#ff5d8f" stroke-width="7" fill="none"/></g>
-      <g id="bow" class="acc" opacity="0"><path d="M300 78 L260 52 L262 104 Z M300 78 L340 52 L338 104 Z" fill="#ff3d7f" stroke="#2b2350" stroke-width="3"/><circle cx="300" cy="78" r="12" fill="#ff7ab8" stroke="#2b2350" stroke-width="3"/></g>
-      <g id="crown" class="acc" opacity="0"><path d="M132 66 L142 14 L172 46 L200 4 L228 46 L258 14 L268 66 Z" fill="#ffc531" stroke="#c78a00" stroke-width="3"/><circle cx="200" cy="40" r="8" fill="#ff3d7f"/><circle cx="160" cy="52" r="6" fill="#2f9bff"/><circle cx="240" cy="52" r="6" fill="#3ccf9a"/></g>
-      <g id="flower" class="acc" opacity="0">${[0,72,144,216,288].map(a=>`<circle cx="${(100+18*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(88+18*Math.sin(a*Math.PI/180)).toFixed(1)}" r="13" fill="#fff" stroke="#2b2350" stroke-width="2"/>`).join('')}<circle cx="100" cy="88" r="10" fill="#ffd21f"/></g>
-    </svg>`;
-    const svg = box.querySelector('svg'); const q = id => svg.querySelector('#'+id);
-    const C = k => COLORS.find(c=>c.k===k);
-    const TABS = [
-      {ic:'💄', cols:['red','pink','purple','orange','brown'], apply:c=>q('lips').setAttribute('fill', c.hex)},
-      {ic:'✨', cols:['blue','purple','green','pink','yellow'], apply:c=>{ ['shL','shR'].forEach(i=>{ q(i).setAttribute('fill', c.hex); q(i).setAttribute('opacity','.6'); }); }},
-      {ic:'🌸', cols:['pink','red','orange','purple'], apply:c=>{ ['blL','blR'].forEach(i=>{ q(i).setAttribute('fill', c.hex); q(i).setAttribute('opacity','.4'); }); }},
-      {ic:'💇', cols:['brown','black','yellow','orange','pink','blue','purple'], apply:c=>{ ['hairBack','hairFront'].forEach(i=>q(i).setAttribute('fill', c.hex)); }},
-      {ic:'👗', cols:['pink','red','blue','green','yellow','purple','orange','white'], apply:c=>q('dress').setAttribute('fill', c.hex)},
-      {ic:'👀', cols:['brown','blue','green','black'], apply:c=>{ ['irisL','irisR'].forEach(i=>q(i).setAttribute('fill', c.hex)); }},
-      {ic:'👑', acc:[['crown','👑'],['bow','🎀'],['flower','🌼'],['glasses','👓'],['earrings','💛'],['necklace','📿'],['freckles','🟤'],['stars','⭐']]}
+    const SKIN = '#f6d2b8';
+    const HX = [44,60,76,92,108,276,292,308,324,340];              // hair strand x positions
+    const S = {
+      zones: { lip:{c:'#e3a0a0',a:0}, shL:{c:null,a:0}, shR:{c:null,a:0}, blL:{c:null,a:0}, blR:{c:null,a:0} },
+      hair:'#8a5a33', len: HX.map(()=>420), outfit:0, oc:'#ff7ab8', pat:'plain', acc:{}
+    };
+    const ZONES = {
+      lip:[['lip',200,288,42,20]],
+      shadow:[['shL',150,189,36,22],['shR',250,189,36,22]],
+      blush:[['blL',122,258,30,30],['blR',278,258,30,30]]
+    };
+    const SPOTS = { crown:[200,38,70,40], bow:[300,80,42,42], flower:[100,90,40,40], glasses:[200,205,110,42],
+      earrings:[200,240,135,24], necklace:[200,384,70,26], hat:[200,48,110,44], stars:[278,262,32,32],
+      unicorn:[200,60,100,50], catears:[200,70,110,50], butterfly:[306,98,40,30], glitter:[200,236,110,40] };
+    const HEAD = ['crown','hat','unicorn','catears'];
+    const OUTFITS = [['👗','Զգեստ'],['👕','Շապիկ'],['👸','Արքայադստեր'],['🧶','Սվիտեր'],['👖','Կոմբինեզոն'],['🧜‍♀️','Ջրահարս'],['🦸‍♀️','Հերոս']];
+    const PATS = ['plain','dots','stripes','hearts','stars'];
+    const TOOLS = [
+      {id:'lip', ic:'💄', say:'t_lip', cols:['red','pink','purple','orange','brown']},
+      {id:'shadow', ic:'🖌️', say:'t_shadow', cols:['blue','purple','green','pink','yellow']},
+      {id:'blush', ic:'🌸', say:'t_blush', cols:['pink','red','orange','purple']},
+      {id:'cut', ic:'✂️', say:'t_cut'},
+      {id:'grow', ic:'🧴', say:'t_grow'},
+      {id:'dye', ic:'🪮', say:'t_dye', cols:['brown','black','yellow','orange','pink','blue','purple','rainbow']},
+      {id:'dress', ic:'👗', say:'t_dress'},
+      {id:'acc', ic:'👑', say:'t_acc'},
+      {id:'wipe', ic:'🧽', say:'t_wipe'}
     ];
-    const tabs = el('div','tools'); const opts = el('div','pal'); const wrap = el('div','paintwrap');
-    const done = el('button','tool','✅'); done.setAttribute('aria-label','Պատրաստ է');
-    const reset = el('button','tool','↩️'); reset.setAttribute('aria-label','Սկզբից');
-    let uses = 0;
-    done.onclick = () => { say('doll_done'); burstAt(box, ['💖','✨','🌟','💄']); if (uses>=3){ addStar(); uses = 0; } };
-    holdBtn(reset, () => openMode('doll')); reset.style.marginLeft='28px';
-    function showTab(t, btn){
-      tabs.querySelectorAll('.tool').forEach(b=>b.classList.toggle('on', b===btn));
-      opts.innerHTML = '';
-      if (t.acc){
-        t.acc.forEach(([id,ic])=>{ const b = el('button','tool', ic); b.style.cssText='height:76px;min-width:76px;font-size:40px';
-          b.onclick = () => { const g = q(id); const on = g.getAttribute('opacity')!=='1'; g.setAttribute('opacity', on?'1':'0'); b.classList.toggle('on', on); uses++; if (on) burstAt(b,['✨']); };
-          b.classList.toggle('on', q(id).getAttribute('opacity')==='1'); opts.appendChild(b); });
-      } else {
-        t.cols.forEach(k=>{ const c = C(k); const s = el('button','sw'); s.style.cssText=`background:${c.hex};width:76px;height:76px`; s.setAttribute('aria-label', PH['c_'+k]);
-          s.onclick = () => { t.apply(c); say('c_'+k); uses++; burstAt(s,['✨','💖']); }; opts.appendChild(s); });
+    const ACC = [['unicorn','🦄'],['crown','👑'],['catears','🐱'],['hat','🎩'],['butterfly','🦋'],['bow','🎀'],['flower','🌼'],['glasses','👓'],['earrings','💛'],['necklace','📿'],['glitter','✨'],['stars','⭐']];
+    let tool = TOOLS[0], color = C('red'), accSel = 'crown', outfitSel = 0, patSel = 'plain', uses = 0, alive = true;
+    function C(k){ return k === 'rainbow' ? {k:'rainbow', hex:'rainbow'} : COLORS.find(c=>c.k===k); }
+
+    const box = el('div','doll'); const tray = el('div','tools dolltray'); const opts = el('div','pal dollopts');
+    const lay = el('div','dolllay'); const panel = el('div','dollpanel'); panel.append(tray, opts); lay.append(box, panel);
+    st.appendChild(lay);
+    const cursor = el('div','dollcursor'); cursor.hidden = true; document.body.appendChild(cursor);
+
+    function patternDefs(){
+      const c = S.oc, ink = c === '#ffffff' ? '#ff7ab8' : '#ffffff';
+      const body = {
+        plain:'',
+        dots:`<circle cx="8" cy="8" r="4" fill="${ink}"/><circle cx="20" cy="20" r="4" fill="${ink}"/>`,
+        stripes:`<rect x="0" y="0" width="24" height="7" fill="${ink}"/>`,
+        hearts:`<path d="M12 19 C4 13 4 7 8.5 6 C11 5.5 12 7.5 12 8.5 C12 7.5 13 5.5 15.5 6 C20 7 20 13 12 19Z" fill="${ink}"/>`,
+        stars:`<polygon points="12,3 14.5,9.5 21,9.5 16,13.5 18,20 12,16 6,20 8,13.5 3,9.5 9.5,9.5" fill="${ink}"/>`
+      }[S.pat];
+      return `<pattern id="dpat" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="${c}"/>${body}</pattern>`;
+    }
+    function outfitSVG(){
+      const f = 'url(#dpat)', sk = 'stroke="#2b2350" stroke-width="3" stroke-linejoin="round"';
+      switch (S.outfit){
+        case 1: return `<path d="M66 480 L74 404 Q86 374 150 362 L250 362 Q314 374 326 404 L334 480 Z" fill="${f}" ${sk}/><path d="M168 362 Q200 394 232 362 Z" fill="${SKIN}" ${sk}/>`;
+        case 2: return `<circle cx="104" cy="392" r="36" fill="${f}" ${sk}/><circle cx="296" cy="392" r="36" fill="${f}" ${sk}/><path d="M80 480 Q92 368 200 358 Q308 368 320 480 Z" fill="${f}" ${sk}/><path d="M150 372 Q200 400 250 372" stroke="#ffc531" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="200" cy="398" r="9" fill="#ff3d7f" stroke="#ffc531" stroke-width="3"/>`;
+        case 3: return `<path d="M64 480 L72 404 Q86 372 150 360 L250 360 Q314 372 328 404 L336 480 Z" fill="${f}" ${sk}/><rect x="168" y="338" width="64" height="34" rx="10" fill="${f}" ${sk}/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<line x1="${80+i*22}" y1="462" x2="${80+i*22}" y2="480" stroke="#2b2350" stroke-width="2" opacity=".4"/>`).join('')}`;
+        case 4: return `<path d="M66 480 L74 404 Q86 374 150 362 L250 362 Q314 374 326 404 L334 480 Z" fill="#ffffff" ${sk}/><rect x="136" y="398" width="128" height="84" rx="12" fill="${f}" ${sk}/><path d="M146 400 L156 362 M254 400 L244 362" stroke="${S.oc}" stroke-width="12" stroke-linecap="round"/><circle cx="150" cy="412" r="6" fill="#ffc531"/><circle cx="250" cy="412" r="6" fill="#ffc531"/>`;
+        case 5: return `<path d="M76 480 Q88 372 200 362 Q312 372 324 480 Z" fill="${f}" ${sk}/>${[0,1,2,3].map(r=>[0,1,2,3,4,5,6,7].map(c=>`<path d="M${96+c*28+(r%2)*14} ${404+r*20} q14 16 28 0" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" fill="none"/>`).join('')).join('')}<circle cx="168" cy="388" r="16" fill="#ffb3c7" ${sk}/><circle cx="232" cy="388" r="16" fill="#ffb3c7" ${sk}/><path d="M160 380 L168 396 L176 380 M224 380 L232 396 L240 380" stroke="#2b2350" stroke-width="1.5" fill="none"/>`;
+        case 6: return `<path d="M40 480 Q70 380 150 362 L250 362 Q330 380 360 480 Z" fill="#ff3d5a" ${sk}/><path d="M74 480 L82 404 Q94 376 150 364 L250 364 Q306 376 318 404 L326 480 Z" fill="${f}" ${sk}/><polygon points="200,392 212,418 240,420 218,438 226,466 200,450 174,466 182,438 160,420 188,418" fill="#ffd21f" ${sk}/>`;
+        default: return `<path d="M80 480 Q92 368 200 358 Q308 368 320 480 Z" fill="${f}" ${sk}/><path d="M168 362 Q200 386 232 362" stroke="#ffffff" stroke-width="6" fill="none" opacity=".8"/>`;
       }
     }
-    TABS.forEach((t,i)=>{ const b = el('button','tool', t.ic); b.style.cssText='height:72px;min-width:72px;font-size:36px'; b.onclick=()=>showTab(t,b); tabs.appendChild(b); if(i===0) setTimeout(()=>showTab(t,b)); });
-    tabs.append(done, reset);
-    wrap.appendChild(box);
-    st.append(wrap, tabs, opts);
-    say('p_doll');
+    const A = id => S.acc[id] ? 1 : 0;
+    function hairTone(step){   // lighter (+) / darker (-) shade of the current hair colour
+      const hex = S.hair === 'rainbow' ? '#b06ad0' : S.hair; const n = parseInt(hex.slice(1),16);
+      const f = v => Math.max(0, Math.min(255, Math.round(v + step*28)));
+      return '#' + [n>>16, (n>>8)&255, n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('');
+    }
+    function render(){
+      const z = S.zones, hc = S.hair === 'rainbow' ? 'url(#rainbowG)' : 'url(#hairG)';
+      box.innerHTML = `<svg viewBox="0 0 400 480" aria-label="Տիկնիկ">
+        <defs>${patternDefs()}
+          <radialGradient id="skinG" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#ffe6d5"/><stop offset=".7" stop-color="${SKIN}"/><stop offset="1" stop-color="#e9b596"/></radialGradient>
+          <linearGradient id="hairG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hairTone(1)}"/><stop offset=".55" stop-color="${hairTone(0)}"/><stop offset="1" stop-color="${hairTone(-1)}"/></linearGradient>
+          <linearGradient id="rainbowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a7a"/><stop offset=".2" stop-color="#ff9f1c"/><stop offset=".4" stop-color="#ffd21f"/><stop offset=".6" stop-color="#3ccf9a"/><stop offset=".8" stop-color="#2f9bff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+          <radialGradient id="irisG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#c8935e"/><stop offset=".6" stop-color="#6b4226"/><stop offset="1" stop-color="#3a220f"/></radialGradient>
+          <linearGradient id="clothShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity=".18"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+          <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+        </defs>
+        <g id="hairBack">
+          <path d="M44 230 Q42 40 200 36 Q358 40 356 230 Z" fill="${hc}" stroke="${hairTone(-2)}" stroke-width="3"/>
+          ${HX.map((x,i)=>`<rect x="${x}" y="150" width="22" height="${S.len[i]-150}" rx="11" fill="${hc}" stroke="${hairTone(-2)}" stroke-width="2"/><path d="M${x+8} 170 L${x+8} ${S.len[i]-16}" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>`).join('')}
+        </g>
+        <rect x="176" y="296" width="48" height="70" fill="url(#skinG)"/><path d="M176 318 Q200 334 224 318" stroke="#e0a988" stroke-width="6" fill="none" opacity=".6"/>
+        <g id="outfit">${outfitSVG()}</g>
+        <g opacity="${A('necklace')}">${[150,170,190,210,230,250].map((x,i)=>`<circle cx="${x}" cy="${384-Math.abs(i-2.5)*-2}" r="7" fill="#fff" stroke="#c9a2ff" stroke-width="2"/>`).join('')}</g>
+        <circle cx="84" cy="212" r="20" fill="url(#skinG)" stroke="#c98b6b" stroke-width="2.5"/><circle cx="316" cy="212" r="20" fill="url(#skinG)" stroke="#c98b6b" stroke-width="2.5"/>
+        <g opacity="${A('earrings')}"><circle cx="84" cy="244" r="10" fill="#ffc531" stroke="#c78a00" stroke-width="2"/><circle cx="316" cy="244" r="10" fill="#ffc531" stroke="#c78a00" stroke-width="2"/></g>
+        <ellipse cx="200" cy="200" rx="118" ry="138" fill="url(#skinG)" stroke="#c98b6b" stroke-width="2.5"/>
+        <circle cx="128" cy="258" r="24" fill="#ff9aa8" opacity=".22" filter="url(#softer)"/><circle cx="272" cy="258" r="24" fill="#ff9aa8" opacity=".22" filter="url(#softer)"/>
+        <ellipse cx="150" cy="189" rx="34" ry="20" fill="${z.shL.c||'none'}" opacity="${z.shL.a*.8}" filter="url(#soft)"/><ellipse cx="250" cy="189" rx="34" ry="20" fill="${z.shR.c||'none'}" opacity="${z.shR.a*.8}" filter="url(#soft)"/>
+        <g opacity="${S.shimmer?1:0}">${[[138,180],[156,176],[170,186],[232,186],[246,176],[262,180]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#fff"/>`).join('')}</g>
+        <g class="eyes">
+          <ellipse cx="150" cy="205" rx="25" ry="19" fill="#fff" stroke="#2b2350" stroke-width="3"/><ellipse cx="250" cy="205" rx="25" ry="19" fill="#fff" stroke="#2b2350" stroke-width="3"/>
+          <circle cx="152" cy="207" r="14" fill="url(#irisG)"/><circle cx="252" cy="207" r="14" fill="url(#irisG)"/>
+          <circle cx="152" cy="207" r="6" fill="#1b1530"/><circle cx="252" cy="207" r="6" fill="#1b1530"/>
+          <circle cx="157" cy="201" r="4.5" fill="#fff"/><circle cx="257" cy="201" r="4.5" fill="#fff"/><circle cx="147" cy="212" r="2" fill="#fff" opacity=".8"/><circle cx="247" cy="212" r="2" fill="#fff" opacity=".8"/>
+        </g>
+        <path d="M125 205 Q150 182 175 203 M225 203 Q250 182 275 205" stroke="#2b1a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M124 198 L114 188 M132 192 L126 180 M142 188 L140 176 M276 198 L286 188 M268 192 L274 180 M258 188 L260 176" stroke="#2b1a10" stroke-width="3" stroke-linecap="round"/>
+        <path d="M122 162 Q150 148 178 160 M222 160 Q250 148 278 162" stroke="#5b3a22" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="122" cy="258" r="26" fill="${z.blL.c||'none'}" opacity="${z.blL.a*.55}" filter="url(#soft)"/><circle cx="278" cy="258" r="26" fill="${z.blR.c||'none'}" opacity="${z.blR.a*.55}" filter="url(#soft)"/>
+        <path d="M200 205 Q197 228 192 238 Q200 246 209 238" stroke="#d99c7c" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="203" cy="226" rx="3" ry="9" fill="#fff" opacity=".35"/>
+        <path d="M164 284 Q182 271 200 279 Q218 271 236 284 Q200 316 164 284 Z" fill="#e3a0a0" stroke="#2b2350" stroke-width="2.5"/>
+        <path d="M164 284 Q182 271 200 279 Q218 271 236 284 Q200 316 164 284 Z" fill="${z.lip.c}" opacity="${z.lip.a}"/>
+        <path d="M168 285 Q200 293 232 285" stroke="#7a2f3a" stroke-width="2" fill="none" opacity=".55"/>
+        <ellipse cx="200" cy="298" rx="14" ry="4" fill="#fff" opacity="${.25 + z.lip.a*.3}"/>
+        <path d="M84 175 Q86 64 200 62 Q314 64 316 175 Q290 112 236 120 Q205 92 172 124 Q118 108 84 175 Z" fill="${hc}" stroke="${hairTone(-2)}" stroke-width="2.5"/>
+        <path d="M120 120 Q160 84 210 80" stroke="#fff" stroke-opacity=".35" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <g opacity="${A('stars')}"><polygon points="278,250 283,262 296,262 286,270 290,283 278,275 266,283 270,270 260,262 273,262" fill="#ffd21f" stroke="#c78a00" stroke-width="1.5"/></g>
+        <g opacity="${A('glasses')}"><circle cx="150" cy="205" r="40" fill="rgba(180,220,255,.25)" stroke="#ff5d8f" stroke-width="7"/><circle cx="250" cy="205" r="40" fill="rgba(180,220,255,.25)" stroke="#ff5d8f" stroke-width="7"/><path d="M190 200 Q200 192 210 200" stroke="#ff5d8f" stroke-width="7" fill="none"/></g>
+        <g opacity="${A('bow')}"><path d="M300 78 L260 52 L262 104 Z M300 78 L340 52 L338 104 Z" fill="#ff3d7f" stroke="#2b2350" stroke-width="3"/><circle cx="300" cy="78" r="12" fill="#ff7ab8" stroke="#2b2350" stroke-width="3"/></g>
+        <g opacity="${A('flower')}">${[0,72,144,216,288].map(a=>`<circle cx="${(100+18*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(90+18*Math.sin(a*Math.PI/180)).toFixed(1)}" r="13" fill="#fff" stroke="#2b2350" stroke-width="2"/>`).join('')}<circle cx="100" cy="90" r="10" fill="#ffd21f"/></g>
+        <g opacity="${A('hat')}"><rect x="110" y="56" width="180" height="16" rx="8" fill="#2b2350"/><rect x="140" y="4" width="120" height="58" rx="10" fill="#2b2350"/><rect x="140" y="44" width="120" height="12" fill="#ff3d7f"/></g>
+        <g opacity="${A('unicorn')}"><path d="M120 92 Q200 40 280 92" stroke="#ff9ad5" stroke-width="12" fill="none" stroke-linecap="round"/><polygon points="186,74 214,74 200,6" fill="#ffe27a" stroke="#e0a800" stroke-width="2.5"/><path d="M190 60 L210 52 M193 44 L207 38 M196 28 L204 24" stroke="#e0a800" stroke-width="2.5"/><circle cx="150" cy="70" r="12" fill="#ff7ab8"/><circle cx="250" cy="70" r="12" fill="#b38cff"/><circle cx="168" cy="60" r="9" fill="#8fd3ff"/><circle cx="232" cy="60" r="9" fill="#ffd21f"/></g>
+        <g opacity="${A('catears')}"><path d="M110 104 L124 30 L176 76 Z M290 104 L276 30 L224 76 Z" fill="#2b2350"/><path d="M124 92 L130 50 L160 76 Z M276 92 L270 50 L240 76 Z" fill="#ff9ad5"/></g>
+        <g opacity="${A('butterfly')}"><ellipse cx="292" cy="96" rx="18" ry="13" fill="#8fd3ff" stroke="#2b2350" stroke-width="2" transform="rotate(-30 292 96)"/><ellipse cx="320" cy="96" rx="18" ry="13" fill="#ff9ad5" stroke="#2b2350" stroke-width="2" transform="rotate(30 320 96)"/><ellipse cx="306" cy="100" rx="4" ry="14" fill="#2b2350"/></g>
+        <g opacity="${A('glitter')}">${[[110,232],[124,222],[290,232],[276,222],[118,246],[284,246],[200,150]].map(([x,y],i)=>`<path d="M${x} ${y-6} L${x+2} ${y-2} L${x+6} ${y} L${x+2} ${y+2} L${x} ${y+6} L${x-2} ${y+2} L${x-6} ${y} L${x-2} ${y-2} Z" fill="${['#ffd21f','#ff9ad5','#8fd3ff'][i%3]}"/>`).join('')}</g>
+        <g opacity="${A('crown')}"><path d="M132 66 L142 14 L172 46 L200 4 L228 46 L258 14 L268 66 Z" fill="#ffc531" stroke="#c78a00" stroke-width="3"/><circle cx="200" cy="40" r="8" fill="#ff3d7f"/><circle cx="160" cy="52" r="6" fill="#2f9bff"/><circle cx="240" cy="52" r="6" fill="#3ccf9a"/></g>
+        <g id="guides">${guides()}</g>
+        <g id="fall"></g>
+      </svg>`;
+    }
+    function guides(){
+      const ell = (x,y,rx,ry) => `<ellipse class="guide" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+      if (ZONES[tool.id]) return ZONES[tool.id].map(([,x,y,rx,ry])=>ell(x,y,rx,ry)).join('');
+      if (tool.id === 'wipe') return Object.values(ZONES).flat().map(([,x,y,rx,ry])=>ell(x,y,rx,ry)).join('');
+      if (tool.id === 'cut' || tool.id === 'grow') return `<rect class="guide" x="38" y="230" width="98" height="200" rx="20"/><rect class="guide" x="268" y="230" width="98" height="200" rx="20"/>`;
+      if (tool.id === 'dye') return `<path class="guide" d="M44 230 Q42 40 200 36 Q358 40 356 230"/>`;
+      if (tool.id === 'dress') return `<rect class="guide" x="70" y="360" width="260" height="116" rx="30"/>`;
+      if (tool.id === 'acc'){ const [x,y,rx,ry] = SPOTS[accSel]; return ell(x,y,rx,ry); }
+      return '';
+    }
+    const inEll = (p,x,y,rx,ry) => ((p.x-x)/rx)**2 + ((p.y-y)/ry)**2 <= 1;
+    const hairAt = p => (p.y < 230 && inEll(p,200,230,160,195) && !inEll(p,200,200,112,132)) || HX.some((x,i)=>p.x>=x-4 && p.x<=x+26 && p.y>=150 && p.y<=S.len[i]);
+    function happy(){ box.classList.remove('happy'); void box.offsetWidth; box.classList.add('happy'); uses++; }
+    function sparkleAt(p){ const r = box.getBoundingClientRect(); burst(r.left + p.x/400*r.width, r.top + p.y/480*r.height, ['✨','💖','⭐']); }
+    function snip(){ try{ if (!actx) return; const o = actx.createOscillator(), g = actx.createGain(); o.type='square'; o.frequency.value = 900; g.gain.value = .05; g.gain.exponentialRampToValueAtTime(.001, actx.currentTime+.08); o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+.09); }catch(e){} }
+    let said = null;
+    function act(p, dist, first){
+      if (ZONES[tool.id]){
+        const z = ZONES[tool.id].find(([,x,y,rx,ry])=>inEll(p,x,y,rx,ry));
+        if (!z){ if (first) { pulse(); say(['here']); } return; }
+        const zs = S.zones[z[0]];
+        if (zs.c !== color.hex){ zs.c = color.hex; zs.a = Math.max(.15, zs.a*.3); }
+        const before = zs.a; zs.a = Math.min(1, zs.a + dist/140 + (first?.12:0));
+        if (said !== z[0]){ said = z[0]; say('c_'+color.k); }
+        if (before < 1 && zs.a >= 1){ sparkleAt(p); happy(); if (S.zones.shL.a>=1 && S.zones.shR.a>=1) S.shimmer = true; }
+        return render();
+      }
+      if (tool.id === 'wipe'){
+        let hit = false; Object.values(ZONES).flat().forEach(([k,x,y,rx,ry])=>{ if (inEll(p,x,y,rx,ry)){ hit = true; const zs = S.zones[k]; zs.a = Math.max(0, zs.a - dist/90 - (first?.1:0)); } });
+        if (hit) render(); else if (first){ pulse(); say('here'); }
+        return;
+      }
+      if (tool.id === 'cut'){
+        let cut = false;
+        HX.forEach((x,i)=>{ if (p.x >= x-6 && p.x <= x+28 && p.y > 232 && p.y < S.len[i]-8){
+          const old = S.len[i]; S.len[i] = Math.round(p.y); cut = true;
+          const piece = document.createElementNS('http://www.w3.org/2000/svg','rect');
+          piece.setAttribute('x', x); piece.setAttribute('y', p.y); piece.setAttribute('width', 22); piece.setAttribute('height', old - p.y); piece.setAttribute('rx', 11);
+          piece.setAttribute('fill', S.hair); piece.setAttribute('class','fallpiece');
+          setTimeout(()=>{ const g = box.querySelector('#fall'); if (g){ g.appendChild(piece); setTimeout(()=>piece.remove(), 1100); } }, 0);
+        }});
+        if (cut){ snip(); render(); happy(); } else if (first && !hairAt(p)){ pulse(); say('here'); }
+        return;
+      }
+      if (tool.id === 'grow'){
+        if (!hairAt(p) && !(p.y > 230 && (p.x < 140 || p.x > 262))){ if (first){ pulse(); say('here'); } return; }
+        S.len = S.len.map(l=>Math.min(430, l + dist/2.5 + (first?6:0))); render();
+        if (S.len.every(l=>l>=430) && first) happy();
+        return;
+      }
+      if (tool.id === 'dye'){
+        if (!hairAt(p)){ if (first){ pulse(); say('here'); } return; }
+        if (S.hair !== color.hex){ S.hair = color.hex; render(); sparkleAt(p); happy(); if (PH['c_'+color.k]) say('c_'+color.k); else burstAt(box,['🌈','✨']); }
+        return;
+      }
+      if (tool.id === 'dress'){
+        if (!first) return;
+        if (p.y < 340){ pulse(); say('here'); return; }
+        S.outfit = outfitSel; S.oc = color.hex; S.pat = patSel; render(); sparkleAt(p); happy(); say('c_'+color.k);
+        return;
+      }
+      if (tool.id === 'acc'){
+        if (!first) return;
+        const [x,y,rx,ry] = SPOTS[accSel];
+        if (!inEll(p,x,y,rx,ry)){ pulse(); say('here'); return; }
+        S.acc[accSel] = !S.acc[accSel]; if (S.acc[accSel] && HEAD.includes(accSel)) HEAD.forEach(h=>{ if (h!==accSel) S.acc[h] = false; });
+        render(); if (S.acc[accSel]){ sparkleAt(p); happy(); }
+      }
+    }
+    function pulse(){ const g = box.querySelector('#guides'); if (!g) return; g.classList.remove('pulse'); void g.getBBox; requestAnimationFrame(()=>g.classList.add('pulse')); }
+
+    // pointer handling on the doll
+    let last = null, firstMove = false;
+    const svgPt = e => { const r = box.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*400, y:(e.clientY-r.top)/r.height*480}; };
+    function showCursor(e){ cursor.hidden = false; cursor.textContent = tool.id==='acc' ? (ACC.find(a=>a[0]===accSel)||[])[1] : tool.id==='dress' ? OUTFITS[outfitSel][0] : tool.ic; cursor.style.left = e.clientX+'px'; cursor.style.top = e.clientY+'px'; }
+    box.onpointerdown = e => { e.preventDefault(); try{box.setPointerCapture(e.pointerId);}catch(_){} said = null; last = svgPt(e); showCursor(e); act(last, 0, true); };
+    box.onpointermove = e => { if (!last) return; showCursor(e); const p = svgPt(e); const d = Math.hypot(p.x-last.x, p.y-last.y); last = p; act(p, d, false); };
+    box.onpointerup = box.onpointercancel = () => { last = null; cursor.hidden = true; };
+
+    // tool tray + options
+    function showOpts(){
+      opts.innerHTML = ''; opts.classList.toggle('col', tool.id === 'dress');
+      const sw = (k, on) => { const c = C(k); const s = el('button','sw'+(on?' on':'')); s.style.background = k==='rainbow' ? 'conic-gradient(#ff5a7a,#ff9f1c,#ffd21f,#3ccf9a,#2f9bff,#8b5cf6,#ff5a7a)' : c.hex; s.setAttribute('aria-label', PH['c_'+k] || 'ծիածան');
+        s.onclick = () => { color = c; opts.querySelectorAll('.sw').forEach(x=>x.classList.remove('on')); s.classList.add('on'); if (PH['c_'+k]) say('c_'+k); }; return s; };
+      if (tool.cols){ if (!tool.cols.includes(color.k)) color = C(tool.cols[0]); tool.cols.forEach(k=>opts.appendChild(sw(k, k===color.k))); }
+      if (tool.id === 'dress'){
+        const row1 = el('div','pal'); OUTFITS.forEach(([ic,nm],i)=>{ const b = el('button','tool big'+(i===outfitSel?' on':''), ic); b.setAttribute('aria-label', nm); b.onclick=()=>{ outfitSel=i; row1.querySelectorAll('.tool').forEach(x=>x.classList.remove('on')); b.classList.add('on'); }; row1.appendChild(b); });
+        const row2 = el('div','pal'); PATS.forEach(pt=>{ const b = el('button','patsw'+(pt===patSel?' on':'')); b.dataset.p = pt; b.setAttribute('aria-label', pt);
+          b.onclick=()=>{ patSel=pt; row2.querySelectorAll('.patsw').forEach(x=>x.classList.remove('on')); b.classList.add('on'); }; row2.appendChild(b); });
+        const dice = el('button','tool big','🎲'); dice.setAttribute('aria-label','Անակնկալ');
+        dice.onclick = () => { S.outfit = rnd(OUTFITS.length); const c = pick(COLORS); S.oc = c.hex; S.pat = pick(PATS); render(); burstAt(box,['✨','👗','💖']); happy(); say('c_'+c.k); };
+        row2.appendChild(dice);
+        const cols = el('div','pal'); COLORS.forEach(c=>cols.appendChild(sw(c.k, c.k===color.k)));
+        opts.append(row1, row2, cols);
+      }
+      if (tool.id === 'acc'){
+        ACC.forEach(([id,ic])=>{ const b = el('button','tool big'+(id===accSel?' on':''), ic); b.setAttribute('aria-label', id);
+          b.onclick=()=>{ accSel=id; opts.querySelectorAll('.tool').forEach(x=>x.classList.remove('on')); b.classList.add('on'); render(); pulse(); }; opts.appendChild(b); });
+      }
+    }
+    TOOLS.forEach(t=>{ const b = el('button','tool big', t.ic); b.setAttribute('aria-label', PH[t.say]);
+      b.onclick = () => { tool = t; tray.querySelectorAll('.tool').forEach(x=>x.classList.toggle('on', x===b)); showOpts(); render(); pulse(); say(t.say); };
+      tray.appendChild(b); if (t===tool) b.classList.add('on'); });
+    const done = el('button','tool big','✅'); done.setAttribute('aria-label','Պատրաստ է');
+    done.onclick = () => { say('doll_done'); burstAt(box, ['💖','✨','🌟','💄']); happy(); if (uses >= 4){ addStar(); levelProgress('doll'); uses = 0; } };
+    const reset = el('button','tool big','↩️'); reset.setAttribute('aria-label','Սկզբից'); reset.style.marginLeft = '18px';
+    holdBtn(reset, () => openMode('doll'));
+    tray.append(done, reset);
+    showOpts(); render(); say('p_doll');
+    return () => { alive = false; cursor.remove(); };
   }};
 
 /* ---------- home ---------- */
@@ -940,15 +1416,41 @@ function buildHome(){
 }
 const _goHome = goHome;
 goHome = function(){ buildHome(); _goHome(); };
-holdBtn($('#homeBtn'), goHome, 700);
+$('#homeBtn').onclick = goHome;
 buildHome(); updateStars();
+
+/* ---------- parent page ---------- */
+function fmtAgo(t){ if (!t) return '—'; const d = Math.floor((Date.now()-t)/86400000); return d<=0 ? 'այսօր' : d===1 ? 'երեկ' : d+' օր առաջ'; }
+function openParent(){
+  const dd = $('#pDays'); dd.innerHTML = '';
+  const days = []; for (let i=13;i>=0;i--){ const d = new Date(Date.now()-i*86400000); const k = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); days.push([d, Math.round((STATS.days[k]||0)/60)]); }
+  const mx = Math.max(15, ...days.map(x=>x[1]));
+  days.forEach(([d,m])=>{ const c = el('div','d'); const v = el('span','v'); v.textContent = m||''; const b = el('div','bar'); b.style.height = (m/mx*100)+'%'; const l = el('span'); l.textContent = d.getDate(); c.append(v,b,l); dd.appendChild(c); });
+  const tb = $('#pModes'); tb.innerHTML = '';
+  Object.entries(MODES).forEach(([id,m])=>{
+    const s = STATS.modes[id]; const tr = el('tr');
+    const cells = [m.title, m.levels ? String(level(id)) : '—', s ? String(s.answers || s.wins) : '0',
+      s && s.answers ? Math.round(s.first/s.answers*100)+'%' : '—', s ? String(Math.round(s.sec/60)) : '0', fmtAgo(s && s.last)];
+    cells.forEach(t=>{ const td = el('td'); td.textContent = t; tr.appendChild(td); }); tb.appendChild(tr);
+  });
+  const cls = it => !it ? '' : (it[1] >= 2 && it[1]/it[0] >= .7) ? ' good' : ' mid';
+  const pl = $('#pLetters'); pl.innerHTML = ''; const L = STATS.items.L || {};
+  LETTERS.forEach((ch,i)=>{ const c = el('div','c'+cls(L[i])); c.textContent = ch.slice(0, firstChars(i)); if (L[i]) c.title = L[i][1]+'/'+L[i][0]; pl.appendChild(c); });
+  const po = $('#pOther'); po.innerHTML = ''; const C = STATS.items.C || {}, N = STATS.items.N || {};
+  COLORS.forEach(c=>{ const d = el('div','c'+cls(C[c.k])); d.innerHTML = `<span style="width:22px;height:22px;border-radius:50%;background:${c.hex};border:2px solid #2b2350"></span>`; po.appendChild(d); });
+  for (let n=1;n<=10;n++){ const d = el('div','c'+cls(N[n])); d.textContent = n; po.appendChild(d); }
+  $('#parentModal').hidden = false;
+}
+holdBtn($('#parentBtn'), openParent, 2000);
+$('#parentClose').onclick = () => { $('#parentModal').hidden = true; };
+holdBtn($('#parentReset'), () => { STATS = {modes:{}, days:{}, items:{}, since: Date.now()}; saveStats(); openParent(); }, 3000);
 
 /* ---------- healthy breaks: after 15 min of play, a 3-min rest screen ---------- */
 let playStart = 0, breakTimer = null;
 const PLAY_MS = 15*60*1000, REST_MS = 3*60*1000;
 function endBreak(){ clearInterval(breakTimer); $('#breakScreen').hidden = true; playStart = Date.now(); say('break_end'); }
 function startBreak(){
-  shh(); if (cleanup){ cleanup(); cleanup = null; } current = null; $('#game').hidden = true; $('#home').hidden = false;
+  shh(); if (cleanup){ cleanup(); cleanup = null; } current = null; $('#game').hidden = true; $('#home').hidden = false; buildHome();
   $('#breakScreen').hidden = false; say('break');
   const until = Date.now() + REST_MS;
   const tick = () => { const left = Math.max(0, until - Date.now()); const m = Math.floor(left/60000), sec = Math.floor(left/1000)%60;
