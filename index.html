@@ -112,8 +112,8 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .tracewrap canvas{position:absolute;inset:0;touch-action:none;border-radius:30px}
 .opt.grp{width:240px}
 .grpin{font-size:44px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:12px;line-height:1}
-.sortitem{font-size:140px;line-height:1;min-height:150px;transition:transform .5s,opacity .5s}
-.sortitem.drop{transform:translateY(170px) scale(.3);opacity:0}
+.sortitem{font-size:140px;line-height:1;min-height:150px}
+.sortitem.drop{pointer-events:none}
 .bins{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
 .bin{width:200px;height:170px;border-radius:30px 30px 64px 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:inset 0 -12px 0 rgba(0,0,0,.15),0 8px 0 rgba(43,35,80,.15)}
 .bin .basket{font-size:80px;line-height:1}.bin .binic{font-size:42px;line-height:1}
@@ -813,7 +813,7 @@ MODES.sort = { title:'Տեսակավորենք', icon:'🧺', bg:'#b8742f', leve
       const choose = () => {
         if (busy) return;
         if (b === curBin){
-          busy = true; item.classList.add('drop'); burstAt(btn);
+          busy = true; flyTo(btn); setTimeout(()=>burstAt(btn), 450);
           const up = levelProgress('sort', misses===0); praise(b.k ? ['c_'+b.k] : null);
           setTimeout(()=>{ if (!alive) return;
             if (up==='up'){ say('levelup'); burst(innerWidth/2, innerHeight/2); setTimeout(()=>alive&&openMode('sort'), 2400); }
@@ -826,9 +826,19 @@ MODES.sort = { title:'Տեսակավորենք', icon:'🧺', bg:'#b8742f', leve
       btn.onpointerup = e => { e.preventDefault(); choose(); }; btn.onclick = e => { if (e.detail === 0) choose(); };
       row.appendChild(btn);
     });
+    // the picture flies into the basket she chose
+    function flyTo(btn){
+      const a = item.getBoundingClientRect(), b = btn.getBoundingClientRect();
+      const dx = (b.left + b.width/2) - (a.left + a.width/2), dy = (b.top + b.height*0.42) - (a.top + a.height/2);
+      item.classList.add('drop');
+      try{ flyAnim = item.animate([{transform:'none', opacity:1}, {transform:`translate(${dx*.5}px, ${dy*.35 - 60}px) scale(.8)`, opacity:1, offset:.45}, {transform:`translate(${dx}px, ${dy}px) scale(.3)`, opacity:0}],
+        {duration:650, easing:'ease-in', fill:'forwards'}); }catch(e){ item.style.opacity = '0'; }
+    }
+    let flyAnim = null;
     function next(){
       busy = false; misses = 0; bins.forEach(b=>b.node.classList.remove('hintme'));
       curBin = fromBag(sortKey, bins); const it = fromBag(sortKey+bins.indexOf(curBin), curBin.items); lastItem = it;
+      if (flyAnim){ flyAnim.cancel(); flyAnim = null; } item.style.opacity = '';
       item.classList.remove('drop'); item.textContent = it; say('p_sort');
     }
     next();
