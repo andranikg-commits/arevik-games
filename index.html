@@ -244,6 +244,27 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
 .kitem.gone{animation:gone .5s forwards}
 @keyframes gone{to{transform:scale(0);opacity:0}}
 .big-go.small{font-size:26px;padding:14px 30px}
+.mixrow{display:flex;align-items:center;gap:16px;font-size:48px;font-weight:900}
+.mixblob{width:96px;height:96px;border-radius:46% 54% 52% 48%/55% 45% 55% 45%;display:grid;place-items:center;box-shadow:inset -8px -10px 0 rgba(0,0,0,.12),0 6px 0 rgba(43,35,80,.12);outline:3px solid rgba(43,35,80,.2);outline-offset:-3px}
+.mixblob.q{background:#fff;color:var(--grape)}
+.addbox{align-items:center;gap:18px}
+.addgrp{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:300px}
+.plus{font-size:64px;font-weight:900;color:var(--berry)}
+.smarea{display:flex;justify-content:center;align-items:center;min-height:300px}
+.cboard{width:min(560px,86vw);height:220px;border-radius:30px;background:linear-gradient(135deg,#e7b98a,#c98d55);box-shadow:inset 0 -10px 0 rgba(0,0,0,.12),0 8px 0 rgba(43,35,80,.15);display:flex;gap:18px;align-items:center;justify-content:center;touch-action:none}
+.fruit{position:relative;width:96px;height:96px;font-size:84px;line-height:96px}
+.fruit .h{position:absolute;inset:0;text-align:center;transition:transform .35s}
+.fruit .h.l{clip-path:inset(0 50% 0 0)}.fruit .h.r{clip-path:inset(0 0 0 50%)}
+.fruit.cut .h.l{transform:translateX(-14px) rotate(-14deg)}.fruit.cut .h.r{transform:translateX(14px) rotate(14deg)}
+.blender{position:relative;width:220px}
+.blender svg{width:100%;display:block}
+.blender svg.shake{animation:shake .25s infinite}
+.bpieces{position:absolute;left:20%;right:20%;top:22%;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:40px;transition:opacity .4s}
+.bpieces.spin span{display:inline-block;animation:spin .6s linear infinite}
+.blendbtn{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:70px;height:70px;border-radius:50%;background:#ff5a5a;color:#fff;font-size:30px;box-shadow:0 5px 0 #b33}
+.glass{width:200px;cursor:pointer}
+.glass svg{width:100%;display:block}
+.hiddenorder{width:170px;height:142px;display:grid;place-items:center;font-size:80px;background:#f1eefc;border-radius:20px}
 .kitchen.tight{gap:10px}
 .kitchen.tight .big-go.small{padding:10px 28px}
 .pizza{position:relative;width:min(calc(100vh - 470px), 500px);width:min(calc(100dvh - 470px), 500px);min-width:240px;aspect-ratio:1;touch-action:none;border-radius:30px;filter:drop-shadow(0 8px 0 rgba(43,35,80,.15))}
@@ -408,7 +429,7 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
 </div>
 
 <script>
-const PH = {"welcome": "Բարև, սիրելիս։ Ես Արևիկն եմ։ Ընտրիր խաղը։", "p_color": "Գտի՛ր գույնը՝", "p_animal": "Որտե՞ղ է", "p_shape": "Գտի՛ր ձևը՝", "p_letter": "Գտի՛ր տառը՝", "p_count": "Եկ հաշվենք։ Մատով դիպի՛ր ամեն մեկին։", "p_memory": "Գտի՛ր նույն նկարները։", "p_pop": "Սեղմի՛ր պղպջակները և հաշվի՛ր ինձ հետ։", "p_blocks": "Լցրո՛ւ շարքը գունավոր խորանարդներով։", "p_paint": "Ընտրի՛ր գույնը և ներկի՛ր նկարը։", "p_draw": "Նկարի՛ր ինչ ուզում ես։", "p_doll": "Վերցրո՛ւ գործիքը և զարդարի՛ր տիկնիկին։", "ok1": "Ապրե՛ս։", "ok2": "Հիանալի է։", "ok3": "Շատ լավ է։", "ok4": "Բրավո՜, ինքդ գտար։", "ok5": "Ճիշտ է։ Կեցցե՛ս։", "no1": "Փորձի՛ր նորից։", "no2": "Համարյա ստացվեց։ Մեկ էլ փորձի՛ր։", "hint": "Նայի՛ր, ահա այստեղ է՝", "star": "Դու աստղ ստացար։", "levelup": "Նոր մակարդակ։ Դու շատ լավ ես աշխատել։", "pop_done": "Բոլոր պղպջակները պայթեցրիր։ Ապրե՛ս։", "row": "Շարքը լցվեց։ Հիանալի է։", "paint_done": "Ինչ գեղեցիկ նկար է։", "doll_done": "Տիկնիկը շատ գեղեցիկ է։", "c_red": "կարմիր", "c_blue": "կապույտ", "c_yellow": "դեղին", "c_green": "կանաչ", "c_orange": "նարնջագույն", "c_purple": "մանուշակագույն", "c_pink": "վարդագույն", "c_black": "սև", "c_brown": "շագանակագույն", "c_white": "սպիտակ", "n1": "մեկ", "n2": "երկու", "n3": "երեք", "n4": "չորս", "n5": "հինգ", "n6": "վեց", "n7": "յոթ", "n8": "ութ", "n9": "ինը", "n10": "տասը", "n11": "տասնմեկ", "n12": "տասներկու", "n13": "տասներեք", "n14": "տասնչորս", "n15": "տասնհինգ", "n16": "տասնվեց", "n17": "տասնյոթ", "n18": "տասնութ", "n19": "տասնինը", "n20": "քսան", "a_cat": "կատուն", "a_dog": "շունը", "a_cow": "կովը", "a_horse": "ձին", "a_sheep": "ոչխարը", "a_pig": "խոզը", "a_hen": "հավը", "a_rabbit": "նապաստակը", "a_bear": "արջը", "a_lion": "առյուծը", "a_elephant": "փիղը", "a_fish": "ձուկը", "a_bird": "թռչունը", "a_monkey": "կապիկը", "a_frog": "գորտը", "s_circle": "շրջան", "s_square": "քառակուսի", "s_triangle": "եռանկյուն", "s_star": "աստղ", "s_heart": "սիրտ", "s_rect": "ուղղանկյուն", "L1": "Այբ։ Արև։", "L2": "Բեն։ Բադ։", "L3": "Գիմ։ Գազար։", "L4": "Դա։ Դդում։", "L5": "Եչ։ Եղնիկ։", "L6": "Զա։ Զատիկ։", "L7": "Է։ Էշ։", "L8": "Ըթ։ Ընկույզ։", "L9": "Թո։ Թիթեռ։", "L10": "Ժե։ Ժամացույց։", "L11": "Ինի։ Ինքնաթիռ։", "L12": "Լյուն։ Լուսին։", "L13": "Խե։ Խնձոր։", "L14": "Ծա։ Ծաղիկ։", "L15": "Կեն։ Կատու։", "L16": "Հո։ Հավ։", "L17": "Ձա։ Ձուկ։", "L18": "Ղատ։ Ղողանջ։", "L19": "Ճե։ Ճուտիկ։", "L20": "Մեն։ Մեղու։", "L21": "Յի։ Յոթ։", "L22": "Նու։ Նապաստակ։", "L23": "Շա։ Շուն։", "L24": "Ո։ Ոզնի։", "L25": "Չա։ Չղջիկ։", "L26": "Պե։ Պանիր։", "L27": "Ջե։ Ջուր։", "L28": "Ռա։ Ռադիո։", "L29": "Սե։ Սունկ։", "L30": "Վեվ։ Վարդ։", "L31": "Տյուն։ Տուն։", "L32": "Րե։ Գիրք։", "L33": "Ցո։ Ցուլ։", "L34": "Ու։ Ուղտ։", "L35": "Փյուր։ Փիղ։", "L36": "Քե։ Քար։", "L37": "Եվ։ Երևան։", "L38": "Օ։ Օձ։", "L39": "Ֆե։ Ֆուտբոլ։", "restart": "Եկ նորից սկսենք։", "total": "Ընդամենը՝", "count_q": "Քանի՞ հատ կա։", "p_pattern": "Ի՞նչ է հաջորդը։ Շարունակի՛ր շարքը։", "break": "Արևիկը մի քիչ հոգնեց։ Եկ հանգստանանք, ջուր խմենք և մի քիչ խաղանք դրսում։", "break_end": "Հանգստացանք։ Եկ նորից խաղանք։", "W1": "Արև։", "fs1": "Ո՞ր նկարն է սկսվում «ա» ձայնով։", "W2": "Բադ։", "fs2": "Ո՞ր նկարն է սկսվում «բը» ձայնով։", "W3": "Գազար։", "fs3": "Ո՞ր նկարն է սկսվում «գը» ձայնով։", "W4": "Դդում։", "fs4": "Ո՞ր նկարն է սկսվում «դը» ձայնով։", "W5": "Եղնիկ։", "fs5": "Ո՞ր նկարն է սկսվում «յե» ձայնով։", "W6": "Զատիկ։", "fs6": "Ո՞ր նկարն է սկսվում «զը» ձայնով։", "W7": "Էշ։", "fs7": "Ո՞ր նկարն է սկսվում «է» ձայնով։", "W8": "Ընկույզ։", "fs8": "Ո՞ր նկարն է սկսվում «ը» ձայնով։", "W9": "Թիթեռ։", "fs9": "Ո՞ր նկարն է սկսվում «թը» ձայնով։", "W10": "Ժամացույց։", "fs10": "Ո՞ր նկարն է սկսվում «ժը» ձայնով։", "W11": "Ինքնաթիռ։", "fs11": "Ո՞ր նկարն է սկսվում «ի» ձայնով։", "W12": "Լուսին։", "fs12": "Ո՞ր նկարն է սկսվում «լը» ձայնով։", "W13": "Խնձոր։", "fs13": "Ո՞ր նկարն է սկսվում «խը» ձայնով։", "W14": "Ծաղիկ։", "fs14": "Ո՞ր նկարն է սկսվում «ծը» ձայնով։", "W15": "Կատու։", "fs15": "Ո՞ր նկարն է սկսվում «կը» ձայնով։", "W16": "Հավ։", "fs16": "Ո՞ր նկարն է սկսվում «հը» ձայնով։", "W17": "Ձուկ։", "fs17": "Ո՞ր նկարն է սկսվում «ձը» ձայնով։", "W18": "Ղողանջ։", "fs18": "Ո՞ր նկարն է սկսվում «ղը» ձայնով։", "W19": "Ճուտիկ։", "fs19": "Ո՞ր նկարն է սկսվում «ճը» ձայնով։", "W20": "Մեղու։", "fs20": "Ո՞ր նկարն է սկսվում «մը» ձայնով։", "W21": "Յոթ։", "fs21": "Ո՞ր նկարն է սկսվում «յը» ձայնով։", "W22": "Նապաստակ։", "fs22": "Ո՞ր նկարն է սկսվում «նը» ձայնով։", "W23": "Շուն։", "fs23": "Ո՞ր նկարն է սկսվում «շը» ձայնով։", "W24": "Ոզնի։", "fs24": "Ո՞ր նկարն է սկսվում «վո» ձայնով։", "W25": "Չղջիկ։", "fs25": "Ո՞ր նկարն է սկսվում «չը» ձայնով։", "W26": "Պանիր։", "fs26": "Ո՞ր նկարն է սկսվում «պը» ձայնով։", "W27": "Ջուր։", "fs27": "Ո՞ր նկարն է սկսվում «ջը» ձայնով։", "W28": "Ռադիո։", "fs28": "Ո՞ր նկարն է սկսվում «ռը» ձայնով։", "W29": "Սունկ։", "fs29": "Ո՞ր նկարն է սկսվում «սը» ձայնով։", "W30": "Վարդ։", "fs30": "Ո՞ր նկարն է սկսվում «վը» ձայնով։", "W31": "Տուն։", "fs31": "Ո՞ր նկարն է սկսվում «տը» ձայնով։", "W32": "Գիրք։", "W33": "Ցուլ։", "fs33": "Ո՞ր նկարն է սկսվում «ցը» ձայնով։", "W34": "Ուղտ։", "fs34": "Ո՞ր նկարն է սկսվում «ու» ձայնով։", "W35": "Փիղ։", "fs35": "Ո՞ր նկարն է սկսվում «փը» ձայնով։", "W36": "Քար։", "fs36": "Ո՞ր նկարն է սկսվում «քը» ձայնով։", "W37": "Երևան։", "W38": "Օձ։", "fs38": "Ո՞ր նկարն է սկսվում «օ» ձայնով։", "W39": "Ֆուտբոլ։", "fs39": "Ո՞ր նկարն է սկսվում «ֆը» ձայնով։", "p_trace": "Մատով նկարի՛ր տառը։", "op_big": "Ցույց տո՛ւր մեծը։", "op_small": "Ցույց տո՛ւր փոքրը։", "op_many": "Որտե՞ղ են ավելի շատ։", "op_few": "Որտե՞ղ են ավելի քիչ։", "op_biggest": "Ցույց տո՛ւր ամենամեծը։", "op_smallest": "Ցույց տո՛ւր ամենափոքրը։", "p_sort": "Դի՛ր ճիշտ զամբյուղի մեջ։", "t_lip": "Ընտրի՛ր գույնը և ներկի՛ր շրթունքները։", "t_shadow": "Վրձինով ներկի՛ր աչքերի կոպերը։", "t_blush": "Ներկի՛ր այտերը։", "t_cut": "Մկրատով կտրի՛ր մազերը։", "t_grow": "Շփի՛ր մազերը, որ երկարեն։", "t_dye": "Ընտրի՛ր գույնը և դիպի՛ր մազերին։", "t_dress": "Ընտրի՛ր հագուստը և դիպի՛ր տիկնիկին։", "t_acc": "Զարդը դի՛ր իր տեղը։", "t_wipe": "Սպունգով մաքրի՛ր շպարը։", "here": "Այստեղ, գծիկներով տեղում։", "home_back": "Ի՞նչ խաղանք հիմա։", "t_nails": "Ներկի՛ր եղունգները։", "t_mascara": "Տուշով երկարացրո՛ւ թարթիչները։", "t_face": "Ընտրի՛ր նկարը և դի՛ր դեմքին։", "t_style": "Ընտրի՛ր սանրվածքը և դիպի՛ր մազերին։", "t_wash": "Եկ լողացնենք տիկնիկին։", "t_scene": "Ո՞ւր գնանք։", "t_photo": "Ժպտա՛։ Լուսանկարում եմ։", "t_pickdoll": "Ընտրի՛ր քո տիկնիկին։", "d_wow1": "Վա՜յ, ինչ գեղեցիկ է։", "d_wow2": "Ինձ շատ է դուր գալիս։", "d_wow3": "Շնորհակալություն, ընկերուհի՛ս։", "d_clean": "Ինչ մաքուր եմ։", "k_pick": "Ի՞նչ թխենք այսօր։", "k_recipe": "Նայի՛ր բաղադրատոմսին և լցրո՛ւ թասի մեջ։", "k_flour": "ալյուր", "k_egg": "ձու", "k_milk": "կաթ", "k_sugar": "շաքարավազ", "k_butter": "կարագ", "k_choc": "շոկոլադ", "k_need_eggs": "Պետք է այսքան ձու՝", "k_wrong": "Սա պետք չէ թխվածքի համար։", "k_enough": "Բավական է, սա արդեն կա։", "k_mix": "Հիմա խառնի՛ր։ Պտտի՛ր մատդ թասի մեջ։", "k_pour": "Լցրո՛ւ կաղապարների մեջ։ Դիպի՛ր ամեն մեկին։", "k_roll": "Մատով հարթեցրո՛ւ խմորը։", "k_cut": "Ընտրի՛ր ձևը և կտրի՛ր թխվածքաբլիթները։", "k_bake": "Դի՛ր ջեռոցի մեջ։ Սեղմի՛ր ջեռոցին։", "k_wait": "Սպասենք, թխվում է։", "k_ready": "Զնգ։ Պատրաստ է։", "k_cream": "Ընտրի՛ր կրեմի գույնը և քսի՛ր։", "k_top": "Զարդարի՛ր։ Քաշի՛ր պտուղներն ու զարդերը։", "k_eat": "Համեցե՛ք։ Դիպի՛ր և կծի՛ր։", "k_yum": "Մմմ, շատ համով է։", "k_again": "Եկ նորից թխենք։", "s_circle_k": "շրջան", "k_hot": "Զգույշ, տաք է։", "pz_start": "Եկ պիցցա պատրաստենք։ Մատով բացի՛ր խմորը։", "pz_sauce": "Գդալով լոլիկի սոուս քսի՛ր։", "pz_cheese": "Պանիր ցանի՛ր։", "pz_top": "Դի՛ր այն, ինչ սիրում ես։", "pz_order": "Հաճախորդն ուզում է՝", "pz_and": "նաև", "pz_need": "Նայի՛ր պատվերին, մի բան պակաս է։", "pz_cut": "Կտրի՛ր պիցցան։ Մատով անցկացրո՛ւ պիցցայի վրայով։", "pz_eat": "Վերցրո՛ւ մի կտոր։", "tp_pep": "երշիկ", "tp_mush": "սունկ", "tp_olive": "ձիթապտուղ", "tp_pepper": "բիբար", "tp_tom": "լոլիկ", "tp_basil": "ռեհան", "tp_corn": "եգիպտացորեն", "ic_want": "Բարև։ Ինձ պաղպաղակ տուր, խնդրում եմ։", "ic_scoop": "գնդիկ", "ic_serve": "Երբ պատրաստ լինի, սեղմի՛ր զանգին։", "ic_thanks": "Շնորհակալություն։ Շատ համով է։", "ic_wrong": "Ոչ, ես այլ պաղպաղակ էի ուզում։ Նայի՛ր նկարին։", "ic_next": "Հաջորդ հաճախորդը։"};
+const PH = {"welcome": "Բարև, սիրելիս։ Ես Արևիկն եմ։ Ընտրիր խաղը։", "p_color": "Գտի՛ր գույնը՝", "p_animal": "Որտե՞ղ է", "p_shape": "Գտի՛ր ձևը՝", "p_letter": "Գտի՛ր տառը՝", "p_count": "Եկ հաշվենք։ Մատով դիպի՛ր ամեն մեկին։", "p_memory": "Գտի՛ր նույն նկարները։", "p_pop": "Սեղմի՛ր պղպջակները և հաշվի՛ր ինձ հետ։", "p_blocks": "Լցրո՛ւ շարքը գունավոր խորանարդներով։", "p_paint": "Ընտրի՛ր գույնը և ներկի՛ր նկարը։", "p_draw": "Նկարի՛ր ինչ ուզում ես։", "p_doll": "Վերցրո՛ւ գործիքը և զարդարի՛ր տիկնիկին։", "ok1": "Ապրե՛ս։", "ok2": "Հիանալի է։", "ok3": "Շատ լավ է։", "ok4": "Բրավո՜, ինքդ գտար։", "ok5": "Ճիշտ է։ Կեցցե՛ս։", "no1": "Փորձի՛ր նորից։", "no2": "Համարյա ստացվեց։ Մեկ էլ փորձի՛ր։", "hint": "Նայի՛ր, ահա այստեղ է՝", "star": "Դու աստղ ստացար։", "levelup": "Նոր մակարդակ։ Դու շատ լավ ես աշխատել։", "pop_done": "Բոլոր պղպջակները պայթեցրիր։ Ապրե՛ս։", "row": "Շարքը լցվեց։ Հիանալի է։", "paint_done": "Ինչ գեղեցիկ նկար է։", "doll_done": "Տիկնիկը շատ գեղեցիկ է։", "c_red": "կարմիր", "c_blue": "կապույտ", "c_yellow": "դեղին", "c_green": "կանաչ", "c_orange": "նարնջագույն", "c_purple": "մանուշակագույն", "c_pink": "վարդագույն", "c_black": "սև", "c_brown": "շագանակագույն", "c_white": "սպիտակ", "n1": "մեկ", "n2": "երկու", "n3": "երեք", "n4": "չորս", "n5": "հինգ", "n6": "վեց", "n7": "յոթ", "n8": "ութ", "n9": "ինը", "n10": "տասը", "n11": "տասնմեկ", "n12": "տասներկու", "n13": "տասներեք", "n14": "տասնչորս", "n15": "տասնհինգ", "n16": "տասնվեց", "n17": "տասնյոթ", "n18": "տասնութ", "n19": "տասնինը", "n20": "քսան", "a_cat": "կատուն", "a_dog": "շունը", "a_cow": "կովը", "a_horse": "ձին", "a_sheep": "ոչխարը", "a_pig": "խոզը", "a_hen": "հավը", "a_rabbit": "նապաստակը", "a_bear": "արջը", "a_lion": "առյուծը", "a_elephant": "փիղը", "a_fish": "ձուկը", "a_bird": "թռչունը", "a_monkey": "կապիկը", "a_frog": "գորտը", "s_circle": "շրջան", "s_square": "քառակուսի", "s_triangle": "եռանկյուն", "s_star": "աստղ", "s_heart": "սիրտ", "s_rect": "ուղղանկյուն", "L1": "Այբ։ Արև։", "L2": "Բեն։ Բադ։", "L3": "Գիմ։ Գազար։", "L4": "Դա։ Դդում։", "L5": "Եչ։ Եղնիկ։", "L6": "Զա։ Զատիկ։", "L7": "Է։ Էշ։", "L8": "Ըթ։ Ընկույզ։", "L9": "Թո։ Թիթեռ։", "L10": "Ժե։ Ժամացույց։", "L11": "Ինի։ Ինքնաթիռ։", "L12": "Լյուն։ Լուսին։", "L13": "Խե։ Խնձոր։", "L14": "Ծա։ Ծաղիկ։", "L15": "Կեն։ Կատու։", "L16": "Հո։ Հավ։", "L17": "Ձա։ Ձուկ։", "L18": "Ղատ։ Ղողանջ։", "L19": "Ճե։ Ճուտիկ։", "L20": "Մեն։ Մեղու։", "L21": "Յի։ Յոթ։", "L22": "Նու։ Նապաստակ։", "L23": "Շա։ Շուն։", "L24": "Ո։ Ոզնի։", "L25": "Չա։ Չղջիկ։", "L26": "Պե։ Պանիր։", "L27": "Ջե։ Ջուր։", "L28": "Ռա։ Ռադիո։", "L29": "Սե։ Սունկ։", "L30": "Վեվ։ Վարդ։", "L31": "Տյուն։ Տուն։", "L32": "Րե։ Գիրք։", "L33": "Ցո։ Ցուլ։", "L34": "Ու։ Ուղտ։", "L35": "Փյուր։ Փիղ։", "L36": "Քե։ Քար։", "L37": "Եվ։ Երևան։", "L38": "Օ։ Օձ։", "L39": "Ֆե։ Ֆուտբոլ։", "restart": "Եկ նորից սկսենք։", "total": "Ընդամենը՝", "count_q": "Քանի՞ հատ կա։", "p_pattern": "Ի՞նչ է հաջորդը։ Շարունակի՛ր շարքը։", "break": "Արևիկը մի քիչ հոգնեց։ Եկ հանգստանանք, ջուր խմենք և մի քիչ խաղանք դրսում։", "break_end": "Հանգստացանք։ Եկ նորից խաղանք։", "W1": "Արև։", "fs1": "Ո՞ր նկարն է սկսվում «ա» ձայնով։", "W2": "Բադ։", "fs2": "Ո՞ր նկարն է սկսվում «բը» ձայնով։", "W3": "Գազար։", "fs3": "Ո՞ր նկարն է սկսվում «գը» ձայնով։", "W4": "Դդում։", "fs4": "Ո՞ր նկարն է սկսվում «դը» ձայնով։", "W5": "Եղնիկ։", "fs5": "Ո՞ր նկարն է սկսվում «յե» ձայնով։", "W6": "Զատիկ։", "fs6": "Ո՞ր նկարն է սկսվում «զը» ձայնով։", "W7": "Էշ։", "fs7": "Ո՞ր նկարն է սկսվում «է» ձայնով։", "W8": "Ընկույզ։", "fs8": "Ո՞ր նկարն է սկսվում «ը» ձայնով։", "W9": "Թիթեռ։", "fs9": "Ո՞ր նկարն է սկսվում «թը» ձայնով։", "W10": "Ժամացույց։", "fs10": "Ո՞ր նկարն է սկսվում «ժը» ձայնով։", "W11": "Ինքնաթիռ։", "fs11": "Ո՞ր նկարն է սկսվում «ի» ձայնով։", "W12": "Լուսին։", "fs12": "Ո՞ր նկարն է սկսվում «լը» ձայնով։", "W13": "Խնձոր։", "fs13": "Ո՞ր նկարն է սկսվում «խը» ձայնով։", "W14": "Ծաղիկ։", "fs14": "Ո՞ր նկարն է սկսվում «ծը» ձայնով։", "W15": "Կատու։", "fs15": "Ո՞ր նկարն է սկսվում «կը» ձայնով։", "W16": "Հավ։", "fs16": "Ո՞ր նկարն է սկսվում «հը» ձայնով։", "W17": "Ձուկ։", "fs17": "Ո՞ր նկարն է սկսվում «ձը» ձայնով։", "W18": "Ղողանջ։", "fs18": "Ո՞ր նկարն է սկսվում «ղը» ձայնով։", "W19": "Ճուտիկ։", "fs19": "Ո՞ր նկարն է սկսվում «ճը» ձայնով։", "W20": "Մեղու։", "fs20": "Ո՞ր նկարն է սկսվում «մը» ձայնով։", "W21": "Յոթ։", "fs21": "Ո՞ր նկարն է սկսվում «յը» ձայնով։", "W22": "Նապաստակ։", "fs22": "Ո՞ր նկարն է սկսվում «նը» ձայնով։", "W23": "Շուն։", "fs23": "Ո՞ր նկարն է սկսվում «շը» ձայնով։", "W24": "Ոզնի։", "fs24": "Ո՞ր նկարն է սկսվում «վո» ձայնով։", "W25": "Չղջիկ։", "fs25": "Ո՞ր նկարն է սկսվում «չը» ձայնով։", "W26": "Պանիր։", "fs26": "Ո՞ր նկարն է սկսվում «պը» ձայնով։", "W27": "Ջուր։", "fs27": "Ո՞ր նկարն է սկսվում «ջը» ձայնով։", "W28": "Ռադիո։", "fs28": "Ո՞ր նկարն է սկսվում «ռը» ձայնով։", "W29": "Սունկ։", "fs29": "Ո՞ր նկարն է սկսվում «սը» ձայնով։", "W30": "Վարդ։", "fs30": "Ո՞ր նկարն է սկսվում «վը» ձայնով։", "W31": "Տուն։", "fs31": "Ո՞ր նկարն է սկսվում «տը» ձայնով։", "W32": "Գիրք։", "W33": "Ցուլ։", "fs33": "Ո՞ր նկարն է սկսվում «ցը» ձայնով։", "W34": "Ուղտ։", "fs34": "Ո՞ր նկարն է սկսվում «ու» ձայնով։", "W35": "Փիղ։", "fs35": "Ո՞ր նկարն է սկսվում «փը» ձայնով։", "W36": "Քար։", "fs36": "Ո՞ր նկարն է սկսվում «քը» ձայնով։", "W37": "Երևան։", "W38": "Օձ։", "fs38": "Ո՞ր նկարն է սկսվում «օ» ձայնով։", "W39": "Ֆուտբոլ։", "fs39": "Ո՞ր նկարն է սկսվում «ֆը» ձայնով։", "p_trace": "Մատով նկարի՛ր տառը։", "op_big": "Ցույց տո՛ւր մեծը։", "op_small": "Ցույց տո՛ւր փոքրը։", "op_many": "Որտե՞ղ են ավելի շատ։", "op_few": "Որտե՞ղ են ավելի քիչ։", "op_biggest": "Ցույց տո՛ւր ամենամեծը։", "op_smallest": "Ցույց տո՛ւր ամենափոքրը։", "p_sort": "Դի՛ր ճիշտ զամբյուղի մեջ։", "t_lip": "Ընտրի՛ր գույնը և ներկի՛ր շրթունքները։", "t_shadow": "Վրձինով ներկի՛ր աչքերի կոպերը։", "t_blush": "Ներկի՛ր այտերը։", "t_cut": "Մկրատով կտրի՛ր մազերը։", "t_grow": "Շփի՛ր մազերը, որ երկարեն։", "t_dye": "Ընտրի՛ր գույնը և դիպի՛ր մազերին։", "t_dress": "Ընտրի՛ր հագուստը և դիպի՛ր տիկնիկին։", "t_acc": "Զարդը դի՛ր իր տեղը։", "t_wipe": "Սպունգով մաքրի՛ր շպարը։", "here": "Այստեղ, գծիկներով տեղում։", "home_back": "Ի՞նչ խաղանք հիմա։", "t_nails": "Ներկի՛ր եղունգները։", "t_mascara": "Տուշով երկարացրո՛ւ թարթիչները։", "t_face": "Ընտրի՛ր նկարը և դի՛ր դեմքին։", "t_style": "Ընտրի՛ր սանրվածքը և դիպի՛ր մազերին։", "t_wash": "Եկ լողացնենք տիկնիկին։", "t_scene": "Ո՞ւր գնանք։", "t_photo": "Ժպտա՛։ Լուսանկարում եմ։", "t_pickdoll": "Ընտրի՛ր քո տիկնիկին։", "d_wow1": "Վա՜յ, ինչ գեղեցիկ է։", "d_wow2": "Ինձ շատ է դուր գալիս։", "d_wow3": "Շնորհակալություն, ընկերուհի՛ս։", "d_clean": "Ինչ մաքուր եմ։", "k_pick": "Ի՞նչ թխենք այսօր։", "k_recipe": "Նայի՛ր բաղադրատոմսին և լցրո՛ւ թասի մեջ։", "k_flour": "ալյուր", "k_egg": "ձու", "k_milk": "կաթ", "k_sugar": "շաքարավազ", "k_butter": "կարագ", "k_choc": "շոկոլադ", "k_need_eggs": "Պետք է այսքան ձու՝", "k_wrong": "Սա պետք չէ թխվածքի համար։", "k_enough": "Բավական է, սա արդեն կա։", "k_mix": "Հիմա խառնի՛ր։ Պտտի՛ր մատդ թասի մեջ։", "k_pour": "Լցրո՛ւ կաղապարների մեջ։ Դիպի՛ր ամեն մեկին։", "k_roll": "Մատով հարթեցրո՛ւ խմորը։", "k_cut": "Ընտրի՛ր ձևը և կտրի՛ր թխվածքաբլիթները։", "k_bake": "Դի՛ր ջեռոցի մեջ։ Սեղմի՛ր ջեռոցին։", "k_wait": "Սպասենք, թխվում է։", "k_ready": "Զնգ։ Պատրաստ է։", "k_cream": "Ընտրի՛ր կրեմի գույնը և քսի՛ր։", "k_top": "Զարդարի՛ր։ Քաշի՛ր պտուղներն ու զարդերը։", "k_eat": "Համեցե՛ք։ Դիպի՛ր և կծի՛ր։", "k_yum": "Մմմ, շատ համով է։", "k_again": "Եկ նորից թխենք։", "s_circle_k": "շրջան", "k_hot": "Զգույշ, տաք է։", "pz_start": "Եկ պիցցա պատրաստենք։ Մատով բացի՛ր խմորը։", "pz_sauce": "Գդալով լոլիկի սոուս քսի՛ր։", "pz_cheese": "Պանիր ցանի՛ր։", "pz_top": "Դի՛ր այն, ինչ սիրում ես։", "pz_order": "Հաճախորդն ուզում է՝", "pz_and": "նաև", "pz_need": "Նայի՛ր պատվերին, մի բան պակաս է։", "pz_cut": "Կտրի՛ր պիցցան։ Մատով անցկացրո՛ւ պիցցայի վրայով։", "pz_eat": "Վերցրո՛ւ մի կտոր։", "tp_pep": "երշիկ", "tp_mush": "սունկ", "tp_olive": "ձիթապտուղ", "tp_pepper": "բիբար", "tp_tom": "լոլիկ", "tp_basil": "ռեհան", "tp_corn": "եգիպտացորեն", "ic_want": "Բարև։ Ինձ պաղպաղակ տուր, խնդրում եմ։", "ic_scoop": "գնդիկ", "ic_serve": "Երբ պատրաստ լինի, սեղմի՛ր զանգին։", "ic_thanks": "Շնորհակալություն։ Շատ համով է։", "ic_wrong": "Ոչ, ես այլ պաղպաղակ էի ուզում։ Նայի՛ր նկարին։", "ic_next": "Հաջորդ հաճախորդը։", "sm_start": "Եկ մրգային կոկտեյլ պատրաստենք։", "sm_order": "Ինձ կոկտեյլ, խնդրում եմ՝", "sm_board": "Դի՛ր մրգերը տախտակին։", "sm_cut": "Դանակով կտրի՛ր մրգերը։ Մատով անցկացրո՛ւ։", "sm_blend": "Սեղմի՛ր կոճակը, որ խառնվի։", "sm_color": "Ստացվեց՝", "sm_pour": "Լցրո՛ւ բաժակի մեջ։", "sm_deco": "Զարդարի՛ր բաժակը և տո՛ւր հաճախորդին։", "fr_straw": "ելակ", "fr_banana": "բանան", "fr_blue": "հապալաս", "fr_kiwi": "կիվի", "fr_orange": "նարինջ", "fr_melon": "ձմերուկ", "sw_start": "Եկ սենդվիչ պատրաստենք։ Նայի՛ր պատվերին։", "sw_hide": "Լավ հիշի՛ր պատվերը։", "sw_order": "Ներքևից վերև դի՛ր նույն հերթականությամբ։", "sw_wrong": "Հերթականությունը այլ էր։ Փորձի՛ր նորից։", "ing_bread": "հաց", "ing_cheese": "պանիր", "ing_cucumber": "վարունգ", "ing_lettuce": "սալաթ", "snd_q": "Ո՞վ է այսպես ասում՝", "snd_cat": "մյաու", "snd_dog": "հաֆ, հաֆ", "snd_cow": "մուուու", "snd_sheep": "բեեե", "snd_hen": "կըտ, կըտ, կըտ", "snd_frog": "կվա, կվա", "snd_lion": "ռռռռռ", "snd_pig": "խռը, խռը", "snd_horse": "իհի հիհի", "snd_bird": "ծիվ, ծիվ", "add_q": "Քանի՞ է ընդամենը։", "lc_q": "Գտի՛ր այս տառի մեծատառը։", "sh_obj": "Ո՞ր իրն է նման՝", "mix_ry": "Եթե խառնենք կարմիրն ու դեղինը, ի՞նչ գույն կստանանք։", "mix_by": "Եթե խառնենք կապույտն ու դեղինը, ի՞նչ գույն կստանանք։", "mix_rb": "Եթե խառնենք կարմիրն ու կապույտը, ի՞նչ գույն կստանանք։", "mix_rw": "Եթե խառնենք կարմիրն ու սպիտակը, ի՞նչ գույն կստանանք։"};
 const $ = s => document.querySelector(s);
 const rnd = n => Math.floor(Math.random()*n);
 const pick = a => a[rnd(a.length)];
@@ -571,8 +592,8 @@ function openMode(id){
   $('#gTitle').textContent = m.title;
   const lv = $('#levels'); lv.innerHTML = '';
   if (m.levels){
-    for (let i=1;i<=3;i++){
-      const b = el('button','lv'+(level(id)===i?' on':''), String(i));
+    for (let i=1;i<=(m.max||3);i++){
+      const b = el('button','lv'+(level(id)===i?' on':''), i === 4 ? '⭐' : String(i));
       b.setAttribute('aria-label','Մակարդակ '+i);
       b.onclick = () => { setLevel(id,i); store.set('prog_'+id, {n:0,g:0}); openMode(id); };
       lv.appendChild(b);
@@ -622,7 +643,7 @@ function levelProgress(id, firstTry){
   const pk = 'prog_'+id; const pr = store.get(pk, {n:0, g:0}); pr.n++; if (firstTry) pr.g++;
   let res = false; const R = roundsFor(id);
   if (pr.n >= R){
-    if (pr.g >= Math.ceil(R*0.6)){ if (level(id) < 3){ setLevel(id, level(id)+1); res = 'up'; } else res = 'top'; }
+    if (pr.g >= Math.ceil(R*0.6)){ if (level(id) < ((MODES[id] && MODES[id].max) || 3)){ setLevel(id, level(id)+1); res = 'up'; } else res = 'top'; }
     pr.n = 0; pr.g = 0;
   }
   store.set(pk, pr); showProgress(id); return res;
@@ -704,8 +725,67 @@ function choose(pool, n, key, bad){
   return {target, list};
 }
 
-MODES.colors = { title:'Գույներ', icon:'🎨', bg:'#ff5d8f', levels:true, sec:'learn',
+/* ---------- level 4 (⭐): a new way to play the same subject ---------- */
+const L4 = {
+  colors(st){   // colour mixing
+    const MIX = [['mix_ry','orange',['red','yellow']],['mix_by','green',['blue','yellow']],['mix_rb','purple',['red','blue']],['mix_rw','pink',['red','white']]];
+    return quiz(st, {id:'colors', make(){
+      const [key, ans, [a,b]] = fromBag('mix4', MIX);
+      const hex = k => COLORS.find(c=>c.k===k).hex;
+      const top = el('div','mixrow', `<span class="mixblob" style="background:${hex(a)}"></span><b>+</b><span class="mixblob" style="background:${hex(b)}"></span><b>=</b><span class="mixblob q">?</span>`);
+      const opts = shuffle([ans, ...shuffle(['orange','green','purple','pink','brown'].filter(k=>k!==ans)).slice(0,2)]);
+      return { target:key, top, ask:[key], options: opts.map(k=>({ok:k===ans, cls:'blob', bg:hex(k), label:PH['c_'+k]})),
+        onRight(){ const q = top.querySelector('.q'); q.style.background = hex(ans); q.textContent = ''; }, rightSay:['c_'+ans] };
+    }});
+  },
+  animals(st){  // who says this?
+    const SND = ['cat','dog','cow','sheep','hen','frog','lion','pig','horse','bird'];
+    const em = k => ANIMALS.find(a=>a[0]===k)[1];
+    return quiz(st, {id:'animals', make(){
+      const t = fromBag('snd4', SND); const opts = shuffle([t, ...shuffle(SND.filter(k=>k!==t)).slice(0,2)]);
+      const top = el('div','fsletter', '🔊'); top.onclick = () => say(['snd_q','snd_'+t]);
+      return { target:t, top, ask:['snd_q','snd_'+t], options: opts.map(k=>({ok:k===t, html:`<span class="em">${em(k)}</span>`, label:PH['a_'+k], tapSay:'snd_'+k})), rightSay:['a_'+t] };
+    }});
+  },
+  shapes(st){   // which real thing has this shape?
+    const OBJ = {circle:['⚽','🍩','🕐','🍪','🌕','🏀'], triangle:['🍕','⛺','🔺','🍙'], square:['🎁','🧊','📦','🧇'], star:['⭐','🌟','✴️'], heart:['💖','❤️','💝']};
+    const SH = Object.keys(OBJ);
+    return quiz(st, {id:'shapes', make(){
+      const t = fromBag('obj4', SH); const others = shuffle(SH.filter(s=>s!==t)).slice(0,2);
+      const top = el('div','fsletter', `<svg viewBox="0 0 100 100" width="90" height="90" fill="none" stroke="#ff5d8f" stroke-width="6">${SHAPES[t==='square'?'square':t]}</svg>`);
+      const opts = shuffle([[t, pick(OBJ[t])], ...others.map(s=>[s, pick(OBJ[s])])]);
+      return { target:t, top, ask:['sh_obj','s_'+t], options: opts.map(([s,e])=>({ok:s===t, html:`<span class="em">${e}</span>`, label:e})), rightSay:['s_'+t] };
+    }});
+  },
+  letters(st){  // small letter → find the capital
+    const pool = LETTER_ORDER.filter(i=>i!==36);
+    return quiz(st, {id:'letters', make(){
+      const {target, list} = choose(pool, 4, 'lc4', l=>CONFUSABLE.some(([a,b])=>l.includes(a)&&l.includes(b)));
+      const n = firstChars(target), lower = LETTERS[target].slice(n), upper = i => LETTERS[i].slice(0, firstChars(i));
+      const top = el('div','fsletter', lower);
+      return { target, top, ask:['lc_q'], options: list.map((i,j)=>({ok:i===target, html:`<span class="let" style="color:${LETTER_TINT[(i+j)%LETTER_TINT.length]}">${upper(i)}</span>`, label:upper(i)})),
+        onRight(rv){ rv.innerHTML = `<span class="big">${LETTER_EMOJI[target]}</span><span>${upper(target)}${lower}</span>`; }, rightSay:['L'+(target+1)] };
+    }});
+  },
+  count(st){    // first addition with objects
+    return quiz(st, {id:'count', make(){
+      const a = 1 + rnd(3), b = 1 + rnd(3), n = a + b; const em = fromBag('countem', COUNT_EMOJI);
+      const box = el('div','countbox addbox'); let tapped = 0;
+      const group = k => { const g = el('div','addgrp'); for (let i=0;i<k;i++){ const o = el('button','cobj', em); o.setAttribute('aria-label', em);
+        o.onclick = () => { if (o.classList.contains('done')) return; tapped++; o.classList.add('done'); o.appendChild(el('span','badge', String(tapped)));
+          if (tapped === n){ say(['n'+n,'total','n'+n], `${n}։ Ընդամենը՝ ${n}`); document.querySelectorAll('.opts').forEach(x=>x.classList.remove('wait')); } else say('n'+tapped, String(tapped)); };
+        g.appendChild(o); } return g; };
+      box.append(group(a), el('b','plus','+'), group(b));
+      const nums = new Set([n]); while (nums.size < 3) nums.add(2 + rnd(5));
+      return { target:`${a}+${b}`, top:box, ask:['add_q'], wait:true,
+        options: shuffle([...nums]).map(v=>({ok:v===n, html:`<span class="numwrap"><span class="num" style="color:${LETTER_TINT[v%7]}">${v}</span><span class="dots">${'●'.repeat(v)}</span></span>`, label:String(v)})), rightSay:['n'+n] };
+    }});
+  }
+};
+
+MODES.colors = { max:4, title:'Գույներ', icon:'🎨', bg:'#ff5d8f', levels:true, sec:'learn',
   start(st, lv){
+    if (lv === 4) return L4.colors(st);
     const pool = COLORS.slice(0, [0,5,8,10][lv]);
     return quiz(st, {id:'colors', make(prev){
       const {target, list} = choose(pool, nOpts(lv), current+lv);
@@ -714,8 +794,9 @@ MODES.colors = { title:'Գույներ', icon:'🎨', bg:'#ff5d8f', levels:true,
         rightSay:['c_'+target.k] };
     }});
   }};
-MODES.animals = { title:'Կենդանիներ', icon:'🐶', bg:'#ff9f1c', levels:true, sec:'learn',
+MODES.animals = { max:4, title:'Կենդանիներ', icon:'🐶', bg:'#ff9f1c', levels:true, sec:'learn',
   start(st, lv){
+    if (lv === 4) return L4.animals(st);
     const pool = ANIMALS.slice(0, [0,6,10,15][lv]);
     return quiz(st, {id:'animals', make(prev){
       const {target, list} = choose(pool, nOpts(lv), current+lv);
@@ -724,8 +805,9 @@ MODES.animals = { title:'Կենդանիներ', icon:'🐶', bg:'#ff9f1c', level
         rightSay:['a_'+target[0]] };
     }});
   }};
-MODES.shapes = { title:'Ձևեր', icon:'🔺', bg:'#2f9bff', levels:true, sec:'learn',
+MODES.shapes = { max:4, title:'Ձևեր', icon:'🔺', bg:'#2f9bff', levels:true, sec:'learn',
   start(st, lv){
+    if (lv === 4) return L4.shapes(st);
     const pool = [['circle','square','triangle'],['circle','square','triangle','star','heart'],Object.keys(SHAPES)][lv-1];
     return quiz(st, {id:'shapes', make(prev){
       const {target, list} = choose(pool, Math.min(nOpts(lv), pool.length), current+lv);
@@ -735,8 +817,9 @@ MODES.shapes = { title:'Ձևեր', icon:'🔺', bg:'#2f9bff', levels:true, sec:'
         rightSay:['s_'+target] };
     }});
   }};
-MODES.letters = { title:'Տառեր', icon:'Ա', bg:'#8b5cf6', levels:true, sec:'learn',
+MODES.letters = { max:4, title:'Տառեր', icon:'Ա', bg:'#8b5cf6', levels:true, sec:'learn',
   start(st, lv){
+    if (lv === 4) return L4.letters(st);
     const pool = LETTER_ORDER.slice(0, [0,12,24,39][lv]);
     return quiz(st, {id:'letters', make(prev){
       const {target, list} = choose(pool, nOpts(lv), current+lv, l=>CONFUSABLE.some(([a,b])=>l.includes(a)&&l.includes(b)));
@@ -746,8 +829,9 @@ MODES.letters = { title:'Տառեր', icon:'Ա', bg:'#8b5cf6', levels:true, sec:
         rightSay:['L'+(target+1)] };
     }});
   }};
-MODES.count = { title:'Հաշվենք', icon:'🔢', bg:'#3ccf9a', levels:true, sec:'learn',
+MODES.count = { max:4, title:'Հաշվենք', icon:'🔢', bg:'#3ccf9a', levels:true, sec:'learn',
   start(st, lv){
+    if (lv === 4) return L4.count(st);
     const max = [0,3,5,10][lv];
     return quiz(st, {id:'count', make(prev){
       const n = fromBag('count'+lv, Array.from({length:max},(_,i)=>i+1));
@@ -1559,6 +1643,181 @@ MODES.icecream = { title:'Պաղպաղակ', icon:'🍦', bg:'#5fb8e8', levels:t
     }
     say('ic_serve'); later(newCustomer, 1600);
     order = {holder:'cone', scoops:[], top:null, who:'🐻'}; cur = {holder:'cone', scoops:[], top:null}; draw();
+    return () => { alive = false; timers.forEach(clearTimeout); };
+  }};
+
+/* ---------- smoothie bar: cut fruit, blend, see which colour you get ---------- */
+MODES.smoothie = { title:'Կոկտեյլ', icon:'🥤', bg:'#ff6fa3', levels:true, sec:'kitchen', rounds:2,
+  start(st, lv){
+    // RYB parts let the blender teach real colour mixing (red + yellow = orange …)
+    const FR = {
+      straw: {e:'🍓', say:'fr_straw', ryb:{r:1}},       banana:{e:'🍌', say:'fr_banana', ryb:{y:1}},
+      blue:  {e:'🫐', say:'fr_blue',  ryb:{b:1}},       kiwi:  {e:'🥝', say:'fr_kiwi',   ryb:{y:1,b:1}},
+      orange:{e:'🍊', say:'fr_orange',ryb:{r:1,y:1}},   melon: {e:'🍉', say:'fr_melon',  ryb:{r:1,w:1}}
+    };
+    const KEYS = Object.keys(FR);
+    let alive = true, timers = [];
+    const later = (f, ms) => { const t = setTimeout(()=>{ if (alive) f(); }, ms); timers.push(t); };
+    const n = [0,2,3,4][lv];
+    const order = lv === 3 ? Array.from({length:n}, ()=>pick(KEYS)) : shuffle(KEYS).slice(0, n);
+    const who = pick(['🐻','🐰','🐱','🦊','🐼','🐨','🐸','🐯']);
+    const board = []; let result = null;
+    function mixColor(keys){
+      const t = {r:0,y:0,b:0,w:0}; keys.forEach(k=>Object.entries(FR[k].ryb).forEach(([c,v])=>t[c]+=v));
+      const r = t.r>0, y = t.y>0, b = t.b>0;
+      if (r && y && b) return 'brown'; if (r && y) return 'orange'; if (y && b) return 'green'; if (r && b) return 'purple';
+      if (r) return t.w ? 'pink' : 'red'; if (y) return 'yellow'; return 'blue';
+    }
+    const HEX = {brown:'#8a5a33', orange:'#ff9a2e', green:'#7cc84a', purple:'#9b59d0', pink:'#ff8fb1', red:'#e8344a', yellow:'#ffd84a', blue:'#5a78e0'};
+    const wrap = el('div','kitchen tight'); st.appendChild(wrap);
+    const head = el('div','orderrow'); const area = el('div','smarea'); const shelf = el('div','shelf'); const btn = el('button','big-go small'); btn.hidden = true;
+    wrap.append(head, area, shelf, btn);
+    function drawHead(){ head.innerHTML = `<span class="who">${who}</span>` + order.map(k=>`<span class="ochip">${FR[k].e}</span>`).join(''); }
+    drawHead();
+
+    /* step 1: fruit to the board */
+    const boardEl = el('div','cboard'); area.appendChild(boardEl);
+    function drawBoard(){ boardEl.innerHTML = ''; board.forEach((f,i)=>{ const d = el('div','fruit'+(f.cut?' cut':''), `<span class="h l">${FR[f.k].e}</span><span class="h r">${FR[f.k].e}</span>`); d.dataset.i = i; boardEl.appendChild(d); }); }
+    KEYS.forEach(k=>{ const b = el('button','ingr', FR[k].e); b.setAttribute('aria-label', PH[FR[k].say]);
+      b.onclick = () => {
+        const needed = order.filter(x=>x===k).length, have = board.filter(f=>f.k===k).length;
+        if (!needed || have >= needed){ b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); say([FR[k].say, 'no1']); return; }
+        board.push({k, cut:false}); drawBoard(); say(FR[k].say); burstAt(boardEl, [FR[k].e, '✨']);
+        if (board.length === order.length) later(startCut, 1200);
+      }; shelf.appendChild(b); });
+    later(()=>say(['sm_order', ...order.map(k=>FR[k].say)]), 300);
+
+    /* step 2: swipe to cut */
+    let cutting = false, sw = null;
+    function startCut(){ shelf.innerHTML = ''; cutting = true; say('sm_cut'); }
+    boardEl.onpointerdown = e => { if (!cutting) return; e.preventDefault(); try{ boardEl.setPointerCapture(e.pointerId); }catch(_){} sw = [e.clientX, e.clientY]; };
+    boardEl.onpointermove = e => {
+      if (!cutting || !sw) return;
+      const cur = cursorEl; cur.hidden = false; cur.textContent = '🔪'; cur.style.left = e.clientX+'px'; cur.style.top = e.clientY+'px';
+      [...boardEl.children].forEach((d,i)=>{ const f = board[i]; if (f.cut) return; const r = d.getBoundingClientRect();
+        if (e.clientX > r.left-6 && e.clientX < r.right+6 && e.clientY > r.top-6 && e.clientY < r.bottom+6 && Math.hypot(e.clientX-sw[0], e.clientY-sw[1]) > 30){
+          f.cut = true; d.classList.add('cut'); chop(); burst(e.clientX, e.clientY, ['💦','✨']); } });
+      if (board.every(f=>f.cut)){ cutting = false; cursorEl.hidden = true; praise(); later(startBlend, 1500); }
+    };
+    boardEl.onpointerup = boardEl.onpointercancel = () => { sw = null; cursorEl.hidden = true; };
+    const cursorEl = el('div','dollcursor'); cursorEl.hidden = true; document.body.appendChild(cursorEl);
+    function chop(){ try{ if (!actx) return; const len = .07, b = actx.createBuffer(1, actx.sampleRate*len, actx.sampleRate), ch = b.getChannelData(0); for (let i=0;i<ch.length;i++) ch[i] = (Math.random()*2-1)*(1-i/ch.length)*.5; const s = actx.createBufferSource(); s.buffer = b; s.connect(actx.destination); s.start(); }catch(e){} }
+
+    /* step 3: blender */
+    function blenderSVG(level, color, shaking){
+      const top = 230 - 170*level;
+      return `<svg viewBox="0 0 200 330" class="${shaking?'shake':''}"><defs><linearGradient id="jarG" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".15"/><stop offset="1" stop-color="#ffffff" stop-opacity=".5"/></linearGradient>
+        <linearGradient id="liqG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".85"/><stop offset="1" stop-color="${color}"/></linearGradient></defs>
+        ${level>0 ? `<path d="M${40+ (230-top)*0.08} ${top} L${160-(230-top)*0.08} ${top} L150 230 L50 230 Z" fill="url(#liqG)"/><ellipse cx="100" cy="${top}" rx="${60-(230-top)*0.08}" ry="8" fill="#fff" opacity=".35"/>` : ''}
+        <path d="M30 40 L170 40 L150 232 L50 232 Z" fill="url(#jarG)" stroke="#9fb6cc" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="24" y="22" width="152" height="22" rx="8" fill="#2b2350"/><path d="M170 70 Q196 74 192 130 Q190 170 160 172" stroke="#9fb6cc" stroke-width="10" fill="none"/>
+        <path d="M40 232 L160 232 L172 312 L28 312 Z" fill="#4b4f6b"/><rect x="20" y="306" width="160" height="18" rx="8" fill="#363a54"/><path d="M60 92 L56 200" stroke="#fff" stroke-width="6" opacity=".5" stroke-linecap="round"/></svg>`;
+    }
+    function startBlend(){
+      area.innerHTML = ''; const bl = el('div','blender'); bl.innerHTML = blenderSVG(0,'#fff',false);
+      const pieces = el('div','bpieces', board.map(f=>`<span>${FR[f.k].e}</span>`).join('')); bl.appendChild(pieces);
+      const go = el('button','blendbtn','▶'); go.setAttribute('aria-label','Խառնել'); bl.appendChild(go);
+      area.appendChild(bl); say('sm_blend');
+      go.onclick = () => {
+        if (result) return; result = mixColor(board.map(f=>f.k)); pieces.classList.add('spin'); whirr();
+        let t = 0; const tick = () => { t++; bl.firstChild.outerHTML; const lvl = Math.min(1, t/12); bl.querySelector('svg').outerHTML = blenderSVG(lvl*.8, HEX[result], t < 18);
+          pieces.style.opacity = String(1 - lvl); if (t < 20) later(tick, 110); else { burstAt(bl, ['✨','🌈']); say(['sm_color','c_'+result]); later(startPour, 2600); } };
+        tick();
+      };
+    }
+    function whirr(){ try{ if (!actx) return; const o = actx.createOscillator(), g = actx.createGain(); o.type = 'sawtooth'; o.frequency.value = 110; o.frequency.linearRampToValueAtTime(220, actx.currentTime + 1.5); g.gain.value = .04; g.gain.linearRampToValueAtTime(0, actx.currentTime + 2.2); o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 2.3); }catch(e){} }
+
+    /* step 4: pour + decorate + serve */
+    const deco = {straw:false, umbrella:false, fruit:false, ice:false, cream:false};
+    function glassSVG(level){
+      const c = HEX[result], top = 270 - 210*level;
+      return `<svg viewBox="0 0 200 300"><defs><linearGradient id="glG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient></defs>
+        ${deco.straw ? `<path d="M120 ${Math.min(top,240)} L150 6" stroke="#ff5a7a" stroke-width="12" stroke-linecap="round"/><path d="M120 ${Math.min(top,240)} L150 6" stroke="#fff" stroke-width="12" stroke-dasharray="10 10" stroke-linecap="round"/>` : ''}
+        ${level>0 ? `<path d="M${44+(270-top)*0.05} ${top} L${156-(270-top)*0.05} ${top} L146 270 Q100 282 54 270 Z" fill="${c}"/><ellipse cx="100" cy="${top}" rx="${56-(270-top)*0.05}" ry="7" fill="#fff" opacity=".3"/>` : ''}
+        ${deco.ice && level>0 ? `<rect x="62" y="${top+8}" width="26" height="24" rx="5" fill="#e8f7ff" opacity=".8" transform="rotate(-12 75 ${top+20})"/><rect x="104" y="${top+16}" width="24" height="22" rx="5" fill="#e8f7ff" opacity=".8" transform="rotate(14 116 ${top+27})"/>` : ''}
+        ${deco.cream && level>0 ? `<ellipse cx="100" cy="${top-6}" rx="48" ry="16" fill="#fffaf0"/><ellipse cx="100" cy="${top-22}" rx="32" ry="13" fill="#fffaf0"/><ellipse cx="100" cy="${top-34}" rx="16" ry="9" fill="#fffaf0"/>` : ''}
+        <path d="M30 30 L170 30 L150 272 Q100 290 50 272 Z" fill="url(#glG)" stroke="#a9c3db" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M52 50 L64 250" stroke="#fff" stroke-width="7" opacity=".55" stroke-linecap="round"/>
+        ${deco.fruit ? `<text x="166" y="44" font-size="46" text-anchor="middle">${FR[order[0]].e}</text>` : ''}
+        ${deco.umbrella ? `<text x="40" y="34" font-size="56" text-anchor="middle">⛱️</text>` : ''}</svg>`;
+    }
+    function startPour(){
+      area.innerHTML = ''; const gl = el('div','glass'); gl.innerHTML = glassSVG(0); area.appendChild(gl); say('sm_pour');
+      let poured = false;
+      gl.onclick = () => { if (poured) return; poured = true; let t = 0; const tick = () => { t++; gl.innerHTML = glassSVG(Math.min(1, t/14)); if (t < 14) later(tick, 70); else startDeco(gl); }; tick(); };
+    }
+    function startDeco(gl){
+      say('sm_deco');
+      [['straw','🥤'],['umbrella','⛱️'],['fruit',FR[order[0]].e],['ice','🧊'],['cream','☁️']].forEach(([k,ic])=>{
+        const b = el('button','ingr', ic); b.setAttribute('aria-label', k); b.onclick = () => { deco[k] = !deco[k]; b.classList.toggle('on', deco[k]); gl.innerHTML = glassSVG(1); burstAt(gl, ['✨']); }; shelf.appendChild(b); });
+      btn.hidden = false; btn.textContent = '🛎️ Տալ հաճախորդին';
+      btn.onclick = () => { btn.hidden = true; shelf.innerHTML = ''; head.classList.add('happyc'); burstAt(head, ['💖','⭐', FR[order[0]].e]); say('ic_thanks'); addStar();
+        const up = levelProgress('smoothie', true);
+        later(()=>{ btn.hidden = false; btn.textContent = '🔁 Հաջորդ հաճախորդը'; btn.onclick = () => openMode('smoothie'); if (up === 'up') say('levelup'); }, 1800); };
+    }
+    say('sm_start');
+    return () => { alive = false; timers.forEach(clearTimeout); cursorEl.remove(); };
+  }};
+
+/* ---------- sandwich: build the layers in the order the customer asked ---------- */
+MODES.sandwich = { title:'Սենդվիչ', icon:'🥪', bg:'#7cb342', levels:true, sec:'kitchen', rounds:3,
+  start(st, lv){
+    const ING = {
+      bread:   {e:'🍞', say:'ing_bread', h:26},
+      cheese:  {e:'🧀', say:'ing_cheese', h:16},
+      tomato:  {e:'🍅', say:'tp_tom', h:16},
+      cucumber:{e:'🥒', say:'ing_cucumber', h:14},
+      lettuce: {e:'🥬', say:'ing_lettuce', h:16},
+      ham:     {e:'🥓', say:'tp_pep', h:14},
+      egg:     {e:'🍳', say:'k_egg', h:16}
+    };
+    const MID = Object.keys(ING).filter(k=>k!=='bread');
+    let alive = true, timers = [], firstTry = true;
+    const later = (f, ms) => { const t = setTimeout(()=>{ if (alive) f(); }, ms); timers.push(t); };
+    const nMid = [0, 1, 2 + rnd(2), 3 + rnd(2)][lv];
+    const order = ['bread', ...shuffle(MID).slice(0, nMid), 'bread'];
+    const who = pick(['🐻','🐰','🐱','🦊','🐼','🐨','🐶','🐯']);
+    const stack = [];
+    function layer(k, y){
+      switch (k){
+        case 'bread': return `<rect x="38" y="${y-26}" width="224" height="26" rx="13" fill="#c98a45"/><rect x="44" y="${y-22}" width="212" height="17" rx="9" fill="#f3d7a2"/>`;
+        case 'cheese': return `<path d="M36 ${y-16} H264 V${y-4} L252 ${y+8} L240 ${y-4} H176 L166 ${y+10} L156 ${y-4} H74 L64 ${y+7} L54 ${y-4} H36 Z" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/><circle cx="100" cy="${y-10}" r="3" fill="#e9b800"/><circle cx="210" cy="${y-9}" r="2.5" fill="#e9b800"/>`;
+        case 'tomato': return [86,150,214].map(x=>`<ellipse cx="${x}" cy="${y-8}" rx="32" ry="9" fill="#d83a2b"/><ellipse cx="${x}" cy="${y-9}" rx="25" ry="6" fill="#f26a5a"/>`).join('');
+        case 'cucumber': return [70,124,178,232].map(x=>`<ellipse cx="${x}" cy="${y-7}" rx="27" ry="8" fill="#3f8f35"/><ellipse cx="${x}" cy="${y-8}" rx="21" ry="5" fill="#d8f0b8"/>`).join('');
+        case 'lettuce': return `<path d="M28 ${y-6} ${Array.from({length:12},(_,i)=>`Q${40+i*20} ${y-(i%2?2:18)} ${50+i*20} ${y-6}`).join(' ')}" stroke="#5cb544" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+        case 'ham': return `<path d="M40 ${y-12} Q150 ${y-22} 260 ${y-12} Q268 ${y-2} 256 ${y+2} Q150 ${y+8} 44 ${y+2} Q32 ${y-2} 40 ${y-12} Z" fill="#f29bab" stroke="#d9707f" stroke-width="2"/>`;
+        case 'egg': return `<ellipse cx="150" cy="${y-8}" rx="84" ry="11" fill="#fffaf0" stroke="#e8e0d0" stroke-width="2"/><ellipse cx="150" cy="${y-10}" rx="26" ry="8" fill="#ffc21f"/>`;
+      }
+    }
+    function stackSVG(list, w, ghost){
+      let y = 300, out = '';
+      list.forEach(k => { out += layer(k, y); y -= ING[k].h; });
+      return `<svg viewBox="0 ${300 - 230} 300 250" width="${w}" height="${w*250/300}"><ellipse cx="150" cy="306" rx="150" ry="14" fill="${ghost?'#ffffff':'#e8e6f2'}"/>${out}</svg>`;
+    }
+    const wrap = el('div','kitchen tight'); st.appendChild(wrap);
+    const counter = el('div','iccounter'); const cust = el('div','iccust arrive'); const build = el('div','icbuild');
+    counter.append(cust, build); const shelf = el('div','shelf'); const tools = el('div','shelf');
+    wrap.append(counter, shelf, tools);
+    let hidden = false;
+    function drawCust(){ cust.innerHTML = `<span class="icwho">${who}</span><div class="icwant">${hidden ? '<div class="hiddenorder">❓</div>' : stackSVG(order, 210, true)}</div>`; }
+    function drawBuild(){ build.innerHTML = stackSVG(stack, 340); }
+    drawCust(); drawBuild();
+    Object.entries(ING).forEach(([k,v])=>{ const b = el('button','ingr', v.e); b.setAttribute('aria-label', PH[v.say]);
+      b.onclick = () => { if (stack.length >= 8) return; stack.push(k); drawBuild(); say(v.say); burstAt(build, ['✨']); }; shelf.appendChild(b); });
+    const undo = el('button','ingr','↩️'); undo.setAttribute('aria-label','Հետ'); undo.onclick = () => { stack.pop(); drawBuild(); };
+    const peek = el('button','ingr','👀'); peek.setAttribute('aria-label','Նայել պատվերին'); peek.hidden = lv < 3;
+    peek.onclick = () => { if (!hidden) return; firstTry = false; hidden = false; drawCust(); later(()=>{ hidden = true; drawCust(); }, 2500); };
+    const bell = el('button','ingr bell','🛎️'); bell.setAttribute('aria-label','Զանգ');
+    bell.onclick = () => {
+      const ok = stack.length === order.length && stack.every((k,i)=>k===order[i]);
+      if (!ok){ firstTry = false; say('sw_wrong'); cust.classList.remove('wrongpulse'); void cust.offsetWidth; cust.classList.add('wrongpulse'); return; }
+      hidden = false; drawCust(); cust.classList.add('happyc'); burstAt(cust, ['💖','⭐','🥪']); say('ic_thanks'); addStar();
+      const up = levelProgress('sandwich', firstTry);
+      later(()=>{ if (up === 'up'){ say('levelup'); burst(innerWidth/2, innerHeight/2); } later(()=>openMode('sandwich'), up === 'up' ? 2400 : 400); }, 2200);
+    };
+    tools.append(undo, peek, bell);
+    say(['sw_start', 'sw_order']);
+    if (lv >= 3) later(()=>{ say('sw_hide'); later(()=>{ hidden = true; drawCust(); }, 2500); }, 5200);
     return () => { alive = false; timers.forEach(clearTimeout); };
   }};
 
