@@ -1,5 +1,5 @@
 // Offline cache: page = network-first (so updates arrive), everything else = cache-first.
-const CACHE = 'arevik-v14';
+const CACHE = 'arevik-v15';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'apple-touch-icon.png']))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

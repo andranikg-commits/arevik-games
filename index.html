@@ -1,10 +1,3 @@
-<!doctype html><html lang="hy"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Արևիկ">
-<meta name="robots" content="noindex">
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="apple-touch-icon.png">
-</head><body>
 <meta charset="utf-8">
 <title>Արևիկի խաղեր</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -566,20 +559,45 @@ function talking(on){ document.querySelectorAll('.sun').forEach(s=>s.classList.t
 function bubble(text){ const b = $('#game').hidden ? $('#homeBubble') : $('#gBubble'); b.textContent = text; }
 let lastSay = null;
 // Web Audio: every clip is decoded once after the first tap, so rapid taps (pop-it, counting) play instantly.
-let actx = null, curSrc = null; const buffers = {};
-function initAudio(){
-  try{ if (navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
-  try{
-    const AC = window.AudioContext || window.webkitAudioContext; actx = new AC();
-    const s = actx.createBufferSource(); s.buffer = actx.createBuffer(1,1,22050); s.connect(actx.destination); s.start(0);
-  }catch(e){ actx = null; return; }
-  Object.keys(PH).forEach(k => {
-    fetch('audio/'+k+'.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject())
-      .then(a => new Promise((res, rej) => actx.decodeAudioData(a, res, rej)))
-      .then(b => { buffers[k] = b; }).catch(()=>{});
+let actx = null, curSrc = null; let buffers = {}; const raw = {}; let audioStale = false, audioOn = false;
+// iPad Safari suspends or "interrupts" Web Audio after screen lock, app switch, Siri, a call or a notification,
+// and sometimes keeps it silent even while it reports "running". So: keep the raw mp3 bytes, and after any
+// interruption build a fresh context on the next tap; until it is ready, speak through the <audio> element.
+function decodeAll(ctx){
+  Object.keys(raw).forEach(k => {
+    try{ ctx.decodeAudioData(raw[k].slice(0), b => { if (actx === ctx) buffers[k] = b; }, ()=>{}); }catch(e){}
   });
 }
-document.addEventListener('pointerdown', () => { if (actx && actx.state !== 'running') actx.resume().catch(()=>{}); }, true);
+function makeCtx(){
+  try{ if (navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
+  try{ if (actx) actx.close(); }catch(e){}
+  buffers = {};
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; const ctx = new AC(); actx = ctx;
+    const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1,1,22050); s.connect(ctx.destination); s.start(0);
+    ctx.onstatechange = () => { if (actx === ctx && ctx.state !== 'running') audioStale = true; };
+    decodeAll(ctx);
+  }catch(e){ actx = null; }
+  audioStale = false;
+}
+function initAudio(){
+  audioOn = true; makeCtx();
+  Object.keys(PH).forEach(k => {
+    fetch('audio/'+k+'.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject())
+      .then(a => { raw[k] = a; const ctx = actx; if (ctx) ctx.decodeAudioData(a.slice(0), b => { if (actx === ctx) buffers[k] = b; }, ()=>{}); })
+      .catch(()=>{});
+  });
+}
+// every tap: wake audio up again, or rebuild it if it was interrupted
+function audioTap(){
+  if (!audioOn) return;
+  try{ if (navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
+  if (!actx || audioStale || actx.state === 'closed'){ makeCtx(); return; }
+  if (actx.state !== 'running'){ actx.resume().catch(()=>{}); setTimeout(() => { if (actx && actx.state !== 'running') audioStale = true; }, 400); }
+}
+['pointerdown','touchend','click'].forEach(ev => document.addEventListener(ev, audioTap, true));
+document.addEventListener('visibilitychange', () => { if (document.hidden && audioOn){ audioStale = true; shh(); } });
+window.addEventListener('pageshow', e => { if (e.persisted) audioStale = true; });
 function stopAll(){
   try{ if (curSrc){ curSrc.onended = null; curSrc.stop(); } }catch(e){} curSrc = null;
   try{ player.onended = null; player.onerror = null; player.pause(); }catch(e){}
@@ -597,8 +615,9 @@ function say(keys, text){
     if (!k){ talking(false); return; }
     talking(true);
     let done = false; const go = () => { if (done) return; done = true; next(); };
-    if (actx && buffers[k]){
-      try{ const s = actx.createBufferSource(); s.buffer = buffers[k]; s.connect(actx.destination); s.onended = go; curSrc = s; s.start(0); return; }catch(e){}
+    if (actx && actx.state === 'running' && !audioStale && buffers[k]){
+      try{ const s = actx.createBufferSource(); s.buffer = buffers[k]; s.connect(actx.destination); s.onended = go; curSrc = s; s.start(0);
+        setTimeout(go, buffers[k].duration*1000 + 1500); return; }catch(e){}   // watchdog: never let a sentence hang
     }
     let fb = false;
     const fallback = () => {
@@ -3321,5 +3340,3 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) wake
 document.addEventListener('gesturestart', e=>e.preventDefault());
 document.addEventListener('dblclick', e=>e.preventDefault(), {passive:false});
 </script>
-
-</body></html>
