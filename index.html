@@ -4,9 +4,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Արևիկ">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@500;700;900&display=swap">
 <style>
+/* font lives next to the page, so it works offline too */
+@font-face{font-family:"Noto Sans Armenian";font-style:normal;font-weight:500 900;font-display:swap;src:url(fonts/armenian.woff2) format("woff2");unicode-range:U+0308,U+0530-058F,U+2010,U+2024,U+25CC,U+FB13-FB17}
+@font-face{font-family:"Noto Sans Armenian";font-style:normal;font-weight:500 900;font-display:swap;src:url(fonts/latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Layout: one full-screen app; home = mascot + tile grid, game = top bar + stage. Single bright look on purpose. */
 :root{
   --sky1:#bfe6ff; --sky2:#fff2c2; --ink:#2b2350; --card:#ffffff; --sun:#ffc531; --sun2:#ff9f1c;
@@ -350,6 +351,12 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
 .days .bar{width:100%;max-width:34px;background:var(--grape);border-radius:8px 8px 2px 2px;min-height:2px}
 .days .v{font-weight:700}
 .ptable-wrap{overflow-x:auto}
+.poffline{font-size:16px!important;background:#eefbf4;border-radius:14px;padding:10px 14px}
+.poffline.wait{background:#fff6dd}
+.pmaster{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.pmaster span{background:#e7f8ee;border:2px solid #3ccf9a;border-radius:999px;padding:6px 12px;font-size:16px;font-weight:700}
+.pmaster span.near{background:#fff6dd;border-color:#ffc531}
+.pmaster i{font-style:normal;font-size:15px;opacity:.7}
 .ptable{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
 .ptable th,.ptable td{padding:8px 10px;border-bottom:1px solid #ece7ff;text-align:left;white-space:nowrap}
 .ptable th{font-size:13px;opacity:.7}
@@ -357,7 +364,7 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
 .pgrid .c{min-width:52px;height:52px;padding:0 6px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:900;background:#f1f0f5;color:#9a97a8}
 .pgrid .c.mid{background:#fff0c2;color:#7a5a00}.pgrid .c.good{background:#d4f5e2;color:#14663c}
 .pgrid .c small{display:block;font-size:11px;font-weight:700}
-.plegend{font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sheet .plegend{font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .lg{display:inline-block;width:16px;height:16px;border-radius:5px;background:#f1f0f5}.lg.mid{background:#fff0c2}.lg.good{background:#d4f5e2}
 .gate{display:flex;gap:14px;justify-content:center;margin:10px 0 18px}
 .gate .tool.big{min-width:84px;font-size:32px}
@@ -504,8 +511,12 @@ body[data-sec="kitchen"] .cloud,body[data-sec="create"] .cloud{display:none}
     <p class="pnote">Պատմությունը պահվում է միայն այս iPad-ում։</p>
     <h3>Խաղաժամանակը վերջին 14 օրում (րոպե)</h3>
     <div class="days" id="pDays"></div>
+    <p class="poffline" id="pOffline"></p>
+    <h3>Ինչ է արդեն յուրացրել</h3>
+    <div class="pmaster" id="pMaster"></div>
     <h3>Խաղեր</h3>
-    <div class="ptable-wrap"><table class="ptable"><thead><tr><th>Խաղ</th><th>Մակարդակ</th><th>Պատասխան</th><th>Առաջին փորձից</th><th>Րոպե</th><th>Վերջին անգամ</th></tr></thead><tbody id="pModes"></tbody></table></div>
+    <p class="plegend">✅ յուրացրել է — անցնում է ամենաբարձր մակարդակը վստահ · 🟡 ամենաբարձր մակարդակում է · 🔵 սովորում է · ⚪ դեռ չի խաղացել</p>
+    <div class="ptable-wrap"><table class="ptable"><thead><tr><th>Խաղ</th><th>Վիճակ</th><th>Մակարդակ</th><th>Պատասխան</th><th>Առաջին փորձից</th><th>Րոպե</th><th>Վերջին անգամ</th></tr></thead><tbody id="pModes"></tbody></table></div>
     <h3>Տառեր</h3>
     <p class="plegend"><span class="lg good"></span> սովորել է <span class="lg mid"></span> սովորում է <span class="lg none"></span> դեռ չի հանդիպել</p>
     <div class="pgrid" id="pLetters"></div>
@@ -559,7 +570,8 @@ function talking(on){ document.querySelectorAll('.sun').forEach(s=>s.classList.t
 function bubble(text){ const b = $('#game').hidden ? $('#homeBubble') : $('#gBubble'); b.textContent = text; }
 let lastSay = null;
 // Web Audio: every clip is decoded once after the first tap, so rapid taps (pop-it, counting) play instantly.
-const AUDIO_V = 18; // bump when clips are regenerated, so the iPad never plays an old cached clip
+const AH = {"welcome":"d2894b8e","p_color":"93727239","p_animal":"03118e66","p_shape":"135e5901","p_letter":"5724b69d","p_count":"359e4158","p_memory":"3e818bde","p_pop":"3b36d54a","p_blocks":"5f9cf318","p_paint":"3f6d1cda","p_draw":"4263b6a1","p_doll":"74ff9bc4","ok1":"df11855f","ok2":"9842e4ca","ok3":"28ccdf67","ok4":"294ac30b","ok5":"b96f6e51","no1":"5736c27c","no2":"3f90d805","hint":"5cc294ca","star":"2e7b2a8d","levelup":"46827479","pop_done":"e8a0c344","row":"84df2e65","paint_done":"6f85769f","doll_done":"4cee84d5","c_red":"705955b3","c_blue":"2421b591","c_yellow":"d3ffc5ef","c_green":"17325198","c_orange":"47a098ff","c_purple":"9190dd8b","c_pink":"360f0134","c_black":"58cfa239","c_brown":"4964dc05","c_white":"b5fc4ca4","n1":"8f8fcfb3","n2":"46151504","n3":"374d22b4","n4":"909355af","n5":"59cc764e","n6":"8fa488ed","n7":"d7f9486d","n8":"eaaa1fa4","n9":"4705928b","n10":"5fcc3c8c","n11":"8e90c0ac","n12":"b9bdd720","n13":"cd249002","n14":"165ae38f","n15":"f8c2765d","n16":"402a33a1","n17":"b8b06df4","n18":"566794f7","n19":"ef276aa6","n20":"a99b4e0c","a_cat":"d6f1a56e","a_dog":"036231ff","a_cow":"770c1074","a_horse":"974e9a85","a_sheep":"2df4b165","a_pig":"412209f1","a_hen":"412af76a","a_rabbit":"63e75e57","a_bear":"ebd99860","a_lion":"0c9abbcf","a_elephant":"a88925f3","a_fish":"f0c1154e","a_bird":"fd35d679","a_monkey":"7d7c0843","a_frog":"886ba525","s_circle":"e7b6312b","s_square":"a059700e","s_triangle":"a27db1a3","s_star":"19a7a625","s_heart":"a7540dc3","s_rect":"37897f94","L1":"b8f77d54","L2":"28730109","L3":"3349444b","L4":"5afdf388","L5":"a012d218","L6":"ec44b84e","L7":"50e67f8f","L8":"e8977719","L9":"b2a77021","L10":"03e31e75","L11":"a96959c9","L12":"582b640f","L13":"ebecb538","L14":"41e66557","L15":"934ac41c","L16":"0a743b29","L17":"e68cc7a8","L18":"884b7704","L19":"c6823f99","L20":"98276e6d","L21":"3d46d99d","L22":"64d89920","L23":"1fcda96d","L24":"b860ed22","L25":"b04c09ba","L26":"b64e9794","L27":"7bd33cf0","L28":"3c7675d3","L29":"cdbb4e97","L30":"4bbb0a50","L31":"efc950d4","L32":"65f26f7c","L33":"dbc0d430","L34":"1fa608cd","L35":"786cc45f","L36":"05ddd2bd","L37":"d1888bee","L38":"cb932b6d","L39":"a779c2da","restart":"5dc55afc","total":"0ca7a3de","count_q":"40f97e21","p_pattern":"db9546ff","break":"b01e1106","break_end":"e000eaa8","W1":"6b20cfa3","fs1":"6be889cc","W2":"54532a56","fs2":"ebc89712","W3":"ba08aed1","fs3":"407f28f1","W4":"0bcff87d","fs4":"e14ddb91","W5":"5215ef82","fs5":"befc435b","W6":"a62746c3","fs6":"7ee7d9bd","W7":"e43deb1d","fs7":"32d05a94","W8":"8c0adb52","fs8":"5fe2c9fb","W9":"b1613de3","fs9":"2193bd95","W10":"679540ae","fs10":"5a7fc241","W11":"1738b098","fs11":"70b6c379","W12":"cdbeb32b","fs12":"e62539a5","W13":"5420027c","fs13":"10939226","W14":"3bcceca3","fs14":"368e926f","W15":"6ecacd60","fs15":"a8714715","W16":"4cd45308","fs16":"a377c64c","W17":"ddf32ad8","fs17":"b4962145","W18":"edf5cbf3","fs18":"474a9fac","W19":"e500d07e","fs19":"cd41f45f","W20":"6944cf6f","fs20":"118a591f","W21":"326d7511","fs21":"bbc438b2","W22":"76fd32c3","fs22":"c089fc5a","W23":"78d390f7","fs23":"4c4613af","W24":"e009de96","fs24":"2cc26ec3","W25":"3229c8e2","fs25":"704a9153","W26":"116b28cf","fs26":"ac82eb1a","W27":"1d9f5b66","fs27":"8215f71e","W28":"bf6e1ca8","fs28":"beb9a673","W29":"3e1d30cd","fs29":"28ce0942","W30":"0e600d1f","fs30":"21dd0b21","W31":"f39068ef","fs31":"4c756008","W32":"7db82c71","W33":"b1ef6e05","fs33":"f9d875bc","W34":"02cea404","fs34":"1bf6f64c","W35":"2ade6f5f","fs35":"fff61055","W36":"1016caf4","fs36":"c817b6d0","W37":"e735cf08","W38":"a1d7ff94","fs38":"67a70747","W39":"c77f6cfe","fs39":"21cdd90f","p_trace":"a2431bee","op_big":"ae25e8fb","op_small":"f15ae171","op_many":"dbdded38","op_few":"b603d106","op_biggest":"c83d6185","op_smallest":"d9b318a1","p_sort":"9c75e297","t_lip":"a43db808","t_shadow":"e3c40bf6","t_blush":"09dc7a63","t_cut":"b398fe4e","t_grow":"18d1a1e1","t_dye":"4442a4ea","t_dress":"fc6dad70","t_acc":"5c146023","t_wipe":"35dcf747","here":"d2e0bed8","home_back":"fbd1eabf","t_nails":"86d07de9","t_mascara":"4fa9240b","t_face":"aba64161","t_style":"7d8cc6df","t_wash":"f12e38b5","t_scene":"291dacee","t_photo":"1fc42288","t_pickdoll":"96e955c1","d_wow1":"995eca45","d_wow2":"cbc73eb0","d_wow3":"cc17ca02","d_clean":"bbd37387","k_pick":"576ea522","k_recipe":"177d5368","k_flour":"5734470d","k_egg":"d7e9a063","k_milk":"225f717f","k_sugar":"93e568d4","k_butter":"fad34b19","k_choc":"48389bf3","k_need_eggs":"2806e809","k_wrong":"331aaee8","k_enough":"c8dd6d3d","k_mix":"1ef77791","k_pour":"feaf0ca3","k_roll":"254fa043","k_cut":"ac859e7b","k_bake":"96da24a2","k_wait":"962c8388","k_ready":"c96568de","k_cream":"f50f4457","k_top":"a444039c","k_eat":"f955bf3b","k_yum":"df989678","k_again":"9f99dbe8","s_circle_k":"9a4e2c7f","k_hot":"8768f05b","pz_start":"2012d3cd","pz_sauce":"21af3278","pz_cheese":"c9c76590","pz_top":"f7265812","pz_order":"fafe50bb","pz_and":"ce1815b0","pz_need":"52286188","pz_cut":"d0cdc6d2","pz_eat":"c7f3c3bc","tp_pep":"2c9df970","tp_mush":"2449a089","tp_olive":"78515d3b","tp_pepper":"f9714872","tp_tom":"0c5c1a34","tp_basil":"83b309d8","tp_corn":"1355060a","ic_want":"153465d1","ic_scoop":"217aacc3","ic_serve":"91a7964b","ic_thanks":"dee20ffd","ic_wrong":"087ddd0b","ic_next":"390436e5","sm_start":"e4aa3f92","sm_order":"ffc6727c","sm_board":"50c890da","sm_cut":"bc7256bf","sm_blend":"b95ea2ef","sm_color":"cac7b54f","sm_pour":"88f62861","sm_deco":"79fe8727","fr_straw":"c64f1bee","fr_banana":"2bcab25f","fr_blue":"217e5f1f","fr_kiwi":"2c36b774","fr_orange":"0f5cae86","fr_melon":"d1f50aec","sw_start":"c4f9b1f8","sw_hide":"fa8bb8bb","sw_order":"6840725e","sw_wrong":"09637f2d","ing_bread":"a72cc2f5","ing_cheese":"f9b43cfe","ing_cucumber":"779ca4d3","ing_lettuce":"e1e03e80","snd_q":"b0cf84b2","snd_cat":"6fff0e86","snd_dog":"b0122278","snd_cow":"1e630728","snd_sheep":"ecf8eb2f","snd_hen":"96fe45b0","snd_frog":"96f33ced","snd_lion":"3d6bf8c8","snd_pig":"c2efa4bb","snd_horse":"c873bf6b","snd_bird":"f2ca3a34","add_q":"ecee4403","lc_q":"b76345a8","sh_obj":"880ed19a","mix_ry":"9866b546","mix_by":"b8877abe","mix_rb":"453eaaf8","mix_rw":"9f8555a4","pzl_pick":"e419c18b","pzl_start":"62ab9f01","pzl_done":"8d321f44","pzl_try":"61991dda","pz_remove":"abd9ddea","pz_toomany":"8c67ba44","arm_pick":"82571f3e","lv_knead":"6d9872a2","lv_roll":"5f0ee384","lv_tonir":"2f5bfc28","lv_take":"45a0457d","lv_more":"00a1173a","lv_wrap":"cddaf2fc","gt_need":"4dbf787f","gt_khoriz":"d6117980","gt_fold":"3d80b162","gt_stamp":"1d2dada5","gt_yolk":"0be74da6","gt_cut":"f1bf0949","gt_coin":"26927164","gt_nocoin":"8c5fdd6d","k_greens":"07e96abb","gd_start":"26c9a8d9","gd_plant":"c3564ed6","gd_water":"2cfe7c5e","gd_sun":"c0f804f0","gd_need":"9f1fb7e7","gd_grow":"3aef5f74","gd_bloom":"1584d5ba","gd_ripe":"cff10f16","gd_harvest":"9a99c06b","gd_bug":"fc73c47a","gd_overnight":"6aff4b82","gd_tomorrow":"47277537","pl_tulip":"0bb3a331","pl_sunflower":"cdcd4f31","pl_pumpkin":"42c3aba7","pl_carrot":"0da35cd6","g_colors":"4a3682f3","g_animals":"faf5702b","g_shapes":"2bb6a525","g_letters":"4b621dcb","g_count":"22eb7942","g_pattern":"edd086b1","g_firstsound":"d07cd7b7","g_trace":"a52d6529","g_opposites":"1a2ec940","g_sort":"237313bd","g_memory":"68048f2d","g_popit":"0a120107","g_blocks":"7f332062","g_puzzle":"9847c8f4","g_garden":"98347cbb","g_kitchen":"91d54a05","g_pizza":"d34ed793","g_icecream":"a68b6af0","g_smoothie":"8e49f042","g_sandwich":"e8b52eb7","g_armenian":"00dbc37a","g_paint":"ba798fc6","g_draw":"af7160fe","g_doll":"1f7e79b3","sec_learn":"c8d50860","sec_play":"c5c68de2","sec_kitchen":"702a6aff","sec_create":"fedf8427","g_pet":"83e006ab","pet_hi":"ffb7f3fe","pet_hungry":"74d0c2b6","pet_dirty":"745e6210","pet_sleepy":"d9baf3c7","pet_bored":"28191d16","pet_yum":"096540c0","pet_purr":"b0fe3560","pet_grow":"67f0976c","pet_soap":"41922ea8","pet_rinse":"d75b2b34","pet_clean":"7cc78527","pet_night":"73123c88","pet_morning":"b9ba7efc","pet_play":"168d4bc1","pet_full":"b1adeef6","pet_pantry":"71cbacc5","pet_happy":"5e6a7b26","meow":"81ab439b"}; // content hash per clip (filled by build), so the iPad never plays an old cached clip
+const clipSrc = k => 'audio/' + k + '.mp3?v=' + (AH[k] || '0');
 let actx = null, curSrc = null; let buffers = {}; const raw = {}; let audioStale = false, audioOn = false;
 // iPad Safari suspends or "interrupts" Web Audio after screen lock, app switch, Siri, a call or a notification,
 // and sometimes keeps it silent even while it reports "running". So: keep the raw mp3 bytes, and after any
@@ -584,7 +596,7 @@ function makeCtx(){
 function initAudio(){
   audioOn = true; makeCtx();
   Object.keys(PH).forEach(k => {
-    fetch('audio/'+k+'.mp3?v='+AUDIO_V).then(r => r.ok ? r.arrayBuffer() : Promise.reject())
+    fetch(clipSrc(k)).then(r => r.ok ? r.arrayBuffer() : Promise.reject())
       .then(a => { raw[k] = a; const ctx = actx; if (ctx) ctx.decodeAudioData(a.slice(0), b => { if (actx === ctx) buffers[k] = b; }, ()=>{}); })
       .catch(()=>{});
   });
@@ -627,7 +639,7 @@ function say(keys, text){
       setTimeout(go, 500);
     };
     player.onended = go; player.onerror = fallback;
-    player.src = 'audio/' + k + '.mp3?v=' + AUDIO_V;
+    player.src = clipSrc(k);
     const p = player.play(); if (p && p.catch) p.catch(fallback);
   };
   next();
@@ -767,7 +779,7 @@ function levelProgress(id, firstTry){
   const pk = 'prog_'+id; const pr = store.get(pk, {n:0, g:0}); pr.n++; if (firstTry) pr.g++;
   let res = false; const R = roundsFor(id);
   if (pr.n >= R){
-    if (pr.g >= Math.ceil(R*0.6)){ if (level(id) < ((MODES[id] && MODES[id].max) || 3)){ setLevel(id, level(id)+1); res = 'up'; } else res = 'top'; }
+    if (pr.g >= Math.ceil(R*0.6)){ if (level(id) < ((MODES[id] && MODES[id].max) || 3)){ setLevel(id, level(id)+1); res = 'up'; } else { res = 'top'; STATS.top = STATS.top || {}; STATS.top[id] = (STATS.top[id]||0) + 1; saveStats(); } }
     pr.n = 0; pr.g = 0;
   }
   store.set(pk, pr); showProgress(id); return res;
@@ -3277,7 +3289,39 @@ buildHome(); updateStars();
 
 /* ---------- parent page ---------- */
 function fmtAgo(t){ if (!t) return '—'; const d = Math.floor((Date.now()-t)/86400000); return d<=0 ? 'այսօր' : d===1 ? 'երեկ' : d+' օր առաջ'; }
+// "Mastered": at the highest level and passed it confidently (2 stages there, or ≥80% first-try over ≥20 answers).
+function masteryOf(id){
+  const m = MODES[id], s = STATS.modes[id];
+  if (!s || !(s.wins || s.sec)) return 'none';
+  if (!m.levels) return 'free';
+  const max = m.max || 3, top = (STATS.top || {})[id] || 0;
+  if (level(id) >= max){
+    if (top >= 2 || (s.answers >= 20 && s.first/s.answers >= .8) || (!s.answers && s.wins >= 15)) return 'done';
+    return 'near';
+  }
+  return 'learn';
+}
+const MASTERY = {done:'✅ յուրացրել է', near:'🟡 վերջին մակարդակում', learn:'🔵 սովորում է', none:'⚪ դեռ չի խաղացել', free:'🎨 ազատ խաղ'};
+async function offlineStatus(){
+  const box = $('#pOffline'); if (!box) return;
+  const total = Object.keys(PH).length;
+  try{
+    if (!('caches' in window)){ box.textContent = ''; return; }
+    const c = await caches.open('arevik-audio'); const n = (await c.keys()).length;
+    const persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false;
+    const ok = n >= total;
+    box.className = 'poffline' + (ok ? '' : ' wait');
+    box.textContent = ok ? `📦 Առանց ինտերնետի՝ պատրաստ է. բոլոր խաղերն ու ${total} ձայները պահված են այս iPad-ում։` + (persisted ? '' : ' (iPad-ը կարող է ջնջել, եթե հիշողությունը շատ քիչ մնա)')
+                         : `📦 Ձայները պահվում են iPad-ում՝ ${n} / ${total}։ Թողեք մի պահ միացված ինտերնետով։`;
+  }catch(e){ box.textContent = ''; }
+}
 function openParent(){
+  offlineStatus();
+  const pm = $('#pMaster'); pm.innerHTML = '';
+  const ms = Object.keys(MODES).filter(id => MODES[id].levels).map(id => [id, masteryOf(id)]);
+  ms.filter(x=>x[1]==='done').forEach(([id]) => { const t = el('span'); t.textContent = '✅ ' + MODES[id].icon + ' ' + MODES[id].title; pm.appendChild(t); });
+  ms.filter(x=>x[1]==='near').forEach(([id]) => { const t = el('span','near'); t.textContent = '🟡 ' + MODES[id].icon + ' ' + MODES[id].title; pm.appendChild(t); });
+  if (!pm.children.length){ const t = el('i'); t.textContent = 'Դեռ ոչ մի խաղ ամբողջությամբ չի յուրացրել։ Երբ վստահ անցնի ամենաբարձր մակարդակը, խաղը կհայտնվի այստեղ։'; pm.appendChild(t); }
   const dd = $('#pDays'); dd.innerHTML = '';
   const days = []; for (let i=13;i>=0;i--){ const d = new Date(Date.now()-i*86400000); const k = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); days.push([d, Math.round((STATS.days[k]||0)/60)]); }
   const mx = Math.max(15, ...days.map(x=>x[1]));
@@ -3285,7 +3329,7 @@ function openParent(){
   const tb = $('#pModes'); tb.innerHTML = '';
   Object.entries(MODES).forEach(([id,m])=>{
     const s = STATS.modes[id]; const tr = el('tr');
-    const cells = [m.title, m.levels ? String(level(id)) : '—', s ? String(s.answers || s.wins) : '0',
+    const cells = [m.icon + ' ' + m.title, MASTERY[masteryOf(id)], m.levels ? String(level(id)) : '—', s ? String(s.answers || s.wins) : '0',
       s && s.answers ? Math.round(s.first/s.answers*100)+'%' : '—', s ? String(Math.round(s.sec/60)) : '0', fmtAgo(s && s.last)];
     cells.forEach(t=>{ const td = el('td'); td.textContent = t; tr.appendChild(td); }); tb.appendChild(tr);
   });
@@ -3328,7 +3372,12 @@ setInterval(() => { if (playStart && $('#breakScreen').hidden && !document.hidde
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (playStart && Date.now() - playStart > PLAY_MS + 30*60*1000) playStart = Date.now(); });
 holdBtn($('#parentLock'), endBreak, 3000);
 
-if ('serviceWorker' in navigator && location.protocol === 'https:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+if ('serviceWorker' in navigator && location.protocol === 'https:'){
+  // once the page is open, ask the worker to store every game voice for offline play
+  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => { if (r.active) r.active.postMessage('fill'); }).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange', () => { navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('fill')); });
+}
+try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
 $('#goBtn').onclick = () => {
   $('#start').hidden = true;
   // unlock audio on iOS within the tap
