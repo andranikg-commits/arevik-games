@@ -399,6 +399,36 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
 .bubble{box-shadow:0 7px 0 rgba(43,35,80,.12),0 14px 24px rgba(43,35,80,.12)}
 .card .ba{box-shadow:inset 0 -8px 0 rgba(0,0,0,.18),0 9px 0 rgba(43,35,80,.18)}
 
+/* «Արևիկի բակը» */
+.world{position:relative;z-index:1;flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;border-radius:30px;margin-block:4px 8px}
+.world::-webkit-scrollbar{display:none}
+.place{position:relative;flex:0 0 100%;scroll-snap-align:start;overflow:hidden;border-radius:30px;display:flex;flex-direction:column;justify-content:flex-end}
+.placeart{position:absolute;inset:0;width:100%;height:100%}
+.placename{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--c);color:#fff;font-weight:900;font-size:26px;padding:8px 26px;border-radius:999px;box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 6px 0 var(--lip),0 12px 18px rgba(43,35,80,.2);text-shadow:0 2px 0 var(--lip);white-space:nowrap}
+.placetiles{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;gap:16px;padding:16px 18px 22px}
+.place .tile{width:156px;border-radius:28px;padding:12px 8px 12px;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0) 45%),var(--c);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.5),inset 0 -6px 0 rgba(0,0,0,.12),0 8px 0 var(--lip),0 16px 22px rgba(43,35,80,.22);transform:none}
+.place .tile:active,.place .tile.going{transform:translateY(6px);box-shadow:inset 0 3px 0 rgba(255,255,255,.5),inset 0 -6px 0 rgba(0,0,0,.12),0 2px 0 var(--lip),0 6px 10px rgba(43,35,80,.2)}
+.place .tile.going{animation:pop .5s}
+.plate{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#fff 40%,#EDE6FF);box-shadow:inset 0 -4px 0 rgba(0,0,0,.08),0 4px 0 var(--lip)}
+.place .tile .ic{font-size:50px;line-height:1;filter:none;text-shadow:0 4px 4px rgba(0,0,0,.2)}
+.place .tile .nm{color:#fff;text-shadow:0 2px 0 var(--lip);font-size:17px}
+.place .tile .tag{top:6px;right:8px;background:rgba(255,255,255,.9);color:#ff9f1c;font-size:12px;letter-spacing:1px;padding:1px 7px}
+.dock{position:relative;z-index:2;display:flex;justify-content:center;gap:22px;padding-block:2px 10px}
+.dockbtn{width:76px;height:76px;border-radius:50%;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,0) 50%),var(--c);font-size:40px;box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 6px 0 var(--lip),0 12px 18px rgba(43,35,80,.2);transition:transform .2s}
+.dockbtn.on{transform:translateY(-10px) scale(1.12);box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 10px 0 var(--lip),0 20px 26px rgba(43,35,80,.25)}
+/* one look for every white button; yellow when chosen */
+.opt,.ingr,.tool,.round,.pill,.lv,.bbtn,.thumb{background:linear-gradient(#fff,#F3EEFF);box-shadow:inset 0 -5px 0 #E6DEFA,0 6px 0 #D3C8F0,0 12px 18px rgba(43,35,80,.14)}
+.ingr.on,.tool.on,.lv.on,.thumb.on,.ingr.bell{background:linear-gradient(#FFE27A,#FFC531);box-shadow:inset 0 -5px 0 rgba(0,0,0,.08),0 6px 0 #E08A00,0 12px 18px rgba(43,35,80,.14)}
+.round.sunbtn{background:none;box-shadow:none}
+/* every game sits in its own place */
+body[data-sec="learn"]{background:repeating-linear-gradient(0deg,rgba(47,123,255,.05) 0 2px,transparent 2px 44px),linear-gradient(#d9efff,#fff7df)}
+body[data-sec="play"]{background:linear-gradient(#bfe6ff 0 70%,#9fdc7c 70%,#6cc24a 100%)}
+body[data-sec="kitchen"]{background:linear-gradient(transparent 74%,#d39b62 74%,#a86d3c 100%),repeating-linear-gradient(90deg,#e8d8c8 0 3px,transparent 3px 60px),repeating-linear-gradient(0deg,#e8d8c8 0 3px,transparent 3px 60px),#fbf3ea}
+body[data-sec="create"]{background:radial-gradient(circle at 8% 22%,rgba(255,122,184,.22) 0 70px,transparent 71px),radial-gradient(circle at 94% 70%,rgba(47,155,255,.18) 0 90px,transparent 91px),radial-gradient(circle at 60% 8%,rgba(255,210,31,.25) 0 50px,transparent 51px),linear-gradient(#f3e8ff,#ffe9f4)}
+body[data-sec="kitchen"] .cloud,body[data-sec="create"] .cloud{display:none}
+@media (orientation:portrait){ .place .tile{width:150px} .placetiles{gap:14px} }
+
 @media (max-width:700px){
   .opt{width:140px;height:140px}.opt .em,.opt .let,.opt .num{font-size:84px}
   .bubble{font-size:20px}.sun{width:80px;height:80px}.bc{width:32px;height:32px}.bbtn{height:84px;font-size:40px}.bctrl{grid-template-columns:repeat(2,84px)}
@@ -422,7 +452,8 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
         <div class="pill">⭐ <span id="starCount">0</span></div>
       </div>
     </div>
-    <div class="tiles" id="tiles"></div>
+    <div class="world" id="world"></div>
+    <nav class="dock" id="dock" aria-label="Վայրեր"></nav>
   </section>
 
   <section id="game" class="screen" hidden>
@@ -477,7 +508,7 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
 </div>
 
 <script>
-const PH = {"welcome": "Բարև, սիրելիս։ Ես Արևիկն եմ։ Ընտրիր խաղը։", "p_color": "Գտի՛ր գույնը՝", "p_animal": "Որտե՞ղ է", "p_shape": "Գտի՛ր ձևը՝", "p_letter": "Գտի՛ր տառը՝", "p_count": "Եկ հաշվենք։ Մատով դիպի՛ր ամեն մեկին։", "p_memory": "Գտի՛ր նույն նկարները։", "p_pop": "Սեղմի՛ր պղպջակները և հաշվի՛ր ինձ հետ։", "p_blocks": "Լցրո՛ւ շարքը գունավոր խորանարդներով։", "p_paint": "Ընտրի՛ր գույնը և ներկի՛ր նկարը։", "p_draw": "Նկարի՛ր ինչ ուզում ես։", "p_doll": "Վերցրո՛ւ գործիքը և զարդարի՛ր տիկնիկին։", "ok1": "Ապրե՛ս։", "ok2": "Հիանալի է։", "ok3": "Շատ լավ է։", "ok4": "Բրավո՜, ինքդ գտար։", "ok5": "Ճիշտ է։ Կեցցե՛ս։", "no1": "Փորձի՛ր նորից։", "no2": "Համարյա ստացվեց։ Մեկ էլ փորձի՛ր։", "hint": "Նայի՛ր, ահա այստեղ է՝", "star": "Դու աստղ ստացար։", "levelup": "Նոր մակարդակ։ Դու շատ լավ ես աշխատել։", "pop_done": "Բոլոր պղպջակները պայթեցրիր։ Ապրե՛ս։", "row": "Շարքը լցվեց։ Հիանալի է։", "paint_done": "Ինչ գեղեցիկ նկար է։", "doll_done": "Տիկնիկը շատ գեղեցիկ է։", "c_red": "կարմիր", "c_blue": "կապույտ", "c_yellow": "դեղին", "c_green": "կանաչ", "c_orange": "նարնջագույն", "c_purple": "մանուշակագույն", "c_pink": "վարդագույն", "c_black": "սև", "c_brown": "շագանակագույն", "c_white": "սպիտակ", "n1": "մեկ", "n2": "երկու", "n3": "երեք", "n4": "չորս", "n5": "հինգ", "n6": "վեց", "n7": "յոթ", "n8": "ութ", "n9": "ինը", "n10": "տասը", "n11": "տասնմեկ", "n12": "տասներկու", "n13": "տասներեք", "n14": "տասնչորս", "n15": "տասնհինգ", "n16": "տասնվեց", "n17": "տասնյոթ", "n18": "տասնութ", "n19": "տասնինը", "n20": "քսան", "a_cat": "կատուն", "a_dog": "շունը", "a_cow": "կովը", "a_horse": "ձին", "a_sheep": "ոչխարը", "a_pig": "խոզը", "a_hen": "հավը", "a_rabbit": "նապաստակը", "a_bear": "արջը", "a_lion": "առյուծը", "a_elephant": "փիղը", "a_fish": "ձուկը", "a_bird": "թռչունը", "a_monkey": "կապիկը", "a_frog": "գորտը", "s_circle": "շրջան", "s_square": "քառակուսի", "s_triangle": "եռանկյուն", "s_star": "աստղ", "s_heart": "սիրտ", "s_rect": "ուղղանկյուն", "L1": "Այբ։ Արև։", "L2": "Բեն։ Բադ։", "L3": "Գիմ։ Գազար։", "L4": "Դա։ Դդում։", "L5": "Եչ։ Եղնիկ։", "L6": "Զա։ Զատիկ։", "L7": "Է։ Էշ։", "L8": "Ըթ։ Ընկույզ։", "L9": "Թո։ Թիթեռ։", "L10": "Ժե։ Ժամացույց։", "L11": "Ինի։ Ինքնաթիռ։", "L12": "Լյուն։ Լուսին։", "L13": "Խե։ Խնձոր։", "L14": "Ծա։ Ծաղիկ։", "L15": "Կեն։ Կատու։", "L16": "Հո։ Հավ։", "L17": "Ձա։ Ձուկ։", "L18": "Ղատ։ Ղողանջ։", "L19": "Ճե։ Ճուտիկ։", "L20": "Մեն։ Մեղու։", "L21": "Յի։ Յոթ։", "L22": "Նու։ Նապաստակ։", "L23": "Շա։ Շուն։", "L24": "Ո։ Ոզնի։", "L25": "Չա։ Չղջիկ։", "L26": "Պե։ Պանիր։", "L27": "Ջե։ Ջուր։", "L28": "Ռա։ Ռադիո։", "L29": "Սե։ Սունկ։", "L30": "Վեվ։ Վարդ։", "L31": "Տյուն։ Տուն։", "L32": "Րե։ Գիրք։", "L33": "Ցո։ Ցուլ։", "L34": "Ու։ Ուղտ։", "L35": "Փյուր։ Փիղ։", "L36": "Քե։ Քար։", "L37": "Եվ։ Երևան։", "L38": "Օ։ Օձ։", "L39": "Ֆե։ Ֆուտբոլ։", "restart": "Եկ նորից սկսենք։", "total": "Ընդամենը՝", "count_q": "Քանի՞ հատ կա։", "p_pattern": "Ի՞նչ է հաջորդը։ Շարունակի՛ր շարքը։", "break": "Արևիկը մի քիչ հոգնեց։ Եկ հանգստանանք, ջուր խմենք և մի քիչ խաղանք դրսում։", "break_end": "Հանգստացանք։ Եկ նորից խաղանք։", "W1": "Արև։", "fs1": "Ո՞ր նկարն է սկսվում «ա» ձայնով։", "W2": "Բադ։", "fs2": "Ո՞ր նկարն է սկսվում «բը» ձայնով։", "W3": "Գազար։", "fs3": "Ո՞ր նկարն է սկսվում «գը» ձայնով։", "W4": "Դդում։", "fs4": "Ո՞ր նկարն է սկսվում «դը» ձայնով։", "W5": "Եղնիկ։", "fs5": "Ո՞ր նկարն է սկսվում «յե» ձայնով։", "W6": "Զատիկ։", "fs6": "Ո՞ր նկարն է սկսվում «զը» ձայնով։", "W7": "Էշ։", "fs7": "Ո՞ր նկարն է սկսվում «է» ձայնով։", "W8": "Ընկույզ։", "fs8": "Ո՞ր նկարն է սկսվում «ը» ձայնով։", "W9": "Թիթեռ։", "fs9": "Ո՞ր նկարն է սկսվում «թը» ձայնով։", "W10": "Ժամացույց։", "fs10": "Ո՞ր նկարն է սկսվում «ժը» ձայնով։", "W11": "Ինքնաթիռ։", "fs11": "Ո՞ր նկարն է սկսվում «ի» ձայնով։", "W12": "Լուսին։", "fs12": "Ո՞ր նկարն է սկսվում «լը» ձայնով։", "W13": "Խնձոր։", "fs13": "Ո՞ր նկարն է սկսվում «խը» ձայնով։", "W14": "Ծաղիկ։", "fs14": "Ո՞ր նկարն է սկսվում «ծը» ձայնով։", "W15": "Կատու։", "fs15": "Ո՞ր նկարն է սկսվում «կը» ձայնով։", "W16": "Հավ։", "fs16": "Ո՞ր նկարն է սկսվում «հը» ձայնով։", "W17": "Ձուկ։", "fs17": "Ո՞ր նկարն է սկսվում «ձը» ձայնով։", "W18": "Ղողանջ։", "fs18": "Ո՞ր նկարն է սկսվում «ղը» ձայնով։", "W19": "Ճուտիկ։", "fs19": "Ո՞ր նկարն է սկսվում «ճը» ձայնով։", "W20": "Մեղու։", "fs20": "Ո՞ր նկարն է սկսվում «մը» ձայնով։", "W21": "Յոթ։", "fs21": "Ո՞ր նկարն է սկսվում «յը» ձայնով։", "W22": "Նապաստակ։", "fs22": "Ո՞ր նկարն է սկսվում «նը» ձայնով։", "W23": "Շուն։", "fs23": "Ո՞ր նկարն է սկսվում «շը» ձայնով։", "W24": "Ոզնի։", "fs24": "Ո՞ր նկարն է սկսվում «վո» ձայնով։", "W25": "Չղջիկ։", "fs25": "Ո՞ր նկարն է սկսվում «չը» ձայնով։", "W26": "Պանիր։", "fs26": "Ո՞ր նկարն է սկսվում «պը» ձայնով։", "W27": "Ջուր։", "fs27": "Ո՞ր նկարն է սկսվում «ջը» ձայնով։", "W28": "Ռադիո։", "fs28": "Ո՞ր նկարն է սկսվում «ռը» ձայնով։", "W29": "Սունկ։", "fs29": "Ո՞ր նկարն է սկսվում «սը» ձայնով։", "W30": "Վարդ։", "fs30": "Ո՞ր նկարն է սկսվում «վը» ձայնով։", "W31": "Տուն։", "fs31": "Ո՞ր նկարն է սկսվում «տը» ձայնով։", "W32": "Գիրք։", "W33": "Ցուլ։", "fs33": "Ո՞ր նկարն է սկսվում «ցը» ձայնով։", "W34": "Ուղտ։", "fs34": "Ո՞ր նկարն է սկսվում «ու» ձայնով։", "W35": "Փիղ։", "fs35": "Ո՞ր նկարն է սկսվում «փը» ձայնով։", "W36": "Քար։", "fs36": "Ո՞ր նկարն է սկսվում «քը» ձայնով։", "W37": "Երևան։", "W38": "Օձ։", "fs38": "Ո՞ր նկարն է սկսվում «օ» ձայնով։", "W39": "Ֆուտբոլ։", "fs39": "Ո՞ր նկարն է սկսվում «ֆը» ձայնով։", "p_trace": "Մատով նկարի՛ր տառը։", "op_big": "Ցույց տո՛ւր մեծը։", "op_small": "Ցույց տո՛ւր փոքրը։", "op_many": "Որտե՞ղ են ավելի շատ։", "op_few": "Որտե՞ղ են ավելի քիչ։", "op_biggest": "Ցույց տո՛ւր ամենամեծը։", "op_smallest": "Ցույց տո՛ւր ամենափոքրը։", "p_sort": "Դի՛ր ճիշտ զամբյուղի մեջ։", "t_lip": "Ընտրի՛ր գույնը և ներկի՛ր շրթունքները։", "t_shadow": "Վրձինով ներկի՛ր աչքերի կոպերը։", "t_blush": "Ներկի՛ր այտերը։", "t_cut": "Մկրատով կտրի՛ր մազերը։", "t_grow": "Շփի՛ր մազերը, որ երկարեն։", "t_dye": "Ընտրի՛ր գույնը և դիպի՛ր մազերին։", "t_dress": "Ընտրի՛ր հագուստը և դիպի՛ր տիկնիկին։", "t_acc": "Զարդը դի՛ր իր տեղը։", "t_wipe": "Սպունգով մաքրի՛ր շպարը։", "here": "Այստեղ, գծիկներով տեղում։", "home_back": "Ի՞նչ խաղանք հիմա։", "t_nails": "Ներկի՛ր եղունգները։", "t_mascara": "Տուշով երկարացրո՛ւ թարթիչները։", "t_face": "Ընտրի՛ր նկարը և դի՛ր դեմքին։", "t_style": "Ընտրի՛ր սանրվածքը և դիպի՛ր մազերին։", "t_wash": "Եկ լողացնենք տիկնիկին։", "t_scene": "Ո՞ւր գնանք։", "t_photo": "Ժպտա՛։ Լուսանկարում եմ։", "t_pickdoll": "Ընտրի՛ր քո տիկնիկին։", "d_wow1": "Վա՜յ, ինչ գեղեցիկ է։", "d_wow2": "Ինձ շատ է դուր գալիս։", "d_wow3": "Շնորհակալություն, ընկերուհի՛ս։", "d_clean": "Ինչ մաքուր եմ։", "k_pick": "Ի՞նչ թխենք այսօր։", "k_recipe": "Նայի՛ր բաղադրատոմսին և լցրո՛ւ թասի մեջ։", "k_flour": "ալյուր", "k_egg": "ձու", "k_milk": "կաթ", "k_sugar": "շաքարավազ", "k_butter": "կարագ", "k_choc": "շոկոլադ", "k_need_eggs": "Պետք է այսքան ձու՝", "k_wrong": "Սա պետք չէ թխվածքի համար։", "k_enough": "Բավական է, սա արդեն կա։", "k_mix": "Հիմա խառնի՛ր։ Պտտի՛ր մատդ թասի մեջ։", "k_pour": "Լցրո՛ւ կաղապարների մեջ։ Դիպի՛ր ամեն մեկին։", "k_roll": "Մատով հարթեցրո՛ւ խմորը։", "k_cut": "Ընտրի՛ր ձևը և կտրի՛ր թխվածքաբլիթները։", "k_bake": "Դի՛ր ջեռոցի մեջ։ Սեղմի՛ր ջեռոցին։", "k_wait": "Սպասենք, թխվում է։", "k_ready": "Զնգ։ Պատրաստ է։", "k_cream": "Ընտրի՛ր կրեմի գույնը և քսի՛ր։", "k_top": "Զարդարի՛ր։ Քաշի՛ր պտուղներն ու զարդերը։", "k_eat": "Համեցե՛ք։ Դիպի՛ր և կծի՛ր։", "k_yum": "Մմմ, շատ համով է։", "k_again": "Եկ նորից թխենք։", "s_circle_k": "շրջան", "k_hot": "Զգույշ, տաք է։", "pz_start": "Եկ պիցցա պատրաստենք։ Մատով բացի՛ր խմորը։", "pz_sauce": "Գդալով լոլիկի սոուս քսի՛ր։", "pz_cheese": "Պանիր ցանի՛ր։", "pz_top": "Դի՛ր այն, ինչ սիրում ես։", "pz_order": "Հաճախորդն ուզում է՝", "pz_and": "նաև", "pz_need": "Նայի՛ր պատվերին, մի բան պակաս է։", "pz_cut": "Կտրի՛ր պիցցան։ Մատով անցկացրո՛ւ պիցցայի վրայով։", "pz_eat": "Վերցրո՛ւ մի կտոր։", "tp_pep": "երշիկ", "tp_mush": "սունկ", "tp_olive": "ձիթապտուղ", "tp_pepper": "բիբար", "tp_tom": "լոլիկ", "tp_basil": "ռեհան", "tp_corn": "եգիպտացորեն", "ic_want": "Բարև։ Ինձ պաղպաղակ տուր, խնդրում եմ։", "ic_scoop": "գնդիկ", "ic_serve": "Երբ պատրաստ լինի, սեղմի՛ր զանգին։", "ic_thanks": "Շնորհակալություն։ Շատ համով է։", "ic_wrong": "Ոչ, ես այլ պաղպաղակ էի ուզում։ Նայի՛ր նկարին։", "ic_next": "Հաջորդ հաճախորդը։", "sm_start": "Եկ մրգային կոկտեյլ պատրաստենք։", "sm_order": "Ինձ կոկտեյլ, խնդրում եմ՝", "sm_board": "Դի՛ր մրգերը տախտակին։", "sm_cut": "Դանակով կտրի՛ր մրգերը։ Մատով անցկացրո՛ւ։", "sm_blend": "Սեղմի՛ր կոճակը, որ խառնվի։", "sm_color": "Ստացվեց՝", "sm_pour": "Լցրո՛ւ բաժակի մեջ։", "sm_deco": "Զարդարի՛ր բաժակը և տո՛ւր հաճախորդին։", "fr_straw": "ելակ", "fr_banana": "բանան", "fr_blue": "հապալաս", "fr_kiwi": "կիվի", "fr_orange": "նարինջ", "fr_melon": "ձմերուկ", "sw_start": "Եկ սենդվիչ պատրաստենք։ Նայի՛ր պատվերին։", "sw_hide": "Լավ հիշի՛ր պատվերը։", "sw_order": "Ներքևից վերև դի՛ր նույն հերթականությամբ։", "sw_wrong": "Հերթականությունը այլ էր։ Փորձի՛ր նորից։", "ing_bread": "հաց", "ing_cheese": "պանիր", "ing_cucumber": "վարունգ", "ing_lettuce": "սալաթ", "snd_q": "Ո՞վ է այսպես ասում՝", "snd_cat": "մյաու", "snd_dog": "հաֆ, հաֆ", "snd_cow": "մուուու", "snd_sheep": "բեեե", "snd_hen": "կըտ, կըտ, կըտ", "snd_frog": "կվա, կվա", "snd_lion": "ռռռռռ", "snd_pig": "խռը, խռը", "snd_horse": "իհի հիհի", "snd_bird": "ծիվ, ծիվ", "add_q": "Քանի՞ է ընդամենը։", "lc_q": "Գտի՛ր այս տառի մեծատառը։", "sh_obj": "Ո՞ր իրն է նման՝", "mix_ry": "Եթե խառնենք կարմիրն ու դեղինը, ի՞նչ գույն կստանանք։", "mix_by": "Եթե խառնենք կապույտն ու դեղինը, ի՞նչ գույն կստանանք։", "mix_rb": "Եթե խառնենք կարմիրն ու կապույտը, ի՞նչ գույն կստանանք։", "mix_rw": "Եթե խառնենք կարմիրն ու սպիտակը, ի՞նչ գույն կստանանք։", "pzl_pick": "Ընտրի՛ր նկարը։", "pzl_start": "Հավաքի՛ր պազլը։ Քաշի՛ր կտորները իրենց տեղը։", "pzl_done": "Պազլը պատրաստ է։ Ապրե՛ս։", "pzl_try": "Այստեղ չէ, փորձի՛ր մեկ այլ տեղ։", "pz_remove": "Ավելորդը հանելու համար դիպի՛ր նրան։", "pz_toomany": "Շատ է։ Մի քանիսը հանի՛ր։", "arm_pick": "Ի՞նչ թխենք՝ լավաշ, թե գաթա։", "lv_knead": "Ճմլի՛ր խմորը մատով։", "lv_roll": "Գրտնակով բարակ բացի՛ր լավաշը։", "lv_tonir": "Կպցրո՛ւ լավաշը թոնրի պատին։ Դիպի՛ր թոնրին։", "lv_take": "Թխվեց։ Դիպի՛ր և հանի՛ր լավաշը։", "lv_more": "Եկ մեկ լավաշ էլ թխենք։", "lv_wrap": "Դի՛ր պանիր և կանաչի, հետո փաթաթի՛ր բրդուչ։", "gt_need": "Գաթայի համար պետք է ալյուր, կարագ, շաքարավազ և ձու։", "gt_khoriz": "Մատով ցանի՛ր խորիզը։", "gt_fold": "Ծալի՛ր գաթան։ Դիպի՛ր եզրերին։", "gt_stamp": "Ընտրի՛ր զարդանախշը և զարդարի՛ր գաթան։", "gt_yolk": "Դեղնուցով քսի՛ր, որ գաթան փայլի։", "gt_cut": "Գաթան կտրված է։ Գտի՛ր բախտի մետաղադրամը։", "gt_coin": "Մետաղադրամը գտար։ Դու բախտավոր ես։", "gt_nocoin": "Այստեղ չկա։ Փնտրի՛ր մյուս կտորում։", "k_greens": "կանաչի", "gd_start": "Բարի գալուստ իմ այգի։ Ընտրի՛ր սերմը և ցանի՛ր։", "gd_plant": "Դիպի՛ր դատարկ մարգին, որ սերմը ցանես։", "gd_water": "Ջրցանով ջրի՛ր բույսը։", "gd_sun": "Արևով լույս տո՛ւր բույսին։", "gd_need": "Բույսին պետք է ջուր և արև։", "gd_grow": "Տե՛ս, բույսը աճեց։", "gd_bloom": "Վա՜յ, ծաղկեց։", "gd_ripe": "Հասունացավ։ Քաղի՛ր այն։", "gd_harvest": "Ապրե՛ս, լավ բերք է։", "gd_bug": "Ճիճու է եկել։ Դիպի՛ր, որ գնա։", "gd_overnight": "Տե՛ս, մինչ դու բացակայում էիր, բույսերը աճել են։", "gd_tomorrow": "Վաղը նորից արի, տեսնենք ինչպես են աճում։", "pl_tulip": "կակաչ", "pl_sunflower": "արևածաղիկ", "pl_pumpkin": "դդում", "pl_carrot": "գազար"};
+const PH = {"welcome": "Բարև, սիրելիս։ Ես Արևիկն եմ։ Ընտրիր խաղը։", "p_color": "Գտի՛ր գույնը՝", "p_animal": "Որտե՞ղ է", "p_shape": "Գտի՛ր ձևը՝", "p_letter": "Գտի՛ր տառը՝", "p_count": "Եկ հաշվենք։ Մատով դիպի՛ր ամեն մեկին։", "p_memory": "Գտի՛ր նույն նկարները։", "p_pop": "Սեղմի՛ր պղպջակները և հաշվի՛ր ինձ հետ։", "p_blocks": "Լցրո՛ւ շարքը գունավոր խորանարդներով։", "p_paint": "Ընտրի՛ր գույնը և ներկի՛ր նկարը։", "p_draw": "Նկարի՛ր ինչ ուզում ես։", "p_doll": "Վերցրո՛ւ գործիքը և զարդարի՛ր տիկնիկին։", "ok1": "Ապրե՛ս։", "ok2": "Հիանալի է։", "ok3": "Շատ լավ է։", "ok4": "Բրավո՜, ինքդ գտար։", "ok5": "Ճիշտ է։ Կեցցե՛ս։", "no1": "Փորձի՛ր նորից։", "no2": "Համարյա ստացվեց։ Մեկ էլ փորձի՛ր։", "hint": "Նայի՛ր, ահա այստեղ է՝", "star": "Դու աստղ ստացար։", "levelup": "Նոր մակարդակ։ Դու շատ լավ ես աշխատել։", "pop_done": "Բոլոր պղպջակները պայթեցրիր։ Ապրե՛ս։", "row": "Շարքը լցվեց։ Հիանալի է։", "paint_done": "Ինչ գեղեցիկ նկար է։", "doll_done": "Տիկնիկը շատ գեղեցիկ է։", "c_red": "կարմիր", "c_blue": "կապույտ", "c_yellow": "դեղին", "c_green": "կանաչ", "c_orange": "նարնջագույն", "c_purple": "մանուշակագույն", "c_pink": "վարդագույն", "c_black": "սև", "c_brown": "շագանակագույն", "c_white": "սպիտակ", "n1": "մեկ", "n2": "երկու", "n3": "երեք", "n4": "չորս", "n5": "հինգ", "n6": "վեց", "n7": "յոթ", "n8": "ութ", "n9": "ինը", "n10": "տասը", "n11": "տասնմեկ", "n12": "տասներկու", "n13": "տասներեք", "n14": "տասնչորս", "n15": "տասնհինգ", "n16": "տասնվեց", "n17": "տասնյոթ", "n18": "տասնութ", "n19": "տասնինը", "n20": "քսան", "a_cat": "կատուն", "a_dog": "շունը", "a_cow": "կովը", "a_horse": "ձին", "a_sheep": "ոչխարը", "a_pig": "խոզը", "a_hen": "հավը", "a_rabbit": "նապաստակը", "a_bear": "արջը", "a_lion": "առյուծը", "a_elephant": "փիղը", "a_fish": "ձուկը", "a_bird": "թռչունը", "a_monkey": "կապիկը", "a_frog": "գորտը", "s_circle": "շրջան", "s_square": "քառակուսի", "s_triangle": "եռանկյուն", "s_star": "աստղ", "s_heart": "սիրտ", "s_rect": "ուղղանկյուն", "L1": "Այբ։ Արև։", "L2": "Բեն։ Բադ։", "L3": "Գիմ։ Գազար։", "L4": "Դա։ Դդում։", "L5": "Եչ։ Եղնիկ։", "L6": "Զա։ Զատիկ։", "L7": "Է։ Էշ։", "L8": "Ըթ։ Ընկույզ։", "L9": "Թո։ Թիթեռ։", "L10": "Ժե։ Ժամացույց։", "L11": "Ինի։ Ինքնաթիռ։", "L12": "Լյուն։ Լուսին։", "L13": "Խե։ Խնձոր։", "L14": "Ծա։ Ծաղիկ։", "L15": "Կեն։ Կատու։", "L16": "Հո։ Հավ։", "L17": "Ձա։ Ձուկ։", "L18": "Ղատ։ Ղողանջ։", "L19": "Ճե։ Ճուտիկ։", "L20": "Մեն։ Մեղու։", "L21": "Յի։ Յոթ։", "L22": "Նու։ Նապաստակ։", "L23": "Շա։ Շուն։", "L24": "Ո։ Ոզնի։", "L25": "Չա։ Չղջիկ։", "L26": "Պե։ Պանիր։", "L27": "Ջե։ Ջուր։", "L28": "Ռա։ Ռադիո։", "L29": "Սե։ Սունկ։", "L30": "Վեվ։ Վարդ։", "L31": "Տյուն։ Տուն։", "L32": "Րե։ Գիրք։", "L33": "Ցո։ Ցուլ։", "L34": "Ու։ Ուղտ։", "L35": "Փյուր։ Փիղ։", "L36": "Քե։ Քար։", "L37": "Եվ։ Երևան։", "L38": "Օ։ Օձ։", "L39": "Ֆե։ Ֆուտբոլ։", "restart": "Եկ նորից սկսենք։", "total": "Ընդամենը՝", "count_q": "Քանի՞ հատ կա։", "p_pattern": "Ի՞նչ է հաջորդը։ Շարունակի՛ր շարքը։", "break": "Արևիկը մի քիչ հոգնեց։ Եկ հանգստանանք, ջուր խմենք և մի քիչ խաղանք դրսում։", "break_end": "Հանգստացանք։ Եկ նորից խաղանք։", "W1": "Արև։", "fs1": "Ո՞ր նկարն է սկսվում «ա» ձայնով։", "W2": "Բադ։", "fs2": "Ո՞ր նկարն է սկսվում «բը» ձայնով։", "W3": "Գազար։", "fs3": "Ո՞ր նկարն է սկսվում «գը» ձայնով։", "W4": "Դդում։", "fs4": "Ո՞ր նկարն է սկսվում «դը» ձայնով։", "W5": "Եղնիկ։", "fs5": "Ո՞ր նկարն է սկսվում «յե» ձայնով։", "W6": "Զատիկ։", "fs6": "Ո՞ր նկարն է սկսվում «զը» ձայնով։", "W7": "Էշ։", "fs7": "Ո՞ր նկարն է սկսվում «է» ձայնով։", "W8": "Ընկույզ։", "fs8": "Ո՞ր նկարն է սկսվում «ը» ձայնով։", "W9": "Թիթեռ։", "fs9": "Ո՞ր նկարն է սկսվում «թը» ձայնով։", "W10": "Ժամացույց։", "fs10": "Ո՞ր նկարն է սկսվում «ժը» ձայնով։", "W11": "Ինքնաթիռ։", "fs11": "Ո՞ր նկարն է սկսվում «ի» ձայնով։", "W12": "Լուսին։", "fs12": "Ո՞ր նկարն է սկսվում «լը» ձայնով։", "W13": "Խնձոր։", "fs13": "Ո՞ր նկարն է սկսվում «խը» ձայնով։", "W14": "Ծաղիկ։", "fs14": "Ո՞ր նկարն է սկսվում «ծը» ձայնով։", "W15": "Կատու։", "fs15": "Ո՞ր նկարն է սկսվում «կը» ձայնով։", "W16": "Հավ։", "fs16": "Ո՞ր նկարն է սկսվում «հը» ձայնով։", "W17": "Ձուկ։", "fs17": "Ո՞ր նկարն է սկսվում «ձը» ձայնով։", "W18": "Ղողանջ։", "fs18": "Ո՞ր նկարն է սկսվում «ղը» ձայնով։", "W19": "Ճուտիկ։", "fs19": "Ո՞ր նկարն է սկսվում «ճը» ձայնով։", "W20": "Մեղու։", "fs20": "Ո՞ր նկարն է սկսվում «մը» ձայնով։", "W21": "Յոթ։", "fs21": "Ո՞ր նկարն է սկսվում «յը» ձայնով։", "W22": "Նապաստակ։", "fs22": "Ո՞ր նկարն է սկսվում «նը» ձայնով։", "W23": "Շուն։", "fs23": "Ո՞ր նկարն է սկսվում «շը» ձայնով։", "W24": "Ոզնի։", "fs24": "Ո՞ր նկարն է սկսվում «վո» ձայնով։", "W25": "Չղջիկ։", "fs25": "Ո՞ր նկարն է սկսվում «չը» ձայնով։", "W26": "Պանիր։", "fs26": "Ո՞ր նկարն է սկսվում «պը» ձայնով։", "W27": "Ջուր։", "fs27": "Ո՞ր նկարն է սկսվում «ջը» ձայնով։", "W28": "Ռադիո։", "fs28": "Ո՞ր նկարն է սկսվում «ռը» ձայնով։", "W29": "Սունկ։", "fs29": "Ո՞ր նկարն է սկսվում «սը» ձայնով։", "W30": "Վարդ։", "fs30": "Ո՞ր նկարն է սկսվում «վը» ձայնով։", "W31": "Տուն։", "fs31": "Ո՞ր նկարն է սկսվում «տը» ձայնով։", "W32": "Գիրք։", "W33": "Ցուլ։", "fs33": "Ո՞ր նկարն է սկսվում «ցը» ձայնով։", "W34": "Ուղտ։", "fs34": "Ո՞ր նկարն է սկսվում «ու» ձայնով։", "W35": "Փիղ։", "fs35": "Ո՞ր նկարն է սկսվում «փը» ձայնով։", "W36": "Քար։", "fs36": "Ո՞ր նկարն է սկսվում «քը» ձայնով։", "W37": "Երևան։", "W38": "Օձ։", "fs38": "Ո՞ր նկարն է սկսվում «օ» ձայնով։", "W39": "Ֆուտբոլ։", "fs39": "Ո՞ր նկարն է սկսվում «ֆը» ձայնով։", "p_trace": "Մատով նկարի՛ր տառը։", "op_big": "Ցույց տո՛ւր մեծը։", "op_small": "Ցույց տո՛ւր փոքրը։", "op_many": "Որտե՞ղ են ավելի շատ։", "op_few": "Որտե՞ղ են ավելի քիչ։", "op_biggest": "Ցույց տո՛ւր ամենամեծը։", "op_smallest": "Ցույց տո՛ւր ամենափոքրը։", "p_sort": "Դի՛ր ճիշտ զամբյուղի մեջ։", "t_lip": "Ընտրի՛ր գույնը և ներկի՛ր շրթունքները։", "t_shadow": "Վրձինով ներկի՛ր աչքերի կոպերը։", "t_blush": "Ներկի՛ր այտերը։", "t_cut": "Մկրատով կտրի՛ր մազերը։", "t_grow": "Շփի՛ր մազերը, որ երկարեն։", "t_dye": "Ընտրի՛ր գույնը և դիպի՛ր մազերին։", "t_dress": "Ընտրի՛ր հագուստը և դիպի՛ր տիկնիկին։", "t_acc": "Զարդը դի՛ր իր տեղը։", "t_wipe": "Սպունգով մաքրի՛ր շպարը։", "here": "Այստեղ, գծիկներով տեղում։", "home_back": "Ի՞նչ խաղանք հիմա։", "t_nails": "Ներկի՛ր եղունգները։", "t_mascara": "Տուշով երկարացրո՛ւ թարթիչները։", "t_face": "Ընտրի՛ր նկարը և դի՛ր դեմքին։", "t_style": "Ընտրի՛ր սանրվածքը և դիպի՛ր մազերին։", "t_wash": "Եկ լողացնենք տիկնիկին։", "t_scene": "Ո՞ւր գնանք։", "t_photo": "Ժպտա՛։ Լուսանկարում եմ։", "t_pickdoll": "Ընտրի՛ր քո տիկնիկին։", "d_wow1": "Վա՜յ, ինչ գեղեցիկ է։", "d_wow2": "Ինձ շատ է դուր գալիս։", "d_wow3": "Շնորհակալություն, ընկերուհի՛ս։", "d_clean": "Ինչ մաքուր եմ։", "k_pick": "Ի՞նչ թխենք այսօր։", "k_recipe": "Նայի՛ր բաղադրատոմսին և լցրո՛ւ թասի մեջ։", "k_flour": "ալյուր", "k_egg": "ձու", "k_milk": "կաթ", "k_sugar": "շաքարավազ", "k_butter": "կարագ", "k_choc": "շոկոլադ", "k_need_eggs": "Պետք է այսքան ձու՝", "k_wrong": "Սա պետք չէ թխվածքի համար։", "k_enough": "Բավական է, սա արդեն կա։", "k_mix": "Հիմա խառնի՛ր։ Պտտի՛ր մատդ թասի մեջ։", "k_pour": "Լցրո՛ւ կաղապարների մեջ։ Դիպի՛ր ամեն մեկին։", "k_roll": "Մատով հարթեցրո՛ւ խմորը։", "k_cut": "Ընտրի՛ր ձևը և կտրի՛ր թխվածքաբլիթները։", "k_bake": "Դի՛ր ջեռոցի մեջ։ Սեղմի՛ր ջեռոցին։", "k_wait": "Սպասենք, թխվում է։", "k_ready": "Զնգ։ Պատրաստ է։", "k_cream": "Ընտրի՛ր կրեմի գույնը և քսի՛ր։", "k_top": "Զարդարի՛ր։ Քաշի՛ր պտուղներն ու զարդերը։", "k_eat": "Համեցե՛ք։ Դիպի՛ր և կծի՛ր։", "k_yum": "Մմմ, շատ համով է։", "k_again": "Եկ նորից թխենք։", "s_circle_k": "շրջան", "k_hot": "Զգույշ, տաք է։", "pz_start": "Եկ պիցցա պատրաստենք։ Մատով բացի՛ր խմորը։", "pz_sauce": "Գդալով լոլիկի սոուս քսի՛ր։", "pz_cheese": "Պանիր ցանի՛ր։", "pz_top": "Դի՛ր այն, ինչ սիրում ես։", "pz_order": "Հաճախորդն ուզում է՝", "pz_and": "նաև", "pz_need": "Նայի՛ր պատվերին, մի բան պակաս է։", "pz_cut": "Կտրի՛ր պիցցան։ Մատով անցկացրո՛ւ պիցցայի վրայով։", "pz_eat": "Վերցրո՛ւ մի կտոր։", "tp_pep": "երշիկ", "tp_mush": "սունկ", "tp_olive": "ձիթապտուղ", "tp_pepper": "բիբար", "tp_tom": "լոլիկ", "tp_basil": "ռեհան", "tp_corn": "եգիպտացորեն", "ic_want": "Բարև։ Ինձ պաղպաղակ տուր, խնդրում եմ։", "ic_scoop": "գնդիկ", "ic_serve": "Երբ պատրաստ լինի, սեղմի՛ր զանգին։", "ic_thanks": "Շնորհակալություն։ Շատ համով է։", "ic_wrong": "Ոչ, ես այլ պաղպաղակ էի ուզում։ Նայի՛ր նկարին։", "ic_next": "Հաջորդ հաճախորդը։", "sm_start": "Եկ մրգային կոկտեյլ պատրաստենք։", "sm_order": "Ինձ կոկտեյլ, խնդրում եմ՝", "sm_board": "Դի՛ր մրգերը տախտակին։", "sm_cut": "Դանակով կտրի՛ր մրգերը։ Մատով անցկացրո՛ւ։", "sm_blend": "Սեղմի՛ր կոճակը, որ խառնվի։", "sm_color": "Ստացվեց՝", "sm_pour": "Լցրո՛ւ բաժակի մեջ։", "sm_deco": "Զարդարի՛ր բաժակը և տո՛ւր հաճախորդին։", "fr_straw": "ելակ", "fr_banana": "բանան", "fr_blue": "հապալաս", "fr_kiwi": "կիվի", "fr_orange": "նարինջ", "fr_melon": "ձմերուկ", "sw_start": "Եկ սենդվիչ պատրաստենք։ Նայի՛ր պատվերին։", "sw_hide": "Լավ հիշի՛ր պատվերը։", "sw_order": "Ներքևից վերև դի՛ր նույն հերթականությամբ։", "sw_wrong": "Հերթականությունը այլ էր։ Փորձի՛ր նորից։", "ing_bread": "հաց", "ing_cheese": "պանիր", "ing_cucumber": "վարունգ", "ing_lettuce": "սալաթ", "snd_q": "Ո՞վ է այսպես ասում՝", "snd_cat": "մյաու", "snd_dog": "հաֆ, հաֆ", "snd_cow": "մուուու", "snd_sheep": "բեեե", "snd_hen": "կըտ, կըտ, կըտ", "snd_frog": "կվա, կվա", "snd_lion": "ռռռռռ", "snd_pig": "խռը, խռը", "snd_horse": "իհի հիհի", "snd_bird": "ծիվ, ծիվ", "add_q": "Քանի՞ է ընդամենը։", "lc_q": "Գտի՛ր այս տառի մեծատառը։", "sh_obj": "Ո՞ր իրն է նման՝", "mix_ry": "Եթե խառնենք կարմիրն ու դեղինը, ի՞նչ գույն կստանանք։", "mix_by": "Եթե խառնենք կապույտն ու դեղինը, ի՞նչ գույն կստանանք։", "mix_rb": "Եթե խառնենք կարմիրն ու կապույտը, ի՞նչ գույն կստանանք։", "mix_rw": "Եթե խառնենք կարմիրն ու սպիտակը, ի՞նչ գույն կստանանք։", "pzl_pick": "Ընտրի՛ր նկարը։", "pzl_start": "Հավաքի՛ր պազլը։ Քաշի՛ր կտորները իրենց տեղը։", "pzl_done": "Պազլը պատրաստ է։ Ապրե՛ս։", "pzl_try": "Այստեղ չէ, փորձի՛ր մեկ այլ տեղ։", "pz_remove": "Ավելորդը հանելու համար դիպի՛ր նրան։", "pz_toomany": "Շատ է։ Մի քանիսը հանի՛ր։", "arm_pick": "Ի՞նչ թխենք՝ լավաշ, թե գաթա։", "lv_knead": "Ճմլի՛ր խմորը մատով։", "lv_roll": "Գրտնակով բարակ բացի՛ր լավաշը։", "lv_tonir": "Կպցրո՛ւ լավաշը թոնրի պատին։ Դիպի՛ր թոնրին։", "lv_take": "Թխվեց։ Դիպի՛ր և հանի՛ր լավաշը։", "lv_more": "Եկ մեկ լավաշ էլ թխենք։", "lv_wrap": "Դի՛ր պանիր և կանաչի, հետո փաթաթի՛ր բրդուչ։", "gt_need": "Գաթայի համար պետք է ալյուր, կարագ, շաքարավազ և ձու։", "gt_khoriz": "Մատով ցանի՛ր խորիզը։", "gt_fold": "Ծալի՛ր գաթան։ Դիպի՛ր եզրերին։", "gt_stamp": "Ընտրի՛ր զարդանախշը և զարդարի՛ր գաթան։", "gt_yolk": "Դեղնուցով քսի՛ր, որ գաթան փայլի։", "gt_cut": "Գաթան կտրված է։ Գտի՛ր բախտի մետաղադրամը։", "gt_coin": "Մետաղադրամը գտար։ Դու բախտավոր ես։", "gt_nocoin": "Այստեղ չկա։ Փնտրի՛ր մյուս կտորում։", "k_greens": "կանաչի", "gd_start": "Բարի գալուստ իմ այգի։ Ընտրի՛ր սերմը և ցանի՛ր։", "gd_plant": "Դիպի՛ր դատարկ մարգին, որ սերմը ցանես։", "gd_water": "Ջրցանով ջրի՛ր բույսը։", "gd_sun": "Արևով լույս տո՛ւր բույսին։", "gd_need": "Բույսին պետք է ջուր և արև։", "gd_grow": "Տե՛ս, բույսը աճեց։", "gd_bloom": "Վա՜յ, ծաղկեց։", "gd_ripe": "Հասունացավ։ Քաղի՛ր այն։", "gd_harvest": "Ապրե՛ս, լավ բերք է։", "gd_bug": "Ճիճու է եկել։ Դիպի՛ր, որ գնա։", "gd_overnight": "Տե՛ս, մինչ դու բացակայում էիր, բույսերը աճել են։", "gd_tomorrow": "Վաղը նորից արի, տեսնենք ինչպես են աճում։", "pl_tulip": "կակաչ", "pl_sunflower": "արևածաղիկ", "pl_pumpkin": "դդում", "pl_carrot": "գազար", "g_colors": "Գույներ։", "g_animals": "Կենդանիներ։", "g_shapes": "Ձևեր։", "g_letters": "Տառեր։", "g_count": "Հաշվենք։", "g_pattern": "Շարքեր։", "g_firstsound": "Առաջին ձայնը։", "g_trace": "Գծենք տառը։", "g_opposites": "Մեծ ու փոքր։", "g_sort": "Տեսակավորենք։", "g_memory": "Զույգեր։", "g_popit": "Պղպջակներ։", "g_blocks": "Գունավոր խորանարդներ։", "g_puzzle": "Պազլներ։", "g_garden": "Իմ այգին։", "g_kitchen": "Թխենք։", "g_pizza": "Պիցցա։", "g_icecream": "Պաղպաղակ։", "g_smoothie": "Կոկտեյլ։", "g_sandwich": "Սենդվիչ։", "g_armenian": "Գաթա և լավաշ։", "g_paint": "Ներկենք։", "g_draw": "Նկարենք։", "g_doll": "Տիկնիկի սրահ։", "sec_learn": "Դպրոց։ Սովորենք։", "sec_play": "Խաղահրապարակ։ Խաղանք։", "sec_kitchen": "Սրճարան։ Եկ պատրաստենք։", "sec_create": "Արվեստանոց։ Ստեղծենք։"};
 const $ = s => document.querySelector(s);
 const rnd = n => Math.floor(Math.random()*n);
 const pick = a => a[rnd(a.length)];
@@ -494,13 +525,17 @@ const levels = store.get('levels', {});
 
 /* ---------- mascot ---------- */
 const SUN = `<svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true">
- <g class="rays">${Array.from({length:12},(_,i)=>`<path d="M60 4 L66 20 L54 20 Z" fill="#ffb020" transform="rotate(${i*30} 60 60)"/>`).join('')}</g>
- <circle cx="60" cy="60" r="38" fill="#ffc531" stroke="#ff9f1c" stroke-width="3"/>
- <circle cx="46" cy="54" r="5" fill="#2b2350"/><circle cx="74" cy="54" r="5" fill="#2b2350"/>
- <circle cx="47.5" cy="52.5" r="1.6" fill="#fff"/><circle cx="75.5" cy="52.5" r="1.6" fill="#fff"/>
- <circle cx="38" cy="68" r="6" fill="#ff7aa2" opacity=".55"/><circle cx="82" cy="68" r="6" fill="#ff7aa2" opacity=".55"/>
- <ellipse class="mouth" cx="60" cy="72" rx="10" ry="7" fill="#c2335b"/></svg>`;
-['#sunHome','#sunStart','#sunBar','#sunBreak'].forEach(s=>$(s).innerHTML=SUN);
+ <defs><radialGradient id="sunBody" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFF3A0"/><stop offset=".6" stop-color="#FFC531"/><stop offset="1" stop-color="#FF9F1C"/></radialGradient>
+ <linearGradient id="sunRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD54F"/><stop offset="1" stop-color="#FFB020"/></linearGradient></defs>
+ <g class="rays">${Array.from({length:12},(_,i)=>`<path d="M60 4 Q67 12 64 22 L56 22 Q53 12 60 4 Z" fill="url(#sunRay)" transform="rotate(${i*30} 60 60)"/>`).join('')}</g>
+ <circle cx="60" cy="60" r="38" fill="url(#sunBody)" stroke="#F08A00" stroke-width="2"/>
+ <path d="M33 50 A30 30 0 0 1 52 30" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".65"/>
+ <ellipse cx="47" cy="54" rx="5" ry="6" fill="#2b2350"/><ellipse cx="73" cy="54" rx="5" ry="6" fill="#2b2350"/>
+ <circle cx="48.8" cy="51.8" r="2" fill="#fff"/><circle cx="74.8" cy="51.8" r="2" fill="#fff"/>
+ <ellipse cx="38" cy="67" rx="7" ry="5" fill="#ff7aa2" opacity=".55"/><ellipse cx="82" cy="67" rx="7" ry="5" fill="#ff7aa2" opacity=".55"/>
+ <path class="mouth" d="M47 68 Q60 84 73 68 Q60 76 47 68 Z" fill="#c2335b"/></svg>`;
+// each copy gets its own gradient ids (a gradient inside a hidden copy would not paint the visible ones)
+['#sunHome','#sunStart','#sunBar','#sunBreak'].forEach((s,i)=>$(s).innerHTML=SUN.replace(/sunBody/g,'sunBody'+i).replace(/sunRay/g,'sunRay'+i));
 
 /* ---------- voice ---------- */
 const player = new Audio(); player.preload = 'auto';
@@ -636,6 +671,7 @@ function setLevel(id, n){ levels[id] = n; store.set('levels', levels); }
 function openMode(id){
   shh(); if (cleanup){ cleanup(); cleanup=null; }
   current = id; const m = MODES[id];
+  document.body.dataset.sec = m.sec;
   $('#home').hidden = true; $('#game').hidden = false;
   $('#gTitle').textContent = m.title;
   const lv = $('#levels'); lv.innerHTML = '';
@@ -653,7 +689,7 @@ function openMode(id){
 }
 function goHome(){
   shh(); if (cleanup){ cleanup(); cleanup=null; }
-  current = null; $('#game').hidden = true; $('#home').hidden = false;
+  current = null; $('#game').hidden = true; $('#home').hidden = false; delete document.body.dataset.sec;
   say('home_back');   // the full greeting plays only once, at start
 }
 $('#againBtn').onclick = () => { if (lastSay) say(lastSay.keys, lastSay.text); };
@@ -900,7 +936,7 @@ MODES.count = { max:4, title:'Հաշվենք', icon:'🔢', bg:'#3ccf9a', levels
     }});
   }};
 
-MODES.pattern = { title:'Շարքեր', icon:'🍎🍌', bg:'#e0457b', levels:true, sec:'learn',
+MODES.pattern = { title:'Շարքեր', icon:'🔁', bg:'#e0457b', levels:true, sec:'learn',
   start(st, lv){
     const ITEMS = ['🍎','🍌','🍇','⭐','🌙','🐱','🐶','🌸','🚗','🎈','🐟','🍓'];
     const PAT = [null, [[0,1]], [[0,0,1],[0,1,1],[0,1]], [[0,1,2],[0,0,1],[0,1,1],[0,1,2,1]]];
@@ -2688,7 +2724,15 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
           <circle cx="76" cy="168" r="11" fill="#ff3d7f" stroke="#2b2350" stroke-width="2"/><circle cx="324" cy="168" r="11" fill="#ff3d7f" stroke="#2b2350" stroke-width="2"/>`;
       }
       if (S.style === 'curly') return cap + HX.map((x,i)=>{ let out = ''; for (let y = 160; y < S.len[i]; y += 17) out += `<circle cx="${x+11+((y/17)%2?5:-5)}" cy="${y}" r="13" fill="${hc}" stroke="${hl}" stroke-width="2"/>`; return out; }).join('');
-      return cap + HX.map((x,i)=>`<rect x="${x}" y="150" width="22" height="${S.len[i]-150}" rx="11" fill="${hc}" stroke="${hl}" stroke-width="2"/><path d="M${x+8} 170 L${x+8} ${S.len[i]-16}" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>`).join('');
+      // straight: one soft hair shape; its bottom edge follows each strand's length, so a cut leaves a real (uneven) hairline
+      const edge = [[0,0],[400,0],[400,S.len[9]]];
+      for (let i=9;i>=5;i--) edge.push([HX[i]+24, S.len[i]], [HX[i]-2, S.len[i]]);
+      edge.push([262,250],[138,250]);
+      for (let i=4;i>=0;i--) edge.push([HX[i]+24, S.len[i]], [HX[i]-2, S.len[i]]);
+      edge.push([0,S.len[0]]);
+      const strands = [52,68,86,104,120,280,296,314,332,348].map((x,i)=>`<path d="M${x} 170 Q${x+(i<5?-6:6)} 300 ${x+(i<5?-2:2)} 440" stroke="${i%2?hl:'#ffffff'}" stroke-opacity="${i%2?.45:.22}" stroke-width="${i%2?2:4}" fill="none" stroke-linecap="round"/>`).join('');
+      return `<clipPath id="hairCut"><polygon points="${edge.map(p=>p.join(',')).join(' ')}"/></clipPath>
+        <g clip-path="url(#hairCut)"><path d="M44 236 Q38 40 200 34 Q362 40 356 236 Q368 340 362 452 Q330 470 300 450 Q282 360 270 300 L130 300 Q118 360 100 450 Q70 470 38 452 Q32 340 44 236 Z" fill="${hc}" stroke="${hl}" stroke-width="3"/>${strands}</g>`;
     }
     const A = id => S.acc[id] ? 1 : 0;
     function svgDoc(withGuides){
@@ -2707,7 +2751,7 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
           <linearGradient id="sc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4bc4"/><stop offset="1" stop-color="#f0b6ff"/></linearGradient>
           <linearGradient id="sc3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#fff6d6"/></linearGradient>
           <linearGradient id="sc4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0c33"/><stop offset="1" stop-color="#3b2a7a"/></linearGradient>
-          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+          ${[['g_shL',z.shL.c],['g_shR',z.shR.c],['g_blL',z.blL.c],['g_blR',z.blR.c],['g_cheek','#ff9aa8']].map(([id,c])=>`<radialGradient id="${id}"><stop offset=".3" stop-color="${c||'#000'}"/><stop offset="1" stop-color="${c||'#000'}" stop-opacity="0"/></radialGradient>`).join('')}
           <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
         </defs>
         ${SCENES[S.scene][1]()}
@@ -2716,11 +2760,11 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
         <rect x="176" y="296" width="48" height="76" fill="url(#skinG)"/>
         <g>${outfitSVG()}</g>${handsSVG()}
         <g opacity="${A('necklace')}">${[150,170,190,210,230,250].map((x,i)=>`<circle cx="${x}" cy="${384+Math.abs(i-2.5)*2}" r="7" fill="#fff" stroke="#c9a2ff" stroke-width="2"/>`).join('')}</g>
-        <circle cx="84" cy="212" r="20" fill="url(#skinG)" stroke="${line}" stroke-width="2.5"/><circle cx="316" cy="212" r="20" fill="url(#skinG)" stroke="${line}" stroke-width="2.5"/>
-        <g opacity="${A('earrings')}"><circle cx="84" cy="244" r="10" fill="#ffc531" stroke="#c78a00" stroke-width="2"/><circle cx="316" cy="244" r="10" fill="#ffc531" stroke="#c78a00" stroke-width="2"/></g>
-        <ellipse cx="200" cy="200" rx="118" ry="138" fill="url(#skinG)" stroke="${line}" stroke-width="2.5"/>
-        <circle cx="128" cy="258" r="24" fill="#ff9aa8" opacity=".22" filter="url(#softer)"/><circle cx="272" cy="258" r="24" fill="#ff9aa8" opacity=".22" filter="url(#softer)"/>
-        <ellipse cx="150" cy="189" rx="34" ry="20" fill="${z.shL.c||'none'}" opacity="${z.shL.a*.8}" filter="url(#soft)"/><ellipse cx="250" cy="189" rx="34" ry="20" fill="${z.shR.c||'none'}" opacity="${z.shR.a*.8}" filter="url(#soft)"/>
+        <circle cx="92" cy="212" r="20" fill="url(#skinG)" stroke="${line}" stroke-width="2.5"/><circle cx="308" cy="212" r="20" fill="url(#skinG)" stroke="${line}" stroke-width="2.5"/>
+        <g opacity="${A('earrings')}"><circle cx="92" cy="244" r="10" fill="#ffc531" stroke="#c78a00" stroke-width="2"/><circle cx="308" cy="244" r="10" fill="#ffc531" stroke="#c78a00" stroke-width="2"/></g>
+        <ellipse cx="200" cy="202" rx="110" ry="132" fill="url(#skinG)" stroke="${line}" stroke-width="2.5"/><ellipse cx="200" cy="338" rx="40" ry="8" fill="${shade(S.skin,-2)}" opacity=".35"/>
+        <circle cx="128" cy="258" r="32" fill="url(#g_cheek)" opacity=".35"/><circle cx="272" cy="258" r="32" fill="url(#g_cheek)" opacity=".35"/>
+        <ellipse cx="150" cy="189" rx="40" ry="25" fill="url(#g_shL)" opacity="${z.shL.a*.9}"/><ellipse cx="250" cy="189" rx="40" ry="25" fill="url(#g_shR)" opacity="${z.shR.a*.9}"/>
         <g opacity="${S.shimmer?1:0}">${[[138,180],[156,176],[170,186],[232,186],[246,176],[262,180]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#fff"/>`).join('')}</g>
         <g class="eyes">
           <ellipse cx="150" cy="205" rx="25" ry="19" fill="#fff" stroke="#2b2350" stroke-width="3"/><ellipse cx="250" cy="205" rx="25" ry="19" fill="#fff" stroke="#2b2350" stroke-width="3"/>
@@ -2731,7 +2775,7 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
         <path d="M125 205 Q150 182 175 203 M225 203 Q250 182 275 205" stroke="#2b1a10" stroke-width="${4+S.lash*2}" fill="none" stroke-linecap="round"/>
         <path d="${lashes}" stroke="#2b1a10" stroke-width="${lashW}" stroke-linecap="round"/>
         <path d="M122 162 Q150 148 178 160 M222 160 Q250 148 278 162" stroke="${shade(hairBase(),-2)}" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <circle cx="122" cy="258" r="26" fill="${z.blL.c||'none'}" opacity="${z.blL.a*.55}" filter="url(#soft)"/><circle cx="278" cy="258" r="26" fill="${z.blR.c||'none'}" opacity="${z.blR.a*.55}" filter="url(#soft)"/>
+        <circle cx="122" cy="258" r="32" fill="url(#g_blL)" opacity="${z.blL.a*.65}"/><circle cx="278" cy="258" r="32" fill="url(#g_blR)" opacity="${z.blR.a*.65}"/>
         <path d="M200 205 Q197 228 192 238 Q200 246 209 238" stroke="${shade(S.skin,-2)}" stroke-width="3" fill="none" stroke-linecap="round"/>
         <path d="M164 284 Q182 271 200 279 Q218 271 236 284 Q200 316 164 284 Z" fill="#e3a0a0" stroke="#7a2f3a" stroke-width="2"/>
         <path d="M164 284 Q182 271 200 279 Q218 271 236 284 Q200 316 164 284 Z" fill="${z.lip.c}" opacity="${z.lip.a}"/>
@@ -2754,6 +2798,8 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
       </svg>`;
     }
     function render(){ box.innerHTML = svgDoc(true); }
+    let rq = false;   // while a finger rubs, redraw at most once per frame (keeps the A12 smooth)
+    function renderSoon(){ if (rq) return; rq = true; requestAnimationFrame(()=>{ rq = false; if (alive) render(); }); }
     function guides(){
       const ell = (x,y,rx,ry) => `<ellipse class="guide" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
       if (ZONES[tool.id]) return ZONES[tool.id].map(([,x,y,rx,ry])=>ell(x,y,rx,ry)).join('');
@@ -2807,12 +2853,12 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
         const before = zs.a; zs.a = Math.min(1, zs.a + dist/140 + (first?.12:0));
         if (said !== z[0]){ said = z[0]; say('c_'+color.k); }
         if (before < 1 && zs.a >= 1){ sparkleAt(p); happy(); if (S.zones.shL.a>=1 && S.zones.shR.a>=1) S.shimmer = true; }
-        return render();
+        return renderSoon();
       }
       if (id === 'mascara'){
         if (!EYES.some(([x,y,rx,ry])=>inEll(p,x,y,rx,ry))){ if (first) nudge(); return; }
         const b = S.lash; S.lash = Math.min(1, S.lash + dist/160 + (first?.15:0)); if (b < 1 && S.lash >= 1){ sparkleAt(p); happy(); }
-        return render();
+        return renderSoon();
       }
       if (id === 'face'){
         if (!first) return;
@@ -2827,7 +2873,7 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
         if (id === 'wash' || EYES.some(([x,y,rx,ry])=>inEll(p,x,y,rx,ry))){ if (S.lash>0){ S.lash = Math.max(0, S.lash - dist/120 - (first?.1:0)); hit = true; } }
         const n = S.paint.length; S.paint = S.paint.filter(q => id==='wash' ? Math.hypot(q.x-p.x,q.y-p.y) > 60 : Math.hypot(q.x-p.x,q.y-p.y) > 26); if (S.paint.length !== n) hit = true;
         if (id === 'wash'){ if (S.shimmer){ S.shimmer = false; hit = true; } if (Date.now() - washT > 160){ washT = Date.now(); sparkleAt(p, ['🫧','🫧','💧']); } }
-        if (hit){ render(); const clean = Object.values(S.zones).every(z=>z.a===0) && !S.lash && !S.paint.length; if (clean && id==='wash') say('d_clean'); }
+        if (hit){ renderSoon(); const clean = Object.values(S.zones).every(z=>z.a===0) && !S.lash && !S.paint.length; if (clean && id==='wash') say('d_clean'); }
         else if (first && id === 'wipe') nudge();
         return;
       }
@@ -2837,7 +2883,7 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
       }
       if (id === 'grow'){
         if (S.style === 'bun' || (!hairAt(p) && !(p.y > 230 && (p.x < 140 || p.x > 262)))){ if (first) nudge(); return; }
-        S.len = S.len.map(l=>Math.min(440, l + dist/2.5 + (first?6:0))); render();
+        S.len = S.len.map(l=>Math.min(440, l + dist/2.5 + (first?6:0))); renderSoon();
         return;
       }
       if (id === 'dye'){
@@ -2962,16 +3008,70 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
 
 /* ---------- home ---------- */
 const SECT = {learn:'Սովորենք', play:'Խաղանք', kitchen:'Խոհանոց', create:'Ստեղծենք'};
+const PLACES = {
+  learn:  {name:'Դպրոց',         ic:'🏫', c:'#3B9CFF', lip:'#1F6FD1', say:'sec_learn'},
+  play:   {name:'Խաղահրապարակ',  ic:'🛝', c:'#22B89A', lip:'#128069', say:'sec_play'},
+  kitchen:{name:'Սրճարան',        ic:'☕', c:'#FF7A3D', lip:'#D0561C', say:'sec_kitchen'},
+  create: {name:'Արվեստանոց',     ic:'🎨', c:'#B05CF0', lip:'#7F35C2', say:'sec_create'}
+};
+// cheap SVG dioramas behind each place's games
+const PLACE_ART = {
+  learn: `<rect width="1000" height="600" fill="url(#plSky)"/><path d="M0 330 Q250 290 500 320 T1000 310 V600 H0 Z" fill="#a8dd8c"/>
+    <g transform="translate(640 120)"><rect x="0" y="80" width="260" height="170" rx="10" fill="#ffe0b2" stroke="#c98d55" stroke-width="4"/><polygon points="-20,90 130,0 280,90" fill="#e53935" stroke="#a52418" stroke-width="4"/>
+      <rect x="105" y="170" width="50" height="80" rx="6" fill="#8d5a3b"/><rect x="30" y="120" width="50" height="40" rx="6" fill="#bfe6ff" stroke="#fff" stroke-width="4"/><rect x="180" y="120" width="50" height="40" rx="6" fill="#bfe6ff" stroke="#fff" stroke-width="4"/>
+      <circle cx="130" cy="55" r="16" fill="#ffd54f" stroke="#c78a00" stroke-width="3"/></g>
+    <g transform="translate(90 140)"><rect x="0" y="0" width="230" height="120" rx="12" fill="#2e5e4e" stroke="#8d5a3b" stroke-width="10"/><text x="115" y="80" font-size="58" text-anchor="middle" fill="#fff" font-family="Noto Sans Armenian, sans-serif" font-weight="900">Ա Բ Գ</text><rect x="100" y="120" width="10" height="70" fill="#8d5a3b"/><rect x="120" y="120" width="10" height="70" fill="#8d5a3b"/></g>`,
+  play: `<rect width="1000" height="600" fill="url(#plSky)"/><path d="M0 320 Q300 280 600 316 T1000 300 V600 H0 Z" fill="#9fdc7c"/>
+    <g transform="translate(90 120)"><rect x="0" y="40" width="14" height="190" fill="#e53935"/><rect x="150" y="40" width="14" height="190" fill="#e53935"/><rect x="-10" y="30" width="184" height="16" rx="8" fill="#ff7043"/>
+      <path d="M45 46 L45 160 M95 46 L95 160" stroke="#555" stroke-width="3"/><rect x="35" y="160" width="70" height="12" rx="5" fill="#ffd54f"/></g>
+    <g transform="translate(700 90)"><rect x="0" y="40" width="80" height="200" fill="#42a5f5"/><path d="M80 60 Q200 120 250 250 L210 250 Q170 150 80 110 Z" fill="#ffca28" stroke="#e0a800" stroke-width="4"/><rect x="-10" y="30" width="100" height="16" rx="6" fill="#1e88e5"/></g>
+    <ellipse cx="480" cy="300" rx="120" ry="26" fill="#ffe082" stroke="#d9a400" stroke-width="4"/>`,
+  kitchen: `<rect width="1000" height="600" fill="#fbf3ea"/>${[...Array(17)].map((_,i)=>`<path d="M${i*60} 0 V420" stroke="#e8d8c8" stroke-width="3"/>`).join('')}${[...Array(8)].map((_,i)=>`<path d="M0 ${i*60} H1000" stroke="#e8d8c8" stroke-width="3"/>`).join('')}
+    <g>${[...Array(10)].map((_,i)=>`<path d="M${i*100} 0 h100 v60 q-50 30 -100 0 Z" fill="${i%2?'#ff7a3d':'#fff'}"/>`).join('')}</g>
+    <rect x="60" y="150" width="300" height="14" rx="6" fill="#b27841"/><text x="110" y="145" font-size="52">🍯</text><text x="190" y="145" font-size="52">🥛</text><text x="270" y="145" font-size="52">🫙</text>
+    <rect x="660" y="150" width="280" height="14" rx="6" fill="#b27841"/><text x="700" y="145" font-size="52">🧁</text><text x="790" y="145" font-size="52">🍰</text><text x="870" y="145" font-size="52">🥐</text>
+    <rect y="420" width="1000" height="180" fill="url(#plWood)"/><rect y="414" width="1000" height="10" fill="#e8b98a"/>`,
+  create: `<rect width="1000" height="600" fill="url(#plLav)"/>
+    <circle cx="120" cy="120" r="70" fill="#ff7ab8" opacity=".25"/><circle cx="880" cy="160" r="90" fill="#2f9bff" opacity=".18"/><circle cx="520" cy="80" r="50" fill="#ffd21f" opacity=".3"/>
+    <g transform="translate(110 130)"><path d="M60 0 L0 260 M60 0 L120 260 M60 0 L60 260" stroke="#8d5a3b" stroke-width="10"/><rect x="0" y="20" width="120" height="110" rx="6" fill="#fff" stroke="#c98d55" stroke-width="6"/>
+      <circle cx="40" cy="70" r="18" fill="#ff7ab8"/><circle cx="78" cy="58" r="14" fill="#2f9bff"/><path d="M20 110 Q60 80 100 110" stroke="#3ccf9a" stroke-width="8" fill="none"/></g>
+    <g transform="translate(760 110)"><ellipse cx="80" cy="90" rx="70" ry="90" fill="#cfe8ff" stroke="#ffc531" stroke-width="12"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${80+86*Math.cos(i*Math.PI/4)}" cy="${90+106*Math.sin(i*Math.PI/4)}" r="7" fill="#fff59d"/>`).join('')}<path d="M50 50 Q70 40 80 60" stroke="#fff" stroke-width="8" opacity=".7" fill="none"/></g>`
+};
+const PLACE_DEFS = `<defs><linearGradient id="plSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#e6f6ff"/></linearGradient>
+  <linearGradient id="plWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d39b62"/><stop offset="1" stop-color="#a86d3c"/></linearGradient>
+  <linearGradient id="plLav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e8ff"/><stop offset="1" stop-color="#ffe9f4"/></linearGradient></defs>`;
+let placeIdx = Math.max(0, Object.keys(PLACES).indexOf(store.get('place', 'learn')));
 function buildHome(){
-  const t = $('#tiles'); t.innerHTML = '';
-  Object.keys(SECT).forEach(sec=>{
-    t.appendChild(el('div','sect', SECT[sec]));
+  const w = $('#world'), dock = $('#dock'); w.innerHTML = ''; dock.innerHTML = '';
+  Object.entries(PLACES).forEach(([sec, P], i) => {
+    const place = el('section','place'); place.style.setProperty('--c', P.c); place.style.setProperty('--lip', P.lip); place.setAttribute('aria-label', P.name);
+    place.innerHTML = `<svg class="placeart" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PLACE_DEFS}${PLACE_ART[sec]}</svg><div class="placename">${P.ic} ${P.name}</div>`;
+    const grid = el('div','placetiles');
     Object.entries(MODES).filter(([,m])=>m.sec===sec).forEach(([id,m])=>{
-      const b = el('button','tile', `<span class="ic">${m.icon}</span><span class="nm">${m.title}</span>${m.levels?`<span class="tag">${level(id)}</span>`:''}`);
-      b.style.background = m.bg; b.onclick = () => openMode(id); t.appendChild(b);
+      const lv = m.levels ? level(id) : 0;
+      const b = el('button','tile', `<span class="plate"><span class="ic">${m.icon}</span></span><span class="nm">${m.title === 'Pop-it' ? 'Պղպջակներ' : m.title}</span>${lv ? `<span class="tag">${'★'.repeat(lv)}</span>` : ''}`);
+      b.setAttribute('aria-label', m.title);
+      b.onclick = () => { if (b.classList.contains('going')) return; b.classList.add('going'); say('g_'+id); setTimeout(()=>{ b.classList.remove('going'); if ($('#home').hidden === false) openMode(id); }, 850); };
+      grid.appendChild(b);
     });
+    place.appendChild(grid); w.appendChild(place);
+    const d = el('button','dockbtn', `<span>${P.ic}</span>`); d.style.setProperty('--c', P.c); d.style.setProperty('--lip', P.lip); d.setAttribute('aria-label', P.name);
+    d.onclick = () => { goPlace(i, true); say(P.say); }; dock.appendChild(d);
   });
+  requestAnimationFrame(()=>goPlace(placeIdx, false));
 }
+function goPlace(i, smooth){
+  const w = $('#world'); placeIdx = i; store.set('place', Object.keys(PLACES)[i]);
+  w.scrollTo({left: i * w.clientWidth, behavior: smooth ? 'smooth' : 'auto'});
+  [...$('#dock').children].forEach((d,j)=>d.classList.toggle('on', j===i));
+}
+let placeT = null;
+$('#world').addEventListener('scroll', () => { clearTimeout(placeT); placeT = setTimeout(()=>{
+  const w = $('#world'); if ($('#home').hidden || !w.clientWidth) return;
+  const i = Math.round(w.scrollLeft / w.clientWidth);
+  if (i !== placeIdx){ placeIdx = i; store.set('place', Object.keys(PLACES)[i]); [...$('#dock').children].forEach((d,j)=>d.classList.toggle('on', j===i)); say(PLACES[Object.keys(PLACES)[i]].say); }
+}, 140); });
+window.addEventListener('resize', () => { if (!$('#home').hidden) goPlace(placeIdx, false); });
 const _goHome = goHome;
 goHome = function(){ buildHome(); _goHome(); };
 $('#homeBtn').onclick = goHome;
