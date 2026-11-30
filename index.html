@@ -559,6 +559,7 @@ function talking(on){ document.querySelectorAll('.sun').forEach(s=>s.classList.t
 function bubble(text){ const b = $('#game').hidden ? $('#homeBubble') : $('#gBubble'); b.textContent = text; }
 let lastSay = null;
 // Web Audio: every clip is decoded once after the first tap, so rapid taps (pop-it, counting) play instantly.
+const AUDIO_V = 18; // bump when clips are regenerated, so the iPad never plays an old cached clip
 let actx = null, curSrc = null; let buffers = {}; const raw = {}; let audioStale = false, audioOn = false;
 // iPad Safari suspends or "interrupts" Web Audio after screen lock, app switch, Siri, a call or a notification,
 // and sometimes keeps it silent even while it reports "running". So: keep the raw mp3 bytes, and after any
@@ -583,7 +584,7 @@ function makeCtx(){
 function initAudio(){
   audioOn = true; makeCtx();
   Object.keys(PH).forEach(k => {
-    fetch('audio/'+k+'.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject())
+    fetch('audio/'+k+'.mp3?v='+AUDIO_V).then(r => r.ok ? r.arrayBuffer() : Promise.reject())
       .then(a => { raw[k] = a; const ctx = actx; if (ctx) ctx.decodeAudioData(a.slice(0), b => { if (actx === ctx) buffers[k] = b; }, ()=>{}); })
       .catch(()=>{});
   });
@@ -626,7 +627,7 @@ function say(keys, text){
       setTimeout(go, 500);
     };
     player.onended = go; player.onerror = fallback;
-    player.src = 'audio/' + k + '.mp3';
+    player.src = 'audio/' + k + '.mp3?v=' + AUDIO_V;
     const p = player.play(); if (p && p.catch) p.catch(fallback);
   };
   next();
