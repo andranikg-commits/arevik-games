@@ -58,12 +58,12 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 
 /* home tiles */
 .tiles{overscroll-behavior:contain;position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;padding-block:10px 26px;align-content:start}
+  grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;padding-block:10px 26px;align-content:start}
 .tile{border-radius:30px;padding:16px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;
   box-shadow:0 8px 0 rgba(43,35,80,.18);transition:transform .12s;position:relative}
 .tile:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(43,35,80,.18)}
 .tile .ic{font-size:54px;line-height:1.1}
-.tile .nm{font-size:20px;text-align:center;line-height:1.15;text-wrap:balance;overflow-wrap:anywhere;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tile .nm{font-size:clamp(16px,1.7vw,20px);text-align:center;line-height:1.15;text-wrap:balance;overflow-wrap:normal;hyphens:none;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
 .tile .tag{position:absolute;top:10px;right:12px;font-size:14px;font-weight:700;background:rgba(255,255,255,.85);border-radius:99px;padding:2px 9px}
 .sect{grid-column:1/-1;font-size:20px;font-weight:900;letter-spacing:.04em;margin-top:6px;opacity:.75}
 
@@ -387,15 +387,15 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
 .bkc{display:flex;align-items:center;gap:4px}.bkc b{font-size:22px;font-variant-numeric:tabular-nums}.bkc.empty{opacity:.4}
 
 /* 3D look: light from above, real depth under every pressable thing */
-.tile{background-image:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,0) 46%,rgba(0,0,0,.16));box-shadow:0 10px 0 rgba(0,0,0,.2),0 20px 30px rgba(43,35,80,.25);transform:perspective(700px) rotateX(7deg);transition:transform .15s,box-shadow .15s}
+.tile{background-image:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,0) 46%,rgba(0,0,0,.16));box-shadow:0 10px 0 rgba(0,0,0,.2),0 20px 30px rgba(43,35,80,.25);transition:transform .15s,box-shadow .15s}
 .tile .ic{filter:drop-shadow(0 7px 5px rgba(0,0,0,.3))}
-.tile:active{transform:perspective(700px) rotateX(16deg) translateY(7px);box-shadow:0 3px 0 rgba(0,0,0,.2),0 8px 14px rgba(43,35,80,.2)}
+.tile:active{transform:translateY(7px);box-shadow:0 3px 0 rgba(0,0,0,.2),0 8px 14px rgba(43,35,80,.2)}
 .opt,.ingr,.tool,.round,.lv,.thumb,.pill,.bbtn,.cobj,.tub,.dollface,.armcard,.iccust,.recipe,.orderrow,.pzlthumb{background-image:linear-gradient(172deg,rgba(255,255,255,.6),rgba(255,255,255,0) 52%,rgba(0,0,0,.06))}
 .opt,.ingr,.tool.big,.bbtn,.armcard{box-shadow:0 9px 0 rgba(43,35,80,.16),0 18px 26px rgba(43,35,80,.16)}
 .opt:active,.ingr:active,.tool:active,.bbtn:active{transform:translateY(6px) scale(.98);box-shadow:0 3px 0 rgba(43,35,80,.16),0 6px 10px rgba(43,35,80,.12)}
-.opt .em,.ingr,.card .fa,.cobj,.sortitem,.fsletter,.icwho,.pzlpiece{filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.opt .em,.ingr,.card .fa,.cobj,.sortitem,.icwho{text-shadow:0 6px 6px rgba(0,0,0,.2)}
 .opt .let,.opt .num{text-shadow:0 3px 0 rgba(0,0,0,.12),0 8px 14px rgba(0,0,0,.18)}
-.sun svg{filter:drop-shadow(0 8px 8px rgba(255,140,0,.35))}
+
 .bubble{box-shadow:0 7px 0 rgba(43,35,80,.12),0 14px 24px rgba(43,35,80,.12)}
 .card .ba{box-shadow:inset 0 -8px 0 rgba(0,0,0,.18),0 9px 0 rgba(43,35,80,.18)}
 
@@ -1423,7 +1423,7 @@ MODES.garden = { title:'Իմ այգին', icon:'🌱', bg:'#43a047', levels:fals
         <rect y="268" width="1000" height="352" fill="url(#grassG)"/>
         <g>${[...Array(21)].map((_,i)=>`<rect x="${i*50+4}" y="250" width="16" height="40" rx="6" fill="#fff3e0" stroke="#d7b98e" stroke-width="2"/>`).join('')}<rect y="262" width="1000" height="8" fill="#fff3e0"/></g>
         ${BEDS.map((_,i)=>bedSVG(i)).join('')}
-        <g id="fx"></g></svg>`;
+        </svg>`;
       const counts = Object.entries(G.basket).filter(([,n])=>n>0);
       basketEl.innerHTML = `<span class="bk">🧺</span>${counts.length ? counts.map(([k,n])=>`<span class="bkc">${TYPES[k].e}<b>${n}</b></span>`).join('') : '<span class="bkc empty">…</span>'}`;
     }
