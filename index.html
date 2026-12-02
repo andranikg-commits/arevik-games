@@ -2146,7 +2146,7 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
 MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, sec:'kitchen', rounds:2,
   start(st, lv){
     // photo-real: every ingredient, bowl, cake and topping is a real picture (kitchen/*.webp)
-    const KM = {"ing_flour":[164,220],"ing_egg":[220,171],"ing_milk":[80,220],"ing_sugar":[220,165],"ing_butter":[220,213],"ing_choc":[220,107],"dis_carrot":[77,220],"dis_onion":[199,220],"dis_fish":[220,47],"dis_broccoli":[220,202],"dis_chili":[205,220],"top_strawberry":[106,140],"top_cherry":[87,140],"top_blueberry":[140,102],"top_star":[140,136],"top_heart":[140,132],"top_chocpiece":[140,140],"top_rainbow":[140,82],"top_candle":[12,140],"spoon":[320,248],"dough_ball":[420,398],"dough_flat":[804,602],"pin":[560,77],"oven":[636,612],"bowl_top":[640,640],"bowl_raw":[640,640],"bowl_rawc":[640,640],"bowl_batter":[640,640],"bowl_batterc":[640,640],"cup_empty":[272,320],"cup_raw":[272,320],"cup_baked":[272,320],"cup_cream":[272,320],"pan_empty":[620,436],"pan_full":[620,436],"cake_baked":[640,452],"cake_cream":[640,452],"cookie_raw_circle":[238,240],"cookie_baked_circle":[238,240],"cookie_icing_circle":[238,240],"cookie_raw_heart":[240,233],"cookie_baked_heart":[240,233],"cookie_icing_heart":[240,233],"cookie_raw_star":[240,230],"cookie_baked_star":[240,230],"cookie_icing_star":[240,230],"tp_pep":[140,139],"tp_mush":[140,114],"tp_olive":[137,140],"tp_pepper":[63,140],"tp_tom":[140,139],"tp_basil":[80,140],"tp_corn":[140,125],"pz_board":[800,790],"pz_dough":[800,797],"pz_sauce":[800,797],"pz_cheese":[800,797]}, KI = n => 'kitchen/' + n + '.webp';
+    const KM = {"ing_flour":[164,220],"ing_egg":[220,171],"ing_milk":[80,220],"ing_sugar":[220,165],"ing_butter":[220,213],"ing_choc":[220,107],"dis_carrot":[77,220],"dis_onion":[199,220],"dis_fish":[220,47],"dis_broccoli":[220,202],"dis_chili":[205,220],"top_strawberry":[106,140],"top_cherry":[87,140],"top_blueberry":[140,102],"top_star":[140,136],"top_heart":[140,132],"top_chocpiece":[140,140],"top_rainbow":[140,82],"top_candle":[12,140],"spoon":[320,248],"dough_ball":[420,398],"dough_flat":[804,602],"pin":[560,77],"oven":[636,612],"bowl_top":[640,640],"bowl_raw":[640,640],"bowl_rawc":[640,640],"bowl_batter":[640,640],"bowl_batterc":[640,640],"cup_empty":[272,320],"cup_raw":[272,320],"cup_baked":[272,320],"cup_cream":[272,320],"pan_empty":[620,436],"pan_full":[620,436],"cake_baked":[640,452],"cake_cream":[640,452],"cookie_raw_circle":[238,240],"cookie_baked_circle":[238,240],"cookie_icing_circle":[238,240],"cookie_raw_heart":[240,233],"cookie_baked_heart":[240,233],"cookie_icing_heart":[240,233],"cookie_raw_star":[240,230],"cookie_baked_star":[240,230],"cookie_icing_star":[240,230],"tp_pep":[140,139],"tp_mush":[140,114],"tp_olive":[137,140],"tp_pepper":[63,140],"tp_tom":[140,139],"tp_basil":[80,140],"tp_corn":[140,125],"pz_board":[800,790],"pz_dough":[800,796],"pz_sauce":[800,796],"pz_cheese":[800,796],"pz_baked":[800,796],"ic_cone":[147,300],"ic_cup":[300,252],"ic_pink":[300,235],"ic_brown":[300,291],"ic_white":[300,268],"ic_green":[300,236],"ic_blue":[300,228],"ic_yellow":[300,223],"pl_bear":[300,245],"pl_rabbit":[300,258],"pl_cat":[267,300],"pl_fox":[300,276],"pl_panda":[300,273],"pl_koala":[300,275],"pl_dog":[300,258],"pl_tiger":[300,287]}, KI = n => 'kitchen/' + n + '.webp';
     const pic = n => `<img class="kpic" src="${KI(n)}" alt="" draggable="false">`;
     const INGR = { flour:['ing_flour','k_flour','🌾'], egg:['ing_egg','k_egg','🥚'], milk:['ing_milk','k_milk','🥛'], sugar:['ing_sugar','k_sugar','🍬'], butter:['ing_butter','k_butter','🧈'], choc:['ing_choc','k_choc','🍫'] };
     const DISTRACT = ['dis_carrot','dis_onion','dis_fish','dis_broccoli','dis_chili'];
@@ -2412,7 +2412,7 @@ MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:
     const tp = n => `<image href="${KI(n)}" x="-22" y="-22" width="44" height="44" preserveAspectRatio="xMidYMid meet"/>`;
     const TOP = { pep:{say:'tp_pep', svg:tp('tp_pep')}, mush:{say:'tp_mush', svg:tp('tp_mush')}, olive:{say:'tp_olive', svg:tp('tp_olive')}, pepper:{say:'tp_pepper', svg:tp('tp_pepper')},
       tom:{say:'tp_tom', svg:tp('tp_tom')}, basil:{say:'tp_basil', svg:tp('tp_basil')}, corn:{say:'tp_corn', svg:tp('tp_corn')} };
-    const HAS_BAKED = 'pz_baked' in ({"ing_flour":[164,220],"ing_egg":[220,171],"ing_milk":[80,220],"ing_sugar":[220,165],"ing_butter":[220,213],"ing_choc":[220,107],"dis_carrot":[77,220],"dis_onion":[199,220],"dis_fish":[220,47],"dis_broccoli":[220,202],"dis_chili":[205,220],"top_strawberry":[106,140],"top_cherry":[87,140],"top_blueberry":[140,102],"top_star":[140,136],"top_heart":[140,132],"top_chocpiece":[140,140],"top_rainbow":[140,82],"top_candle":[12,140],"spoon":[320,248],"dough_ball":[420,398],"dough_flat":[804,602],"pin":[560,77],"oven":[636,612],"bowl_top":[640,640],"bowl_raw":[640,640],"bowl_rawc":[640,640],"bowl_batter":[640,640],"bowl_batterc":[640,640],"cup_empty":[272,320],"cup_raw":[272,320],"cup_baked":[272,320],"cup_cream":[272,320],"pan_empty":[620,436],"pan_full":[620,436],"cake_baked":[640,452],"cake_cream":[640,452],"cookie_raw_circle":[238,240],"cookie_baked_circle":[238,240],"cookie_icing_circle":[238,240],"cookie_raw_heart":[240,233],"cookie_baked_heart":[240,233],"cookie_icing_heart":[240,233],"cookie_raw_star":[240,230],"cookie_baked_star":[240,230],"cookie_icing_star":[240,230],"tp_pep":[140,139],"tp_mush":[140,114],"tp_olive":[137,140],"tp_pepper":[63,140],"tp_tom":[140,139],"tp_basil":[80,140],"tp_corn":[140,125],"pz_board":[800,790],"pz_dough":[800,797],"pz_sauce":[800,797],"pz_cheese":[800,797]});
+    const HAS_BAKED = 'pz_baked' in ({"ing_flour":[164,220],"ing_egg":[220,171],"ing_milk":[80,220],"ing_sugar":[220,165],"ing_butter":[220,213],"ing_choc":[220,107],"dis_carrot":[77,220],"dis_onion":[199,220],"dis_fish":[220,47],"dis_broccoli":[220,202],"dis_chili":[205,220],"top_strawberry":[106,140],"top_cherry":[87,140],"top_blueberry":[140,102],"top_star":[140,136],"top_heart":[140,132],"top_chocpiece":[140,140],"top_rainbow":[140,82],"top_candle":[12,140],"spoon":[320,248],"dough_ball":[420,398],"dough_flat":[804,602],"pin":[560,77],"oven":[636,612],"bowl_top":[640,640],"bowl_raw":[640,640],"bowl_rawc":[640,640],"bowl_batter":[640,640],"bowl_batterc":[640,640],"cup_empty":[272,320],"cup_raw":[272,320],"cup_baked":[272,320],"cup_cream":[272,320],"pan_empty":[620,436],"pan_full":[620,436],"cake_baked":[640,452],"cake_cream":[640,452],"cookie_raw_circle":[238,240],"cookie_baked_circle":[238,240],"cookie_icing_circle":[238,240],"cookie_raw_heart":[240,233],"cookie_baked_heart":[240,233],"cookie_icing_heart":[240,233],"cookie_raw_star":[240,230],"cookie_baked_star":[240,230],"cookie_icing_star":[240,230],"tp_pep":[140,139],"tp_mush":[140,114],"tp_olive":[137,140],"tp_pepper":[63,140],"tp_tom":[140,139],"tp_basil":[80,140],"tp_corn":[140,125],"pz_board":[800,790],"pz_dough":[800,796],"pz_sauce":[800,796],"pz_cheese":[800,796],"pz_baked":[800,796],"ic_cone":[147,300],"ic_cup":[300,252],"ic_pink":[300,235],"ic_brown":[300,291],"ic_white":[300,268],"ic_green":[300,236],"ic_blue":[300,228],"ic_yellow":[300,223],"pl_bear":[300,245],"pl_rabbit":[300,258],"pl_cat":[267,300],"pl_fox":[300,276],"pl_panda":[300,273],"pl_koala":[300,275],"pl_dog":[300,258],"pl_tiger":[300,287]});
     const IMG = {}; ['pz_dough','pz_sauce','pz_cheese', ...(HAS_BAKED ? ['pz_baked'] : [])].forEach(n => { const i = new Image(); i.src = KI(n); IMG[n] = i; });
     document.body.classList.add('kreal');
     const KEYS = Object.keys(TOP);
@@ -2450,7 +2450,7 @@ MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:
           : `<image href="${KI(baked ? 'pz_baked' : 'pz_dough')}" x="${CX-R}" y="${CY-R}" width="${2*R}" height="${2*R}"/>`}`;
     }
     drawDough();
-    const whoIcon = pick(['🐻','🐰','🐱','🦊','🐼','🐨']);
+    const whoIcon = `<img class="whoimg" src="${KI('pl_' + pick(['bear','rabbit','cat','fox','panda','koala','dog','tiger']))}" alt="">`;
     function drawOrder(){
       head.innerHTML = '';
       if (!order){ head.hidden = true; return; }
@@ -2596,25 +2596,23 @@ MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:
 MODES.icecream = { title:'Պաղպաղակ', icon:'🍦', bg:'#5fb8e8', levels:true, sec:'kitchen', rounds:3,
   start(st, lv){
     const FLAV = [['pink','#ff9fbe'],['brown','#8a5634'],['white','#fff6e3'],['green','#a8e6b8'],['blue','#9cc2ff'],['yellow','#ffe27a']];
-    const ANIMALS_IC = ['🐻','🐰','🐱','🦊','🐼','🐨','🐶','🐯'];
+    const ANIMALS_IC = ['bear','rabbit','cat','fox','panda','koala','dog','tiger'];   // plush toy customers (photos)
+    const KM = {"ing_flour":[164,220],"ing_egg":[220,171],"ing_milk":[80,220],"ing_sugar":[220,165],"ing_butter":[220,213],"ing_choc":[220,107],"dis_carrot":[77,220],"dis_onion":[199,220],"dis_fish":[220,47],"dis_broccoli":[220,202],"dis_chili":[205,220],"top_strawberry":[106,140],"top_cherry":[87,140],"top_blueberry":[140,102],"top_star":[140,136],"top_heart":[140,132],"top_chocpiece":[140,140],"top_rainbow":[140,82],"top_candle":[12,140],"spoon":[320,248],"dough_ball":[420,398],"dough_flat":[804,602],"pin":[560,77],"oven":[636,612],"bowl_top":[640,640],"bowl_raw":[640,640],"bowl_rawc":[640,640],"bowl_batter":[640,640],"bowl_batterc":[640,640],"cup_empty":[272,320],"cup_raw":[272,320],"cup_baked":[272,320],"cup_cream":[272,320],"pan_empty":[620,436],"pan_full":[620,436],"cake_baked":[640,452],"cake_cream":[640,452],"cookie_raw_circle":[238,240],"cookie_baked_circle":[238,240],"cookie_icing_circle":[238,240],"cookie_raw_heart":[240,233],"cookie_baked_heart":[240,233],"cookie_icing_heart":[240,233],"cookie_raw_star":[240,230],"cookie_baked_star":[240,230],"cookie_icing_star":[240,230],"tp_pep":[140,139],"tp_mush":[140,114],"tp_olive":[137,140],"tp_pepper":[63,140],"tp_tom":[140,139],"tp_basil":[80,140],"tp_corn":[140,125],"pz_board":[800,790],"pz_dough":[800,796],"pz_sauce":[800,796],"pz_cheese":[800,796],"pz_baked":[800,796],"ic_cone":[147,300],"ic_cup":[300,252],"ic_pink":[300,235],"ic_brown":[300,291],"ic_white":[300,268],"ic_green":[300,236],"ic_blue":[300,228],"ic_yellow":[300,223],"pl_bear":[300,245],"pl_rabbit":[300,258],"pl_cat":[267,300],"pl_fox":[300,276],"pl_panda":[300,273],"pl_koala":[300,275],"pl_dog":[300,258],"pl_tiger":[300,287]}, KI = n => 'kitchen/' + n + '.webp';
+    document.body.classList.add('kreal');
     let alive = true, timers = [], firstTry = true;
     const later = (f, ms) => { const t = setTimeout(()=>{ if (alive) f(); }, ms); timers.push(t); };
     const wrap = el('div','kitchen icshop'); st.appendChild(wrap);
     let order, cur;
+    // a real cone or cup with real scoops stacked on it
     function icSVG(o, w){
-      const scoops = o.scoops.map((k,i)=>{ const c = FLAV.find(f=>f[0]===k)[1]; const y = 150 - i*50;
-        return `<g><circle cx="100" cy="${y}" r="46" fill="url(#ic_${k})"/>${[-30,-10,10,30].map((dx,j)=>`<circle cx="${100+dx}" cy="${y+34+(j%2)*5}" r="12" fill="${c}"/>`).join('')}<path d="M72 ${y-20} Q86 ${y-36} 104 ${y-34}" stroke="#fff" stroke-width="7" opacity=".55" fill="none" stroke-linecap="round"/></g>`; }).join('');
-      const topY = 150 - (o.scoops.length-1)*50 - 48;
-      const topping = o.top === 'cherry' ? `<path d="M100 ${topY-10} Q104 ${topY-34} 118 ${topY-40}" stroke="#3a7a2a" stroke-width="4" fill="none"/><circle cx="100" cy="${topY}" r="14" fill="#d81b3b"/><circle cx="95" cy="${topY-5}" r="4" fill="#fff" opacity=".7"/>`
-        : o.top === 'sprinkles' ? [...Array(12)].map((_,i)=>`<rect x="${70+((i*37)%60)}" y="${topY+14+((i*23)%40)}" width="10" height="4" rx="2" fill="${['#ff5a7a','#2f9bff','#ffd21f','#3ccf9a','#8b5cf6'][i%5]}" transform="rotate(${(i*47)%180} ${75+((i*37)%60)} ${topY+16+((i*23)%40)})"/>`).join('') : '';
-      const holder = o.holder === 'cone'
-        ? `<polygon points="54,168 146,168 100,296" fill="url(#coneG)" stroke="#a8692a" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<path d="M${62+i*18} 168 L${100+(i-2)*4} 290" stroke="#b97a35" stroke-width="2" opacity=".6"/><path d="M${138-i*18} 168 L${100-(i-2)*4} 290" stroke="#b97a35" stroke-width="2" opacity=".6"/>`).join('')}`
-        : `<path d="M46 166 L154 166 L140 286 Q100 296 60 286 Z" fill="url(#cupG)" stroke="#c2335b" stroke-width="3"/><rect x="40" y="156" width="120" height="16" rx="8" fill="#ff7ab8" stroke="#c2335b" stroke-width="3"/>`;
-      return `<svg viewBox="0 ${-60} 200 360" width="${w}" height="${w*1.8}"><defs>
-        ${FLAV.map(([k,c])=>`<radialGradient id="ic_${k}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset=".25" stop-color="${c}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join('')}
-        <linearGradient id="coneG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3a75a"/><stop offset=".5" stop-color="#f4c98a"/><stop offset="1" stop-color="#d9964a"/></linearGradient>
-        <linearGradient id="cupG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd0e3"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#ffc0d9"/></linearGradient></defs>
-        ${holder}${scoops}${topping}</svg>`;
+      const img = (n, cx, bottom, wd) => { const [iw, ih] = KM[n], h = wd*ih/iw; return `<image href="${KI(n)}" x="${(cx - wd/2).toFixed(1)}" y="${(bottom - h).toFixed(1)}" width="${wd}" height="${h.toFixed(1)}"/>`; };
+      const cone = o.holder === 'cone', hn = cone ? 'ic_cone' : 'ic_cup', hw = cone ? 112 : 132, hTop = 300 - hw*KM[hn][1]/KM[hn][0];
+      const base = hTop + (cone ? 30 : 34);   // the first scoop sits down in the cone / cup
+      const scoops = o.scoops.map((k, i) => img('ic_' + k, 100 + (i % 2 ? 3 : -2), base - i*48, 108)).join('');
+      const topY = base - (o.scoops.length - 1)*48 - (o.scoops.length ? 84 : 0);
+      const topping = o.top === 'cherry' ? img('top_cherry', 102, topY + 8, 44) : o.top === 'sprinkles' ? img('top_rainbow', 100, topY + 34, 74) : '';
+      const holder = cone ? img('ic_cone', 100, 300, 112) : img('ic_cup', 100, 300, 132);
+      return `<svg viewBox="0 ${-60} 200 360" width="${w}" height="${w*1.8}">${cone ? holder + scoops : scoops + holder}${topping}</svg>`;
     }
     function newCustomer(){
       firstTry = true;
@@ -2627,16 +2625,16 @@ MODES.icecream = { title:'Պաղպաղակ', icon:'🍦', bg:'#5fb8e8', levels:t
     function draw(arrive){
       wrap.innerHTML = '';
       const counter = el('div','iccounter');
-      const cust = el('div','iccust'+(arrive?' arrive':''), `<span class="icwho">${order.who}</span><div class="icwant">${icSVG(order, 100)}</div>`);
+      const cust = el('div','iccust'+(arrive?' arrive':''), `<img class="icwho" src="${KI('pl_' + order.who)}" alt=""><div class="icwant">${icSVG(order, 100)}</div>`);
       const build = el('div','icbuild', icSVG(cur, 140));
       counter.append(cust, build);
-      const holders = el('div','shelf'); [['cone','🍦'],['cup','🥤']].forEach(([h,ic])=>{ const b = el('button','ingr'+(cur.holder===h?' on':''), h==='cone' ? '<svg viewBox="40 150 120 150" width="54" height="66"><polygon points="54,168 146,168 100,296" fill="#f0b46a" stroke="#a8692a" stroke-width="5"/></svg>' : '<svg viewBox="35 150 130 150" width="54" height="62"><path d="M46 166 L154 166 L140 286 Q100 296 60 286 Z" fill="#ffd0e3" stroke="#c2335b" stroke-width="5"/></svg>');
+      const holders = el('div','shelf'); [['cone','🍦'],['cup','🥤']].forEach(([h,ic])=>{ const b = el('button','ingr'+(cur.holder===h?' on':''), `<img class="kpic" src="${KI(h === 'cone' ? 'ic_cone' : 'ic_cup')}" alt="">`);
         b.setAttribute('aria-label', h); b.onclick = () => { cur.holder = h; draw(); }; holders.appendChild(b); });
-      const tubs = el('div','shelf tubs'); FLAV.forEach(([k,c])=>{ const b = el('button','tub', `<span class="scoopball" style="background:radial-gradient(circle at 35% 30%,#fff 0 12%,${c} 30%)"></span>`);
+      const tubs = el('div','shelf tubs'); FLAV.forEach(([k,c])=>{ const b = el('button','tub', `<img class="scoopimg" src="${KI('ic_' + k)}" alt="">`);
         b.setAttribute('aria-label', PH['c_'+k]);
         b.onclick = () => { if (cur.scoops.length >= 4) return; cur.scoops.push(k); say('c_'+k); draw(); burstAt(wrap.querySelector('.icbuild'), ['✨']); }; tubs.appendChild(b); });
       const extras = el('div','shelf');
-      if (lv === 3) [['cherry','🍒'],['sprinkles','🌈']].forEach(([t,ic])=>{ const b = el('button','ingr'+(cur.top===t?' on':''), ic); b.setAttribute('aria-label', t); b.onclick = () => { cur.top = cur.top === t ? null : t; draw(); }; extras.appendChild(b); });
+      if (lv === 3) [['cherry','top_cherry'],['sprinkles','top_rainbow']].forEach(([t,ic])=>{ const b = el('button','ingr'+(cur.top===t?' on':''), `<img class="kpic" src="${KI(ic)}" alt="">`); b.setAttribute('aria-label', t); b.onclick = () => { cur.top = cur.top === t ? null : t; draw(); }; extras.appendChild(b); });
       const undo = el('button','ingr','↩️'); undo.setAttribute('aria-label','Հետ'); undo.onclick = () => { if (cur.top) cur.top = null; else cur.scoops.pop(); draw(); };
       const bell = el('button','ingr bell','🛎️'); bell.setAttribute('aria-label','Զանգ'); bell.onclick = serve;
       extras.append(undo, bell);
@@ -2651,8 +2649,8 @@ MODES.icecream = { title:'Պաղպաղակ', icon:'🍦', bg:'#5fb8e8', levels:t
       later(()=>{ if (up === 'up'){ say('levelup'); burst(innerWidth/2, innerHeight/2); later(()=>openMode('icecream'), 2400); } else { say('ic_next'); later(newCustomer, 1200); } }, 2200);
     }
     say('ic_serve'); later(newCustomer, 1600);
-    order = {holder:'cone', scoops:[], top:null, who:'🐻'}; cur = {holder:'cone', scoops:[], top:null}; draw();
-    return () => { alive = false; timers.forEach(clearTimeout); };
+    order = {holder:'cone', scoops:[], top:null, who:'bear'}; cur = {holder:'cone', scoops:[], top:null}; draw();
+    return () => { alive = false; timers.forEach(clearTimeout); document.body.classList.remove('kreal'); };
   }};
 
 /* ---------- smoothie bar: cut fruit, blend, see which colour you get ---------- */
