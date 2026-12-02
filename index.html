@@ -257,6 +257,7 @@ body.kreal .ktray{background:rgba(255,255,255,.55);box-shadow:0 6px 18px rgba(80
 .oven.kreal > img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(70,40,10,.3))}
 .oven.kreal .ovwin{position:absolute;left:var(--wl,22%);top:var(--wt,45%);width:var(--ww,56%);height:var(--wh,30%);background:transparent;border-radius:10px;display:grid;place-items:center;overflow:hidden}
 .oven.kreal.on .ovwin{background:radial-gradient(circle,rgba(255,180,70,.75),rgba(255,106,0,.55) 70%,rgba(138,43,0,.4));animation:ovglow 1s ease-in-out infinite alternate}
+.oven.kreal .ovwin .pzin{width:58%;height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 .oven.kreal .ovclock{position:absolute;left:var(--cl,58%);top:var(--ct,14%);width:var(--cw,16%);height:var(--ch,7%);background:none;color:#7dffb0;font-weight:900;font-size:20px;display:grid;place-items:center}
 .bite{position:absolute;width:46px;height:46px;border-radius:50%;background:#d8dbe8;transform:translate(-50%,-50%);pointer-events:none}
 .kitem.gone{animation:gone .5s forwards}
@@ -339,7 +340,9 @@ body.kreal .ktray{background:rgba(255,255,255,.55);box-shadow:0 6px 18px rgba(80
 .iccust.arrive{animation:slidein .7s ease-out}
 @keyframes slidein{from{transform:translateX(-110vw)}}
 .iccust.happyc{animation:dollhappy .5s 3}
-.icwho{font-size:70px;line-height:1}
+.icwho{font-size:70px;line-height:1;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
+.whoimg{width:56px;height:56px;object-fit:contain}
+.scoopimg{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
 .iccust{flex-direction:row;gap:10px;align-items:flex-end}
 .icbuild{background:rgba(255,255,255,.65);border-radius:30px;padding:4px 22px}
 .tub{width:78px;height:78px;border-radius:50% 50% 22px 22px;background:#e8f1ff;box-shadow:inset 0 -10px 0 #bcd3f5,0 5px 0 rgba(43,35,80,.15);display:grid;place-items:center}
@@ -2143,7 +2146,7 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
 MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, sec:'kitchen', rounds:2,
   start(st, lv){
     // photo-real: every ingredient, bowl, cake and topping is a real picture (kitchen/*.webp)
-    const KM = {"ing_flour":[164,220],"ing_egg":[220,171],"ing_milk":[80,220],"ing_sugar":[220,165],"ing_butter":[220,213],"ing_choc":[220,107],"dis_carrot":[77,220],"dis_onion":[199,220],"dis_fish":[220,47],"dis_broccoli":[220,202],"dis_chili":[205,220],"top_strawberry":[106,140],"top_cherry":[87,140],"top_blueberry":[140,102],"top_star":[140,136],"top_heart":[140,132],"top_chocpiece":[140,140],"top_rainbow":[140,82],"top_candle":[12,140],"spoon":[320,248],"dough_ball":[420,398],"dough_flat":[804,602],"pin":[560,77],"oven":[636,612],"bowl_top":[640,640],"bowl_raw":[640,640],"bowl_rawc":[640,640],"bowl_batter":[640,640],"bowl_batterc":[640,640],"cup_empty":[272,320],"cup_raw":[272,320],"cup_baked":[272,320],"cup_cream":[272,320],"pan_empty":[620,436],"pan_full":[620,436],"cake_baked":[640,452],"cake_cream":[640,452],"cookie_raw_circle":[238,240],"cookie_baked_circle":[238,240],"cookie_icing_circle":[238,240],"cookie_raw_heart":[240,233],"cookie_baked_heart":[240,233],"cookie_icing_heart":[240,233],"cookie_raw_star":[240,230],"cookie_baked_star":[240,230],"cookie_icing_star":[240,230]}, KI = n => 'kitchen/' + n + '.webp';
+    const KM = {"ing_flour":[164,220],"ing_egg":[220,171],"ing_milk":[80,220],"ing_sugar":[220,165],"ing_butter":[220,213],"ing_choc":[220,107],"dis_carrot":[77,220],"dis_onion":[199,220],"dis_fish":[220,47],"dis_broccoli":[220,202],"dis_chili":[205,220],"top_strawberry":[106,140],"top_cherry":[87,140],"top_blueberry":[140,102],"top_star":[140,136],"top_heart":[140,132],"top_chocpiece":[140,140],"top_rainbow":[140,82],"top_candle":[12,140],"spoon":[320,248],"dough_ball":[420,398],"dough_flat":[804,602],"pin":[560,77],"oven":[636,612],"bowl_top":[640,640],"bowl_raw":[640,640],"bowl_rawc":[640,640],"bowl_batter":[640,640],"bowl_batterc":[640,640],"cup_empty":[272,320],"cup_raw":[272,320],"cup_baked":[272,320],"cup_cream":[272,320],"pan_empty":[620,436],"pan_full":[620,436],"cake_baked":[640,452],"cake_cream":[640,452],"cookie_raw_circle":[238,240],"cookie_baked_circle":[238,240],"cookie_icing_circle":[238,240],"cookie_raw_heart":[240,233],"cookie_baked_heart":[240,233],"cookie_icing_heart":[240,233],"cookie_raw_star":[240,230],"cookie_baked_star":[240,230],"cookie_icing_star":[240,230],"tp_pep":[140,139],"tp_mush":[140,114],"tp_olive":[137,140],"tp_pepper":[63,140],"tp_tom":[140,139],"tp_basil":[80,140],"tp_corn":[140,125],"pz_board":[800,790],"pz_dough":[800,797],"pz_sauce":[800,797],"pz_cheese":[800,797]}, KI = n => 'kitchen/' + n + '.webp';
     const pic = n => `<img class="kpic" src="${KI(n)}" alt="" draggable="false">`;
     const INGR = { flour:['ing_flour','k_flour','🌾'], egg:['ing_egg','k_egg','🥚'], milk:['ing_milk','k_milk','🥛'], sugar:['ing_sugar','k_sugar','🍬'], butter:['ing_butter','k_butter','🧈'], choc:['ing_choc','k_choc','🍫'] };
     const DISTRACT = ['dis_carrot','dis_onion','dis_fish','dis_broccoli','dis_chili'];
@@ -2404,15 +2407,14 @@ MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, se
 /* ---------- pizza: stretch, sauce, cheese, toppings, bake, cut, eat ---------- */
 MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:'kitchen', rounds:2,
   start(st, lv){
-    const TOP = {
-      pep:    {say:'tp_pep',    svg:`<circle r="17" fill="url(#pepG)" stroke="#7a1d14" stroke-width="1.5"/><circle cx="-6" cy="-5" r="2.6" fill="#f6c6a6" opacity=".75"/><circle cx="5" cy="3" r="2.2" fill="#f6c6a6" opacity=".7"/><circle cx="-2" cy="8" r="1.8" fill="#f6c6a6" opacity=".7"/><circle cx="7" cy="-7" r="1.6" fill="#f6c6a6" opacity=".6"/>`},
-      mush:   {say:'tp_mush',   svg:`<path d="M-17 3 Q-17 -15 0 -15 Q17 -15 17 3 Z" fill="url(#mushG)" stroke="#8a6d4d" stroke-width="1.5"/><path d="M-6 3 L-5 13 Q0 15 5 13 L6 3 Z" fill="#f4ecdf" stroke="#8a6d4d" stroke-width="1.2"/><path d="M-12 3 Q0 7 12 3" stroke="#b8a083" stroke-width="1.5" fill="none"/>`},
-      olive:  {say:'tp_olive',  svg:`<circle r="9.5" fill="none" stroke="#1e1e1e" stroke-width="7"/><path d="M-6 -6 A9 9 0 0 1 4 -8" stroke="#666" stroke-width="2" fill="none" stroke-linecap="round"/>`},
-      pepper: {say:'tp_pepper', svg:`<path d="M-17 4 Q0 -16 17 4" stroke="#2f9a3e" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-12 0 Q0 -11 12 0" stroke="#8fe08f" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>`},
-      tom:    {say:'tp_tom',    svg:`<circle r="16" fill="#d83a2b" stroke="#a52418" stroke-width="1.5"/><circle r="12" fill="#f0634f"/>${[0,72,144,216,288].map(a=>`<ellipse cx="${(7*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(7*Math.sin(a*Math.PI/180)).toFixed(1)}" rx="2" ry="3" fill="#ffd9a0" transform="rotate(${a} ${(7*Math.cos(a*Math.PI/180)).toFixed(1)} ${(7*Math.sin(a*Math.PI/180)).toFixed(1)})"/>`).join('')}`},
-      basil:  {say:'tp_basil',  svg:`<path d="M-16 0 Q0 -13 16 0 Q0 13 -16 0 Z" fill="#2e8b3a" stroke="#1d5e26" stroke-width="1.2"/><path d="M-14 0 L14 0" stroke="#7fd08a" stroke-width="1.5"/>`},
-      corn:   {say:'tp_corn',   svg:`${[[-8,-4],[2,-6],[-3,5],[8,3]].map(([x,y])=>`<rect x="${x-4}" y="${y-4}" width="8" height="8" rx="3" fill="#ffd23f" stroke="#d9a400" stroke-width="1"/>`).join('')}`}
-    };
+    // photo-real pizza: real board, dough, sauce, cheese and toppings (kitchen/*.webp)
+    const KI = n => 'kitchen/' + n + '.webp';
+    const tp = n => `<image href="${KI(n)}" x="-22" y="-22" width="44" height="44" preserveAspectRatio="xMidYMid meet"/>`;
+    const TOP = { pep:{say:'tp_pep', svg:tp('tp_pep')}, mush:{say:'tp_mush', svg:tp('tp_mush')}, olive:{say:'tp_olive', svg:tp('tp_olive')}, pepper:{say:'tp_pepper', svg:tp('tp_pepper')},
+      tom:{say:'tp_tom', svg:tp('tp_tom')}, basil:{say:'tp_basil', svg:tp('tp_basil')}, corn:{say:'tp_corn', svg:tp('tp_corn')} };
+    const HAS_BAKED = 'pz_baked' in ({"ing_flour":[164,220],"ing_egg":[220,171],"ing_milk":[80,220],"ing_sugar":[220,165],"ing_butter":[220,213],"ing_choc":[220,107],"dis_carrot":[77,220],"dis_onion":[199,220],"dis_fish":[220,47],"dis_broccoli":[220,202],"dis_chili":[205,220],"top_strawberry":[106,140],"top_cherry":[87,140],"top_blueberry":[140,102],"top_star":[140,136],"top_heart":[140,132],"top_chocpiece":[140,140],"top_rainbow":[140,82],"top_candle":[12,140],"spoon":[320,248],"dough_ball":[420,398],"dough_flat":[804,602],"pin":[560,77],"oven":[636,612],"bowl_top":[640,640],"bowl_raw":[640,640],"bowl_rawc":[640,640],"bowl_batter":[640,640],"bowl_batterc":[640,640],"cup_empty":[272,320],"cup_raw":[272,320],"cup_baked":[272,320],"cup_cream":[272,320],"pan_empty":[620,436],"pan_full":[620,436],"cake_baked":[640,452],"cake_cream":[640,452],"cookie_raw_circle":[238,240],"cookie_baked_circle":[238,240],"cookie_icing_circle":[238,240],"cookie_raw_heart":[240,233],"cookie_baked_heart":[240,233],"cookie_icing_heart":[240,233],"cookie_raw_star":[240,230],"cookie_baked_star":[240,230],"cookie_icing_star":[240,230],"tp_pep":[140,139],"tp_mush":[140,114],"tp_olive":[137,140],"tp_pepper":[63,140],"tp_tom":[140,139],"tp_basil":[80,140],"tp_corn":[140,125],"pz_board":[800,790],"pz_dough":[800,797],"pz_sauce":[800,797],"pz_cheese":[800,797]});
+    const IMG = {}; ['pz_dough','pz_sauce','pz_cheese', ...(HAS_BAKED ? ['pz_baked'] : [])].forEach(n => { const i = new Image(); i.src = KI(n); IMG[n] = i; });
+    document.body.classList.add('kreal');
     const KEYS = Object.keys(TOP);
     const DEFS = `<defs>
       <radialGradient id="pepG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e2553b"/><stop offset="1" stop-color="#a8251a"/></radialGradient>
@@ -2420,7 +2422,7 @@ MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:
       <radialGradient id="doughG" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#fbeed2"/><stop offset="1" stop-color="#ead09c"/></radialGradient>
       <radialGradient id="crustG" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#e9c27d"/><stop offset=".95" stop-color="#d7984a"/><stop offset="1" stop-color="#b5732e"/></radialGradient>
       <radialGradient id="crustB" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#d89a4c"/><stop offset=".95" stop-color="#b06b25"/><stop offset="1" stop-color="#7d4514"/></radialGradient>
-      <linearGradient id="woodG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98d55"/><stop offset=".5" stop-color="#b47640"/><stop offset="1" stop-color="#9a6031"/></linearGradient>
+      <pattern id="boardP" patternUnits="userSpaceOnUse" width="500" height="500"><image href="kitchen/pz_board.webp" width="500" height="500"/></pattern>
     </defs>`;
     const S = 500, CX = 250, CY = 250, RIN = 178;
     let R = 90, baked = false, alive = true, timers = [];
@@ -2435,8 +2437,7 @@ MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:
     const wrap = el('div','kitchen tight'); st.appendChild(wrap);
     const head = el('div','orderrow'); const pz = el('div','pizza'); const bar = el('div','shelf'); const next = el('button','big-go small');
     wrap.append(head, pz, bar, next); next.hidden = true;
-    pz.innerHTML = `<svg class="pzbase" viewBox="0 0 ${S} ${S}">${DEFS}<rect width="${S}" height="${S}" rx="60" fill="url(#woodG)"/>
-      ${[60,140,220,300,380,460].map(y=>`<path d="M0 ${y} Q250 ${y+14} 500 ${y-6}" stroke="#8a5528" stroke-width="2" opacity=".25" fill="none"/>`).join('')}
+    pz.innerHTML = `<svg class="pzbase" viewBox="0 0 ${S} ${S}">${DEFS}<image href="${KI('pz_board')}" width="${S}" height="${S}"/>
       <g id="dough"></g></svg><canvas class="pzc" id="sauceC"></canvas><canvas class="pzc" id="cheeseC"></canvas>
       <svg class="pztop" viewBox="0 0 ${S} ${S}">${DEFS}<g id="tops"></g><g id="cutsG"></g><g id="eatG"></g></svg>`;
     const doughG = pz.querySelector('#dough'), topsG = pz.querySelector('#tops'), cutsG = pz.querySelector('#cutsG'), eatG = pz.querySelector('#eatG');
@@ -2444,10 +2445,9 @@ MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:
     const sctx = sauceC.getContext('2d'), cctx = cheeseC.getContext('2d');
     [sauceC, cheeseC].forEach(c=>{ c.width = S; c.height = S; });
     function drawDough(){
-      doughG.innerHTML = `<circle cx="${CX}" cy="${CY+6}" r="${R+4}" fill="#000" opacity=".18"/>
-        <circle cx="${CX}" cy="${CY}" r="${R}" fill="${R >= 205 ? (baked ? 'url(#crustB)' : 'url(#crustG)') : 'url(#doughG)'}"/>
-        ${R >= 205 ? `<circle cx="${CX}" cy="${CY}" r="${RIN}" fill="${baked ? '#e8c38a' : '#f6e3bf'}"/>` : ''}
-        ${[[-40,-30],[30,20],[-10,50],[50,-45],[-60,25]].map(([x,y])=>`<circle cx="${CX + x*R/200}" cy="${CY + y*R/200}" r="2.5" fill="#fff" opacity=".6"/>`).join('')}`;
+      doughG.innerHTML = `<circle cx="${CX}" cy="${CY+6}" r="${R+2}" fill="#000" opacity=".16"/>
+        ${baked && !HAS_BAKED ? `<image href="${KI('pz_cheese')}" x="${CX-R}" y="${CY-R}" width="${2*R}" height="${2*R}" style="filter:sepia(.5) saturate(1.6) brightness(.9) contrast(1.12)"/>`
+          : `<image href="${KI(baked ? 'pz_baked' : 'pz_dough')}" x="${CX-R}" y="${CY-R}" width="${2*R}" height="${2*R}"/>`}`;
     }
     drawDough();
     const whoIcon = pick(['🐻','🐰','🐱','🦊','🐼','🐨']);
@@ -2473,6 +2473,12 @@ MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:
       for (let a = 0; a < 360; a += 12) for (let rr = 20; rr < RIN-8; rr += 22){ const x = Math.round(CX + rr*Math.cos(a*Math.PI/180)), y = Math.round(CY + rr*Math.sin(a*Math.PI/180)); n++; if (d[(y*S+x)*4+3] > 40) hit++; }
       return hit / n; }
     function clipCircle(ctx){ ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, RIN, 0, Math.PI*2); ctx.clip(); }
+    // where the finger has been is painted into a mask; the real sauce / cheese picture shows through it
+    const masks = new Map([[sctx, document.createElement('canvas')], [cctx, document.createElement('canvas')]]); masks.forEach(c => { c.width = S; c.height = S; });
+    function blob(ctx, x, y, r){ const m = masks.get(ctx).getContext('2d'); m.save(); m.beginPath(); m.arc(CX, CY, RIN, 0, Math.PI*2); m.clip();
+      const g = m.createRadialGradient(x, y, r*.35, x, y, r); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); m.fillStyle = g; m.beginPath(); m.arc(x, y, r, 0, Math.PI*2); m.fill(); m.restore(); }
+    function show(ctx, name){ const im = IMG[name]; ctx.clearRect(0, 0, S, S); ctx.drawImage(masks.get(ctx), 0, 0);
+      if (im.complete && im.naturalWidth){ ctx.globalCompositeOperation = 'source-in'; ctx.drawImage(im, CX-212, CY-212, 424, 424); ctx.globalCompositeOperation = 'source-over'; } }
 
     let stage = 'stretch', last = null, checkT = 0;
     pz.onpointerdown = e => { e.preventDefault(); try{ pz.setPointerCapture(e.pointerId); }catch(_){} last = P(e); act(last, 0, e, true); };
@@ -2486,19 +2492,13 @@ MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:
         if (R >= 212){ stage = 'wait'; burstAt(pz, ['✨']); praise(); later(startSauce, 1400); }
       } else if (stage === 'sauce'){
         if (!inPizza(p, RIN+10)) return; showCur(e, '🥄');
-        clipCircle(sctx);
-        for (let i=0;i<3;i++){ const x = p.x + (Math.random()-.5)*20, y = p.y + (Math.random()-.5)*20;
-          const g = sctx.createRadialGradient(x, y, 2, x, y, 30); g.addColorStop(0, 'rgba(196,40,24,.75)'); g.addColorStop(1, 'rgba(196,40,24,0)'); sctx.fillStyle = g; sctx.beginPath(); sctx.arc(x, y, 30, 0, Math.PI*2); sctx.fill(); }
-        if (Math.random() < .3){ sctx.fillStyle = 'rgba(120,20,10,.35)'; sctx.beginPath(); sctx.arc(p.x+(Math.random()-.5)*30, p.y+(Math.random()-.5)*30, 2+Math.random()*2, 0, Math.PI*2); sctx.fill(); }
-        sctx.restore();
+        for (let i=0;i<3;i++) blob(sctx, p.x + (Math.random()-.5)*20, p.y + (Math.random()-.5)*20, 34);
+        show(sctx, 'pz_sauce');
         if (Date.now() - checkT > 300){ checkT = Date.now(); if (coverage(sctx) > .8){ stage = 'wait'; burstAt(pz, ['🍅','✨']); praise(); later(startCheese, 1400); } }
       } else if (stage === 'cheese'){
         if (!inPizza(p, RIN+10)) return; showCur(e, '🧀');
-        clipCircle(cctx);
-        for (let i=0;i<5;i++){ const x = p.x + (Math.random()-.5)*46, y = p.y + (Math.random()-.5)*46, a = Math.random()*Math.PI, l = 7 + Math.random()*9;
-          cctx.strokeStyle = Math.random() < .5 ? '#fff1b8' : '#ffd866'; cctx.lineWidth = 4.5; cctx.lineCap = 'round';
-          cctx.beginPath(); cctx.moveTo(x - l*Math.cos(a), y - l*Math.sin(a)); cctx.lineTo(x + l*Math.cos(a), y + l*Math.sin(a)); cctx.stroke(); }
-        cctx.restore();
+        for (let i=0;i<4;i++) blob(cctx, p.x + (Math.random()-.5)*46, p.y + (Math.random()-.5)*46, 20 + Math.random()*10);   // little handfuls of cheese
+        show(cctx, 'pz_cheese');
         if (Date.now() - checkT > 300){ checkT = Date.now(); if (coverage(cctx) > .6){ stage = 'wait'; burstAt(pz, ['🧀','✨']); praise(); later(startToppings, 1400); } }
       } else if (stage === 'top' && first){
         // tap a topping that is already on the pizza to take it off
@@ -2511,7 +2511,7 @@ MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:
         const ang = (Math.atan2(p.y-CY, p.x-CX) * 180/Math.PI + 360) % 360; const k = Math.floor(ang / 45);
         if (eaten.has(k)) return; eaten.add(k);
         const a0 = k*45*Math.PI/180, a1 = (k+1)*45*Math.PI/180, r = 216;
-        eatG.innerHTML += `<path d="M${CX} ${CY} L${CX + r*Math.cos(a0)} ${CY + r*Math.sin(a0)} A${r} ${r} 0 0 1 ${CX + r*Math.cos(a1)} ${CY + r*Math.sin(a1)} Z" fill="url(#woodG)"/>`;
+        eatG.innerHTML += `<path d="M${CX} ${CY} L${CX + r*Math.cos(a0)} ${CY + r*Math.sin(a0)} A${r} ${r} 0 0 1 ${CX + r*Math.cos(a1)} ${CY + r*Math.sin(a1)} Z" fill="url(#boardP)"/>`;
         burst(e.clientX, e.clientY, ['🍕','😋','✨']); say('n'+eaten.size, String(eaten.size));
         if (eaten.size === 8){ say('k_yum'); addStar(); petGift('🍕'); const up = levelProgress('pizza', true);
           later(()=>{ next.hidden = false; next.textContent = '🔁 Եվս մեկ պիցցա'; next.onclick = () => openMode('pizza'); if (up === 'up') say('levelup'); }, 1500); }
@@ -2553,7 +2553,7 @@ MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:
       next.hidden = false; next.textContent = '🔥 Ջեռոց'; next.onclick = toOven;
       say(order ? ['pz_top'] : 'pz_top'); if (order) later(sayOrder, 1800);
     }
-    function renderTops(){ topsG.innerHTML = placed.map(q=>`<g transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${q.r}) scale(1.75)" class="tp">${TOP[q.k].svg}</g>`).join(''); }
+    function renderTops(){ topsG.innerHTML = placed.map(q=>`<g transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${q.r}) scale(1.3)" class="tp">${TOP[q.k].svg}</g>`).join(''); }
     let warnedOver = false;
     function addTopping(k, p){
       if (placed.length > 60) return;
@@ -2573,18 +2573,14 @@ MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:
       if (order && order.some(([k,n]) => counts[k] > n)){ say(['pz_toomany','pz_remove']); head.classList.remove('wrongpulse'); void head.offsetWidth; head.classList.add('wrongpulse'); return; }
       if (order && !order.every(([k,n]) => counts[k] === n)){ say(['pz_need']); later(sayOrder, 1600); head.classList.remove('wrongpulse'); void head.offsetWidth; head.classList.add('wrongpulse'); return; }
       stage = 'bake'; bar.innerHTML = ''; next.hidden = true;
-      const oven = el('div','oven on', `<div class="ovtop"><span></span><span></span><span class="ovclock">3</span></div><div class="ovdoor"><div class="ovwin"><span style="font-size:90px">🍕</span></div></div>`);
+      const oven = el('div','oven kreal on', `<img src="${KI('oven')}" alt=""><span class="ovclock">3</span><div class="ovwin"><img class="pzin" src="${KI('pz_cheese')}" alt=""></div>`);
       pz.hidden = true; wrap.insertBefore(oven, pz); say('k_wait');
       let n = 3; const clock = oven.querySelector('.ovclock');
       const tick = () => { clock.textContent = n; say('n'+n, String(n)); if (n-- > 1) later(tick, 1200); else later(done, 1300); };
       later(tick, 1300);
       function done(){
-        oven.remove(); pz.hidden = false; baked = true; drawDough();
-        // melt the cheese: soften, add golden-brown spots
-        cctx.save(); clipCircle(cctx); for (let i=0;i<90;i++){ const a = Math.random()*Math.PI*2, r = Math.sqrt(Math.random())*RIN; const x = CX + r*Math.cos(a), y = CY + r*Math.sin(a);
-          const g = cctx.createRadialGradient(x,y,1,x,y,14); g.addColorStop(0, i%6 ? 'rgba(255,214,90,.55)' : 'rgba(180,100,30,.5)'); g.addColorStop(1,'rgba(255,214,90,0)'); cctx.fillStyle = g; cctx.beginPath(); cctx.arc(x,y,14,0,Math.PI*2); cctx.fill(); }
-        cctx.restore(); cctx.restore();
-        cheeseC.style.filter = 'blur(.6px) saturate(1.15)'; topsG.setAttribute('filter','');
+        oven.remove(); pz.hidden = false; baked = true; drawDough();   // the real baked pizza: golden crust, melted cheese
+        sauceC.style.display = cheeseC.style.display = 'none';
         topsG.style.filter = 'brightness(.9) saturate(1.1)';
         ding2(); say(['k_ready','k_hot']); burstAt(pz, ['🔔','✨','⭐']);
         later(()=>{ stage = 'cut'; say('pz_cut'); }, 2400);
@@ -2593,7 +2589,7 @@ MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:
     function ding2(){ try{ if (!actx) return; [880, 1320].forEach((f,i)=>{ const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; g.gain.value = .12; g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + .6 + i*.15); o.connect(g); g.connect(actx.destination); o.start(actx.currentTime + i*.15); o.stop(actx.currentTime + .8 + i*.15); }); }catch(e){} }
 
     say('pz_start');
-    return () => { alive = false; timers.forEach(clearTimeout); cursor.remove(); document.querySelectorAll('.pzghost').forEach(g=>g.remove()); };
+    return () => { alive = false; timers.forEach(clearTimeout); cursor.remove(); document.body.classList.remove('kreal'); document.querySelectorAll('.pzghost').forEach(g=>g.remove()); };
   }};
 
 /* ---------- ice cream shop: match the customer's order ---------- */
