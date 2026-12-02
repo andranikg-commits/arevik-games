@@ -331,7 +331,12 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
 .dollopts{gap:10px}
 .dollopts.col{flex-direction:column;align-items:center}
 .dolllay .doll{aspect-ratio:400/820}
-@media (orientation:landscape){ .dolllay .doll{width:min(calc((100vh - 190px) * .488), 420px);width:min(calc((100dvh - 190px) * .488), 420px)} }
+.dolllay .doll.real{aspect-ratio:768/1376;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(80,40,120,.18)}
+.dollface img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.photogrid .photo3{border-radius:14px;overflow:hidden;aspect-ratio:768/1376}
+.photogrid .photo3 svg{width:100%;height:100%;display:block}
+@media (orientation:landscape){ .dolllay .doll{width:min(calc((100vh - 190px) * .488), 420px);width:min(calc((100dvh - 190px) * .488), 420px)}
+  .dolllay .doll.real{width:min(calc((100vh - 190px) * .558), 460px);width:min(calc((100dvh - 190px) * .558), 460px)} }
 @media (orientation:portrait){ .dolllay{gap:16px} .dolllay .doll{width:min(42vw, calc((100vh - 220px) * .488), 420px);width:min(42vw, calc((100dvh - 220px) * .488), 420px)} .dollpanel{max-width:52vw} }
 .dollopts .pal{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .dolltray{gap:8px}
@@ -3099,41 +3104,35 @@ MODES.draw = { title:'Նկարենք', icon:'✏️', bg:'#ffb020', levels:false
 /* ---------- doll salon: pick a doll, take a tool, use it on the exact spot ---------- */
 MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', levels:false, sec:'create',
   start(st){
+    /* Photo-real dolls built from layers (doll/*.webp, all 768x1376 and pixel-aligned):
+       scene  ->  body with the outfit  ->  makeup  ->  hair (own layer, can be dyed)  ->  accessories.
+       Every doll shares one face geometry, so the makeup spots below fit all four. */
+    const VW = 768, VH = 1376;
+    const DM = {"w":768,"h":1376,"acc":{"bow":[360,350],"butterfly":[360,289],"catears":[360,204],"crown":[360,215],"earring":[207,313],"flower":[332,360],"glasses":[360,143],"hat":[360,233],"necklace":[360,315],"unicorn":[287,360]}};
     const DOLLS = [
-      {nm:'Մանե',  skin:'#f6d2b8', hair:'#8a5a33', iris:'#7a4a26', style:'straight'},
-      {nm:'Լիլիթ', skin:'#e2a97f', hair:'#26232e', iris:'#3a220f', style:'pigtails'},
-      {nm:'Նարե',  skin:'#8d5a3b', hair:'#1b1530', iris:'#2b1a10', style:'curly'},
-      {nm:'Աննա',  skin:'#ffe3d1', hair:'#f2c94c', iris:'#2f7bff', style:'bun'}
+      {k:'mane',  nm:'Մանե',  style:'long', dye:[1.0, 2.4]},
+      {k:'lilit', nm:'Լիլիթ', style:'pig',  dye:[.62, 2.3]},
+      {k:'nare',  nm:'Նարե',  style:'long', dye:[.62, 2.3]},
+      {k:'anna',  nm:'Աննա',  style:'long', dye:[1.7, 2.3]}
     ];
-    const HX = [44,60,76,92,108,276,292,308,324,340];              // hair strand x positions
-    // soft "3D" doll shapes: a round baby face, swept bangs, a small smile
-    const FACE = 'M90 198 Q88 74 200 70 Q312 74 310 198 Q312 282 262 318 Q232 338 200 338 Q168 338 138 318 Q88 282 90 198 Z';
-    const BANGS = 'M84 200 Q72 64 200 58 Q328 64 316 200 Q314 168 300 150 Q292 134 286 122 Q278 144 262 154 Q254 134 240 120 Q230 142 212 152 Q202 132 192 116 Q180 140 160 150 Q150 134 138 122 Q128 144 112 158 Q94 172 84 200 Z';
-    const LIPS = 'M176 281 Q186 280 192 279 Q196 277 200 280 Q204 277 208 279 Q214 280 224 281 Q217 301 200 302 Q183 301 176 281 Z';
-    // every outfit piece gets a light-from-the-left shading layer, so the clothes look round
-    const volume = svg => svg.replace(/fill="(?!none)[^"]*"/g, 'fill="url(#volG)"').replace(/stroke="[^"]*"/g, 'stroke="none"');
-    function fresh(d){
-      const D = DOLLS[d];
-      return { doll:d, skin:D.skin, hair:D.hair, iris:D.iris, style:D.style, len: HX.map(()=>420),
-        zones:{ lip:{c:'#e3a0a0',a:0}, shL:{c:null,a:0}, shR:{c:null,a:0}, blL:{c:null,a:0}, blR:{c:null,a:0}, nL:{c:null,a:0}, nR:{c:null,a:0} },
-        lash:0, shimmer:false, paint:[], outfit:0, oc:'#ff7ab8', pat:'plain', acc:{}, shoe:'#ff5d8f', scene:0 };
-    }
-    let S = fresh(0);
+    const OUTFITS = [['slick','👗','Զգեստ'],['o1','👸','Արքայադստեր'],['o2','🧶','Սվիտեր'],['o3','🧜‍♀️','Ջրահարս'],['o4','🦸‍♀️','Հերոս']];
+    const STYLES = [['long','💁‍♀️'],['bob','💇‍♀️'],['pig','👧'],['bun','🍩']];
     const ZONES = {
-      lip:[['lip',200,288,42,20]],
-      shadow:[['shL',150,189,36,22],['shR',250,189,36,22]],
-      blush:[['blL',122,258,30,30],['blR',278,258,30,30]],
-      nails:[['nL',86,570,30,30],['nR',314,570,30,30]]
+      lip:[['lip',386,386,40,20]],
+      shadow:[['shL',320,290,44,20],['shR',452,290,44,20]],
+      blush:[['blL',300,370,38,32],['blR',472,370,38,32]],
+      nails:[['nL',156,838,40,36],['nR',616,838,40,36]]
     };
-    const EYES = [[150,205,36,26],[250,205,36,26]];
-    const SPOTS = { crown:[200,38,70,40], bow:[300,80,42,42], flower:[100,90,40,40], glasses:[200,205,110,42],
-      earrings:[200,240,135,24], necklace:[200,384,70,26], hat:[200,48,110,44], stars:[278,262,32,32],
-      unicorn:[200,60,100,50], catears:[200,70,110,50], butterfly:[306,98,40,30], glitter:[200,236,110,40] };
+    const EYES = [[320,311,46,30],[452,311,46,30]];
+    const FACE = [386,330,132,118];
+    const NAILS = { nL:[[141,851],[151,854],[162,851],[173,831]], nR:[[631,851],[621,854],[610,851],[599,831]] };
+    // where each accessory goes: [centre x, centre y, width]; head items move up for the bun
+    const SPOTS = { crown:[386,158,190], hat:[386,120,330], unicorn:[386,150,230], catears:[386,150,280], bow:[486,180,120], flower:[290,196,86],
+      butterfly:[480,200,100], glasses:[386,314,250], earrings:[0,0,0], necklace:[386,478,150], glitter:[386,360,0], stars:[476,392,0] };
     const HEAD = ['crown','hat','unicorn','catears'];
-    const OUTFITS = [['👗','Զգեստ'],['👕','Շապիկ'],['👸','Արքայադստեր'],['🧶','Սվիտեր'],['👖','Կոմբինեզոն'],['🧜‍♀️','Ջրահարս'],['🦸‍♀️','Հերոս']];
-    const PATS = ['plain','dots','stripes','hearts','stars'];
-    const STYLES = [['straight','💁‍♀️'],['curly','🌀'],['pigtails','👧'],['bun','🍩']];
+    const ACC = [['unicorn','🦄'],['crown','👑'],['catears','🐱'],['hat','👒'],['butterfly','🦋'],['bow','🎀'],['flower','🌼'],['glasses','🕶️'],['earrings','💛'],['necklace','📿'],['glitter','✨'],['stars','⭐']];
     const FACEP = ['❤️','⭐','🦋','🌈','🌸','🌙','💎','🍓'];
+    const SCENES = [['🛏️','room'],['🏖️','beach'],['🏰','castle'],['🌷','garden'],['🪐','space']];
     const TOOLS = [
       {id:'lip', ic:'💄', say:'t_lip', cols:['red','pink','purple','orange','brown']},
       {id:'shadow', ic:'🖌️', say:'t_shadow', cols:['blue','purple','green','pink','yellow']},
@@ -3150,250 +3149,138 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
       {id:'wash', ic:'🚿', say:'t_wash'},
       {id:'wipe', ic:'🧽', say:'t_wipe'}
     ];
-    const ACC = [['unicorn','🦄'],['crown','👑'],['catears','🐱'],['hat','🎩'],['butterfly','🦋'],['bow','🎀'],['flower','🌼'],['glasses','👓'],['earrings','💛'],['necklace','📿'],['glitter','✨'],['stars','⭐']];
-    let tool = TOOLS[0], color = C('red'), accSel = 'crown', outfitSel = 0, patSel = 'plain', styleSel = 'curly', faceSel = '❤️', uses = 0, alive = true;
-    function C(k){ return k === 'rainbow' ? {k:'rainbow', hex:'rainbow'} : COLORS.find(c=>c.k===k); }
-    function shade(hex, step){
-      const n = parseInt(hex.slice(1),16); const f = v => Math.max(0, Math.min(255, Math.round(v + step*28)));
-      return '#' + [n>>16, (n>>8)&255, n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('');
+    function fresh(d){
+      return { doll:d, style:DOLLS[d].style, hair:null, outfit:0, scene:0, acc:{}, paint:[], lash:0, shimmer:false,
+        zones:{ lip:{c:null,a:0}, shL:{c:null,a:0}, shR:{c:null,a:0}, blL:{c:null,a:0}, blR:{c:null,a:0}, nL:{c:null,a:0}, nR:{c:null,a:0} } };
     }
-    const hairBase = () => S.hair === 'rainbow' ? '#b06ad0' : S.hair;
+    let S = fresh(0);
+    let tool = TOOLS[0], color = C('red'), accSel = 'crown', outfitSel = 1, styleSel = 'bob', faceSel = '❤️', uses = 0, alive = true;
+    function C(k){ return k === 'rainbow' ? {k:'rainbow', hex:'rainbow'} : COLORS.find(c=>c.k===k); }
+    const dk = () => DOLLS[S.doll].k;
+    const src = n => 'doll/' + n;
 
-    /* ----- undo: every gesture that changed something can be taken back with ↩️ ----- */
+    /* ----- warm up every picture of the chosen doll so swaps are instant ----- */
+    const cache = {};
+    function preload(d){ const k = DOLLS[d].k;
+      [...OUTFITS.map(o=>`${k}_body_${o[0]}.webp`), ...STYLES.map(s=>`${k}_hair_${s[0]}.webp`), `${k}_hair_base.webp`].forEach(f=>{ if (!cache[f]){ const i = new Image(); i.src = src(f); cache[f] = i; } }); }
+    // hair hit-test: a small alpha map of the current hair picture
+    const hairMap = {};
+    function hairAlpha(name){
+      if (hairMap[name] !== undefined) return hairMap[name];
+      hairMap[name] = null; const i = new Image(); i.onload = () => { try{ const c = document.createElement('canvas'); c.width = 192; c.height = 344;
+        const x = c.getContext('2d'); x.drawImage(i, 0, 0, 192, 344); hairMap[name] = x.getImageData(0, 0, 192, 344).data; }catch(e){} }; i.src = src(name); return null;
+    }
+    const hairName = () => `${dk()}_hair_${S.style}.webp`;
+    function hairAt(p){
+      const m = hairAlpha(hairName());
+      if (!m) return (p.y < 470 && Math.abs(p.x - 386) < 230 && !inEll(p, ...FACE)) || (S.style === 'long' || S.style === 'pig') && p.y < 760 && (p.x < 300 || p.x > 472);
+      const x = Math.round(p.x/4), y = Math.round(p.y/4); if (x < 0 || y < 0 || x >= 192 || y >= 344) return false;
+      for (let dy=-2; dy<=2; dy++) for (let dx=-2; dx<=2; dx++){ const xx = x+dx, yy = y+dy; if (xx>=0 && yy>=0 && xx<192 && yy<344 && m[(yy*192+xx)*4+3] > 90) return true; }
+      return false;
+    }
+
+    /* ----- undo ----- */
     const history = []; let snap = null;
     const gestureStart = () => { snap = JSON.stringify(S); };
     const gestureEnd = () => { if (snap && snap !== JSON.stringify(S)){ history.push(snap); if (history.length > 40) history.shift(); } snap = null; };
     function commit(fn){ gestureStart(); fn(); gestureEnd(); }
 
     /* ----- layout ----- */
-    const box = el('div','doll'); const picker = el('div','dollpicker'); const tray = el('div','tools dolltray');
+    const box = el('div','doll real'); const picker = el('div','dollpicker'); const tray = el('div','tools dolltray');
     const actions = el('div','tools dollactions'); const opts = el('div','pal dollopts');
     const lay = el('div','dolllay'); const panel = el('div','dollpanel'); panel.append(picker, tray, actions, opts); lay.append(box, panel);
     st.appendChild(lay);
     const cursor = el('div','dollcursor'); cursor.hidden = true; document.body.appendChild(cursor);
 
     /* ----- drawing ----- */
-    function patternDefs(){
-      const c = S.oc, ink = c === '#ffffff' ? '#ff7ab8' : '#ffffff';
-      const body = {
-        plain:'',
-        dots:`<circle cx="8" cy="8" r="4" fill="${ink}"/><circle cx="20" cy="20" r="4" fill="${ink}"/>`,
-        stripes:`<rect x="0" y="0" width="24" height="7" fill="${ink}"/>`,
-        hearts:`<path d="M12 19 C4 13 4 7 8.5 6 C11 5.5 12 7.5 12 8.5 C12 7.5 13 5.5 15.5 6 C20 7 20 13 12 19Z" fill="${ink}"/>`,
-        stars:`<polygon points="12,3 14.5,9.5 21,9.5 16,13.5 18,20 12,16 6,20 8,13.5 3,9.5 9.5,9.5" fill="${ink}"/>`
-      }[S.pat];
-      return `<pattern id="dpat" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="${c}"/>${body}</pattern>`;
+    // hair dye: keep the hair's own light and shadow, change only its colour
+    function dyeFilter(st, u){
+      if (!st.hair) return '';
+      const hex = st.hair === 'rainbow' ? '#c86bff' : st.hair, n = parseInt(hex.slice(1),16), [ex, amp] = DOLLS[st.doll].dye;
+      const [r,g,b] = [n>>16, (n>>8)&255, n&255].map(v=>v/255);
+      // the hair's brightness (with its shine and shadows), tinted to the new colour
+      const f = (c, ch) => `<feFunc${ch} type="gamma" amplitude="${(amp*c).toFixed(3)}" exponent="${ex}" offset="${(c*.06).toFixed(3)}"/>`;
+      return `<filter id="dye${u}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/>
+        <feComponentTransfer>${f(r,'R')}${f(g,'G')}${f(b,'B')}</feComponentTransfer></filter>`;
     }
-    const SCENES = [
-      ['🛏️', () => `<rect width="400" height="820" fill="url(#sc0)"/><rect y="700" width="400" height="120" fill="#e3b98f"/><path d="M0 700 H400" stroke="#c99a6c" stroke-width="4"/>
-        <rect x="16" y="90" width="70" height="90" rx="8" fill="#bfe6ff" stroke="#fff" stroke-width="8"/>${emo('🧸',40,760,46)}${emo('🪴',360,690,52)}${emo('💡',350,80,36)}`],
-      ['🏖️', () => `<rect width="400" height="820" fill="url(#sc1)"/><rect y="560" width="400" height="140" fill="#4fc3f7"/><path d="M0 570 Q50 556 100 570 T200 570 T300 570 T400 570" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>
-        <rect y="690" width="400" height="130" fill="#f5d9a0"/>${emo('☀️',345,85,62)}${emo('🌴',38,590,96)}${emo('🐚',345,790,36)}${emo('⛵',330,560,40)}`],
-      ['🏰', () => `<rect width="400" height="820" fill="url(#sc2)"/>${[30,370].map(x=>`<rect x="${x-14}" y="120" width="28" height="700" fill="#fff" opacity=".35"/>`).join('')}
-        <rect y="720" width="400" height="100" fill="#b38cff" opacity=".5"/>${emo('💎',200,40,0)}${emo('✨',60,90,36)}${emo('✨',340,120,30)}${emo('🕯️',30,700,40)}${emo('🕯️',370,700,40)}`],
-      ['🌷', () => `<rect width="400" height="820" fill="url(#sc3)"/><rect y="640" width="400" height="180" fill="#8fdc7a"/>
-        ${emo('☁️',70,80,54)}${emo('🦋',340,160,40)}${[30,80,330,375].map((x,i)=>emo(['🌷','🌼','🌸','🌻'][i],x,780,46)).join('')}`],
-      ['🪐', () => `<rect width="400" height="820" fill="url(#sc4)"/>${STARS}${emo('🪐',330,110,72)}${emo('🚀',48,680,58)}${emo('🌙',60,90,46)}`]
-    ];
-    const STARS = Array.from({length:40}, (_,i)=>`<circle cx="${(i*97)%400}" cy="${(i*233)%820}" r="${1+(i%3)}" fill="#fff" opacity="${.4+(i%5)/10}"/>`).join('');
-    function emo(e,x,y,size){ return size ? `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle">${e}</text>` : ''; }
-    function outfitBack(){ return S.outfit === 6 ? `<path d="M132 380 L268 380 L340 730 Q200 760 60 730 Z" fill="#e63950" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/>` : ''; }
-    const TOP = 'M124 374 Q200 350 276 374 L284 520 L116 520 Z';
-    const PANTS = 'M120 500 L280 500 L274 762 L210 762 L200 580 L190 762 L126 762 Z';
-    function outfitSVG(){
-      const f = 'url(#dpat)', sk = 'stroke="#2b2350" stroke-width="3" stroke-linejoin="round"';
-      const puff = (r) => `<ellipse cx="120" cy="392" rx="${r}" ry="${r*.8}" fill="${f}" ${sk}/><ellipse cx="280" cy="392" rx="${r}" ry="${r*.8}" fill="${f}" ${sk}/>`;
-      const longSleeves = (fill) => `<path d="M128 378 Q92 396 84 470 L76 552 L108 556 L114 474 Q120 436 136 424 Z" fill="${fill}" ${sk}/><path d="M272 378 Q308 396 316 470 L324 552 L292 556 L286 474 Q280 436 264 424 Z" fill="${fill}" ${sk}/>`;
-      switch (S.outfit){
-        case 1: return `<path d="M118 504 L282 504 L292 604 L208 604 L200 566 L192 604 L108 604 Z" fill="#4f7fd9" ${sk}/><path d="M200 566 L200 520" stroke="#2b2350" stroke-width="2" opacity=".5"/>
-          <path d="M124 374 Q200 350 276 374 L304 408 L282 428 L280 520 L120 520 L118 428 L96 408 Z" fill="${f}" ${sk}/><path d="M168 366 Q200 392 232 366" stroke="#2b2350" stroke-width="3" fill="${S.skin}"/>`;
-        case 2: return `${puff(36)}<path d="M124 374 Q200 350 276 374 L282 470 Q336 600 362 772 Q200 806 38 772 Q64 600 118 470 Z" fill="${f}" ${sk}/>
-          <path d="M118 470 Q200 494 282 470" stroke="#ffc531" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M44 766 Q200 800 356 766" stroke="#ffc531" stroke-width="8" fill="none" stroke-linecap="round"/>
-          <path d="M150 380 Q200 410 250 380" stroke="#ffc531" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="200" cy="408" r="10" fill="#ff3d7f" stroke="#ffc531" stroke-width="3"/>`;
-        case 3: return `<path d="${PANTS}" fill="#3f6fc9" ${sk}/><path d="M160 520 L162 740 M240 520 L238 740" stroke="#9fc1ff" stroke-width="2" stroke-dasharray="6 5"/>
-          ${longSleeves(f)}<path d="M124 374 Q200 350 276 374 L284 530 L116 530 Z" fill="${f}" ${sk}/><rect x="168" y="340" width="64" height="36" rx="12" fill="${f}" ${sk}/>`;
-        case 4: return `<path d="${TOP}" fill="#ffffff" ${sk}/>${puff(22)}<path d="M128 440 L272 440 L278 762 L210 762 L200 600 L190 762 L122 762 Z" fill="${f}" ${sk}/>
-          <path d="M140 444 L150 372 M260 444 L250 372" stroke="${S.oc}" stroke-width="13" stroke-linecap="round"/><circle cx="146" cy="456" r="7" fill="#ffc531"/><circle cx="254" cy="456" r="7" fill="#ffc531"/>`;
-        case 5: return `<path d="M128 492 L272 492 Q264 640 232 742 L296 806 Q244 792 200 772 Q156 792 104 806 L168 742 Q136 640 128 492 Z" fill="${f}" ${sk}/>
-          ${[0,1,2,3,4,5,6,7,8].map(r=>[0,1,2,3,4].map(c=>{ const w = 132 - r*9, x0 = 200 - w/2 + c*(w/5) + (r%2)*(w/10), y = 512 + r*26; return `<path d="M${x0.toFixed(0)} ${y} q${(w/10).toFixed(0)} 14 ${(w/5).toFixed(0)} 0" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" fill="none"/>`; }).join('')).join('')}
-          <path d="M128 492 Q200 510 272 492" stroke="#ffc531" stroke-width="7" fill="none" stroke-linecap="round"/>
-          <path d="M150 384 Q168 360 186 384 Q168 412 150 384 Z M214 384 Q232 360 250 384 Q232 412 214 384 Z" fill="#ffb3c7" ${sk}/>`;
-        case 6: return `<path d="${PANTS}" fill="${f}" ${sk}/><path d="${TOP}" fill="${f}" ${sk}/>${puff(20)}<rect x="116" y="494" width="168" height="18" rx="6" fill="#ffd21f" ${sk}/>
-          <polygon points="200,392 214,422 246,424 222,444 230,476 200,458 170,476 178,444 154,424 186,422" fill="#ffd21f" ${sk}/>`;
-        default: return `${puff(26)}<path d="M124 374 Q200 350 276 374 L280 470 L346 662 Q200 702 54 662 L120 470 Z" fill="${f}" ${sk}/>
-          <path d="M120 470 Q200 488 280 470" stroke="#ffffff" stroke-width="9" fill="none" opacity=".85" stroke-linecap="round"/><circle cx="200" cy="479" r="7" fill="#ffffff" stroke="#2b2350" stroke-width="2"/>`;
-      }
+    function makeupSVG(st, u = ''){
+      const z = st.zones, mul = 'style="mix-blend-mode:multiply"';
+      const grad = (id, c) => `<radialGradient id="${id}${u}"><stop offset=".25" stop-color="${c||'#000'}"/><stop offset="1" stop-color="${c||'#000'}" stop-opacity="0"/></radialGradient>`;
+      const nails = k => NAILS[k].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="${i===3?5:4.5}" ry="${i===3?6:6.5}" fill="${z[k].c||'none'}" opacity="${z[k].a*.92}"/><ellipse cx="${x-1}" cy="${y-2}" rx="1.4" ry="2" fill="#fff" opacity="${z[k].a*.6}"/>`).join('');
+      // mascara: a fine dark lash line and thin long lashes on the outer half of each upper lid
+      const lid = (x, s) => `M${x - s*36} ${308} Q${x - s*2} ${286} ${x + s*34} ${302}`;
+      const lashes = (x, s) => [0,1,2,3,4,5,6].map(i=>{ const t = i/6, bx = x - s*(36 - t*30), by = 308 - Math.sin(t*1.9)*18, L = 5 + st.lash*11 - t*3;
+        return `M${bx.toFixed(1)} ${by.toFixed(1)} q${(-s*L*.5).toFixed(1)} ${(-L*.6).toFixed(1)} ${(-s*L*.9).toFixed(1)} ${(-L*.7).toFixed(1)}`; }).join(' ');
+      return `<defs>${grad('mshL',z.shL.c)}${grad('mshR',z.shR.c)}${grad('mblL',z.blL.c)}${grad('mblR',z.blR.c)}</defs>
+        <ellipse cx="320" cy="292" rx="46" ry="22" fill="url(#mshL${u})" opacity="${z.shL.a*.75}" ${mul}/><ellipse cx="452" cy="292" rx="46" ry="22" fill="url(#mshR${u})" opacity="${z.shR.a*.75}" ${mul}/>
+        <g opacity="${st.shimmer?1:0}">${[[296,286],[318,278],[340,286],[432,286],[454,278],[476,286]].map(([x,y])=>`<path d="M${x} ${y-5} L${x+1.5} ${y-1.5} L${x+5} ${y} L${x+1.5} ${y+1.5} L${x} ${y+5} L${x-1.5} ${y+1.5} L${x-5} ${y} L${x-1.5} ${y-1.5}Z" fill="#fff"/>`).join('')}</g>
+        <circle cx="300" cy="372" r="40" fill="url(#mblL${u})" opacity="${z.blL.a*.55}" ${mul}/><circle cx="472" cy="372" r="40" fill="url(#mblR${u})" opacity="${z.blR.a*.55}" ${mul}/>
+        <g opacity="${st.lash*.85}" stroke="#140a10" fill="none" stroke-linecap="round"><path d="${lid(320,-1)} ${lid(452,1)}" stroke-width="${1.2+st.lash*1.6}"/><path d="${lashes(320,1)} ${lashes(452,-1)}" stroke-width="1.3"/></g>
+        <path d="M361 386 Q372 377 380 378 Q386 374 392 378 Q400 377 411 386 Q400 398 386 399 Q372 398 361 386 Z" fill="${z.lip.c||'none'}" opacity="${z.lip.a*.7}" ${mul}/>
+        <ellipse cx="392" cy="392" rx="7" ry="2.5" fill="#fff" opacity="${z.lip.a*.45}"/>
+        ${nails('nL')}${nails('nR')}
+        ${st.paint.map(p=>`<text x="${p.x.toFixed(0)}" y="${(p.y+12).toFixed(0)}" font-size="34" text-anchor="middle" opacity=".9">${p.e}</text>`).join('')}`;
     }
-    function bodySVG(){
-      const sh = shade(S.skin,-1.6);
-      const shoes = S.outfit === 5 ? '' : [[ 'M140 760 Q136 792 176 794 Q202 794 198 772 L196 758 Z', 168],[ 'M260 760 Q264 792 224 794 Q198 794 202 772 L204 758 Z', 232]].map(([d,x])=>
-        `<path d="${d}" fill="${S.shoe}"/><path d="${d}" fill="url(#volV)"/><path d="${d}" fill="url(#volG)"/><ellipse cx="${x-8}" cy="776" rx="12" ry="5" fill="#fff" opacity=".45"/>`).join('');
-      // arms: a darker rim, the skin, then a soft light stripe on the side facing the light
-      const arm = (d, k) => `<path d="${d}" stroke="${sh}" stroke-width="33" fill="none" stroke-linecap="round" opacity=".55"/><path d="${d}" stroke="${S.skin}" stroke-width="29" fill="none" stroke-linecap="round"/>
-        <path d="${d}" transform="translate(${k*-7} 0)" stroke="${shade(S.skin,1.2)}" stroke-width="9" fill="none" stroke-linecap="round" opacity=".6"/>`;
-      const leg = x => `<rect x="${x}" y="540" width="38" height="226" rx="18" fill="url(#skinG)"/><rect x="${x}" y="540" width="38" height="226" rx="18" fill="url(#volG)"/>`;
-      return `${leg(158)}${leg(204)}
-        ${arm('M130 384 Q96 404 90 472 L86 556', 1)}${arm('M270 384 Q304 404 310 472 L314 556', -1)}<path d="${TOP}" fill="url(#skinG)"/>${shoes}`;
+    function accSVG(st, back){
+      const A = k => st.acc[k], img = (k, x, y, w) => { const m = DM.acc[k]; const h = w * m[1] / m[0]; return `<image href="${src('acc_'+k+'.webp')}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}"/>`; };
+      const up = st.style === 'bun' ? -40 : 0;
+      if (back) return (A('necklace') ? img('necklace', ...SPOTS.necklace) : '') + (A('earrings') ? img('earring', 247, 370, 34) + img('earring', 525, 370, 34) : '');
+      let o = '';
+      ['crown','hat','unicorn','catears'].forEach(k => { if (A(k)){ const [x,y,w] = SPOTS[k]; o += img(k, x, y + up, w); } });
+      ['bow','flower','butterfly','glasses'].forEach(k => { if (A(k)) o += img(k, ...SPOTS[k]); });
+      if (A('glitter')) o += [[296,360],[312,344],[476,360],[460,344],[386,250],[300,380],[470,384]].map(([x,y],i)=>`<path d="M${x} ${y-8} L${x+2.5} ${y-2.5} L${x+8} ${y} L${x+2.5} ${y+2.5} L${x} ${y+8} L${x-2.5} ${y+2.5} L${x-8} ${y} L${x-2.5} ${y-2.5}Z" fill="${['#ffe27a','#ffb3d9','#bfe6ff'][i%3]}"/>`).join('');
+      if (A('stars')) o += `<text x="478" y="402" font-size="30" text-anchor="middle">⭐</text>`;
+      return o;
     }
-    function handsSVG(){
-      const z = S.zones, line = shade(S.skin,-2);
-      const nails = (cx, zz) => [[-12,12],[-4,17],[4,17],[12,12]].map(([dx,dy])=>`<ellipse cx="${cx+dx}" cy="${566+dy}" rx="4.2" ry="6" fill="#ffe3e6"/><ellipse cx="${cx+dx}" cy="${566+dy}" rx="4.2" ry="6" fill="${zz.c||'none'}" opacity="${zz.a}"/><ellipse cx="${cx+dx-1}" cy="${563+dy}" rx="1.4" ry="2.2" fill="#fff" opacity="${.3+zz.a*.5}"/>`).join('');
-      const hand = x => `<circle cx="${x}" cy="566" r="19" fill="url(#skinG)"/><circle cx="${x}" cy="566" r="19" fill="url(#faceSh)"/>`;
-      return `${hand(86)}${hand(314)}${nails(86,z.nL)}${nails(314,z.nR)}`;
-    }
-    function hairBackSVG(hc, hl){
-      const cap = `<path d="M44 230 Q42 40 200 36 Q358 40 356 230 Z" fill="${hc}" stroke="${hl}" stroke-opacity=".35" stroke-width="1.5"/>`;
-      if (S.style === 'bun') return `<circle cx="200" cy="34" r="50" fill="${hc}" stroke="${hl}" stroke-opacity=".35" stroke-width="1.5"/><path d="M168 30 Q200 10 232 30" stroke="#fff" stroke-opacity=".35" stroke-width="6" fill="none"/>
-        <path d="M70 200 Q66 60 200 56 Q334 60 330 200 Z" fill="${hc}" stroke="${hl}" stroke-opacity=".35" stroke-width="1.5"/><rect x="170" y="74" width="60" height="12" rx="6" fill="#ff3d7f"/>`;
-      if (S.style === 'pigtails'){
-        const L = Math.max(...S.len.slice(0,5)), R = Math.max(...S.len.slice(5));
-        const tail = (x, len, dir) => `<path d="M${x} 160 Q${x+dir*60} ${(160+len)/2} ${x+dir*30} ${len} Q${x+dir*8} ${len+12} ${x-dir*6} ${len-24} Q${x+dir*20} ${(160+len)/2} ${x+dir*4} 170 Z" fill="${hc}" stroke="${hl}" stroke-opacity=".35" stroke-width="1.5"/>`;
-        return `<path d="M70 210 Q66 50 200 46 Q334 50 330 210 Z" fill="${hc}" stroke="${hl}" stroke-opacity=".35" stroke-width="1.5"/>${tail(78,L,-1)}${tail(322,R,1)}
-          <circle cx="76" cy="168" r="11" fill="#ff3d7f" stroke="#2b2350" stroke-width="2"/><circle cx="324" cy="168" r="11" fill="#ff3d7f" stroke="#2b2350" stroke-width="2"/>`;
-      }
-      if (S.style === 'curly') return cap + HX.map((x,i)=>{ let out = ''; for (let y = 160; y < S.len[i]; y += 17) out += `<circle cx="${x+11+((y/17)%2?5:-5)}" cy="${y}" r="15" fill="${hc}" stroke="${hl}" stroke-opacity=".25" stroke-width="1.2"/><path d="M${x+4+((y/17)%2?5:-5)} ${y-5} q6 -5 12 0" stroke="#fff" stroke-opacity=".16" stroke-width="2.5" fill="none" stroke-linecap="round"/>`; return out; }).join('');
-      // straight: one soft hair shape; its bottom edge follows each strand's length, so a cut leaves a real (uneven) hairline
-      const edge = [[0,0],[400,0],[400,S.len[9]]];
-      for (let i=9;i>=5;i--) edge.push([HX[i]+24, S.len[i]-6], [HX[i]+11, S.len[i]+8], [HX[i]-2, S.len[i]-6]);
-      edge.push([262,250],[138,250]);
-      for (let i=4;i>=0;i--) edge.push([HX[i]+24, S.len[i]-6], [HX[i]+11, S.len[i]+8], [HX[i]-2, S.len[i]-6]);
-      edge.push([0,S.len[0]]);
-      const strands = [52,68,86,104,120,280,296,314,332,348].map((x,i)=>`<path d="M${x} 170 Q${x+(i<5?-6:6)} 300 ${x+(i<5?-2:2)} 440" stroke="${i%2?hl:'#ffffff'}" stroke-opacity="${i%2?.45:.22}" stroke-width="${i%2?2:4}" fill="none" stroke-linecap="round"/>`).join('');
-      return `<clipPath id="hairCut"><polygon points="${edge.map(p=>p.join(',')).join(' ')}"/></clipPath>
-        <g clip-path="url(#hairCut)"><path d="M44 236 Q38 40 200 34 Q362 40 356 236 Q368 340 362 452 Q330 470 300 450 Q282 360 270 300 L130 300 Q118 360 100 450 Q70 470 38 452 Q32 340 44 236 Z" fill="${hc}"/><path d="M44 236 Q38 40 200 34 Q362 40 356 236 Q368 340 362 452 Q330 470 300 450 Q282 360 270 300 L130 300 Q118 360 100 450 Q70 470 38 452 Q32 340 44 236 Z" fill="url(#volG)"/>${strands}</g>`;
-    }
-    const A = id => S.acc[id] ? 1 : 0;
-    function svgDoc(withGuides){
-      const z = S.zones, hc = S.hair === 'rainbow' ? 'url(#rainbowG)' : 'url(#hairG)', hl = shade(hairBase(), -2), line = shade(S.skin,-3);
-      const lashLen = 9 + S.lash*14, lashW = 3 + S.lash*1.5;
-      const lashes = [[122,207,-12,-3],[125,197,-11,-8],[131,189,-7,-11],[278,207,12,-3],[275,197,11,-8],[269,189,7,-11]]
-        .map(([x,y,dx,dy])=>{ const k = lashLen/15; return `M${x} ${y} L${(x+dx*k).toFixed(1)} ${(y+dy*k).toFixed(1)}`; }).join(' ');
-      return softLines(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 820" aria-label="Տիկնիկ">
-        <defs>${patternDefs()}
-          <radialGradient id="skinG" cx="42%" cy="36%" r="70%"><stop offset="0" stop-color="${shade(S.skin,1)}"/><stop offset=".62" stop-color="${S.skin}"/><stop offset="1" stop-color="${shade(S.skin,-1.4)}"/></radialGradient>
-          <linearGradient id="hairG" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="${shade(hairBase(),1.6)}"/><stop offset=".4" stop-color="${hairBase()}"/><stop offset="1" stop-color="${shade(hairBase(),-1.6)}"/></linearGradient>
-          <linearGradient id="rainbowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a7a"/><stop offset=".2" stop-color="#ff9f1c"/><stop offset=".4" stop-color="#ffd21f"/><stop offset=".6" stop-color="#3ccf9a"/><stop offset=".8" stop-color="#2f9bff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
-          <radialGradient id="irisG" cx="50%" cy="68%" r="62%"><stop offset="0" stop-color="${shade(S.iris,4)}"/><stop offset=".45" stop-color="${shade(S.iris,1)}"/><stop offset=".8" stop-color="${S.iris}"/><stop offset="1" stop-color="${shade(S.iris,-3)}"/></radialGradient>
-          <linearGradient id="eyeW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cfe6"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#f4f1fa"/></linearGradient>
-          <linearGradient id="lidSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1640" stop-opacity=".55"/><stop offset=".45" stop-color="#2a1640" stop-opacity="0"/></linearGradient>
-          <linearGradient id="volG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".68" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a1850" stop-opacity=".28"/></linearGradient>
-          <linearGradient id="volV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3a1850" stop-opacity=".18"/></linearGradient>
-          <radialGradient id="faceSh" cx="48%" cy="40%" r="58%"><stop offset=".72" stop-color="${shade(S.skin,-2)}" stop-opacity="0"/><stop offset="1" stop-color="${shade(S.skin,-3)}" stop-opacity=".5"/></radialGradient>
-          <linearGradient id="lipG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98393"/><stop offset="1" stop-color="#f7aab5"/></linearGradient>
-          <radialGradient id="floorSh"><stop offset="0" stop-color="#3a1850" stop-opacity=".32"/><stop offset="1" stop-color="#3a1850" stop-opacity="0"/></radialGradient>
-          <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-          <radialGradient id="gold" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffc531"/><stop offset="1" stop-color="#c98a00"/></radialGradient>
-          <clipPath id="eyeL"><ellipse cx="150" cy="210" rx="27" ry="25"/></clipPath><clipPath id="eyeR"><ellipse cx="250" cy="210" rx="27" ry="25"/></clipPath>
-          <linearGradient id="sc0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6e8"/><stop offset="1" stop-color="#e9dcff"/></linearGradient>
-          <linearGradient id="sc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e8f7ff"/></linearGradient>
-          <linearGradient id="sc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4bc4"/><stop offset="1" stop-color="#f0b6ff"/></linearGradient>
-          <linearGradient id="sc3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#fff6d6"/></linearGradient>
-          <linearGradient id="sc4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0c33"/><stop offset="1" stop-color="#3b2a7a"/></linearGradient>
-          ${[['g_shL',z.shL.c],['g_shR',z.shR.c],['g_blL',z.blL.c],['g_blR',z.blR.c],['g_cheek','#ff9aa8']].map(([id,c])=>`<radialGradient id="${id}"><stop offset=".3" stop-color="${c||'#000'}"/><stop offset="1" stop-color="${c||'#000'}" stop-opacity="0"/></radialGradient>`).join('')}
-          <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
-        </defs>
-        ${SCENES[S.scene][1]()}
-        ${hairBackSVG(hc, hl)}
-        <ellipse cx="200" cy="792" rx="130" ry="18" fill="url(#floorSh)"/>
-        ${outfitBack()}${bodySVG()}
-        <rect x="176" y="296" width="48" height="76" fill="url(#skinG)"/><rect x="176" y="296" width="48" height="76" fill="url(#volG)"/>
-        <path d="M176 312 Q200 336 224 312 L224 296 L176 296 Z" fill="${shade(S.skin,-2.4)}" opacity=".45"/>
-        <g>${outfitSVG()}</g><g pointer-events="none">${volume(outfitSVG())}</g>${handsSVG()}
-        <g opacity="${A('necklace')}">${[150,170,190,210,230,250].map((x,i)=>`<circle cx="${x}" cy="${384+Math.abs(i-2.5)*2}" r="7" fill="#fff" stroke="#c9a2ff" stroke-width="2"/>`).join('')}</g>
-        ${['M92 212','M308 212'].map((m,i)=>{ const x = i ? 308 : 92; return `<circle cx="${x}" cy="214" r="21" fill="url(#skinG)"/><circle cx="${x}" cy="214" r="21" fill="url(#faceSh)"/><path d="M${x+(i?-6:6)} 204 Q${x+(i?6:-6)} 214 ${x+(i?-4:4)} 226" stroke="${shade(S.skin,-2.6)}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/>`; }).join('')}
-        <g opacity="${A('earrings')}">${[92,308].map(x=>`<circle cx="${x}" cy="246" r="10" fill="url(#gold)"/><circle cx="${x-3}" cy="242" r="3" fill="#fff" opacity=".8"/>`).join('')}</g>
-        <path d="${FACE}" fill="url(#skinG)"/><path d="${FACE}" fill="url(#faceSh)"/>
-        <path d="M150 326 Q200 352 250 326" stroke="${shade(S.skin,-2.4)}" stroke-width="5" fill="none" opacity=".25" stroke-linecap="round"/>
-        <ellipse cx="128" cy="262" rx="30" ry="22" fill="url(#g_cheek)" opacity=".55"/><ellipse cx="272" cy="262" rx="30" ry="22" fill="url(#g_cheek)" opacity=".55"/>
-        <ellipse cx="128" cy="252" rx="9" ry="5" fill="#fff" opacity=".35"/><ellipse cx="272" cy="252" rx="9" ry="5" fill="#fff" opacity=".35"/>
-        <ellipse cx="150" cy="186" rx="42" ry="27" fill="url(#g_shL)" opacity="${z.shL.a*.9}"/><ellipse cx="250" cy="186" rx="42" ry="27" fill="url(#g_shR)" opacity="${z.shR.a*.9}"/>
-        <g opacity="${S.shimmer?1:0}">${[[134,176],[152,170],[168,178],[232,178],[248,170],[266,176]].map(([x,y])=>`<path d="M${x} ${y-5} L${x+1.5} ${y-1.5} L${x+5} ${y} L${x+1.5} ${y+1.5} L${x} ${y+5} L${x-1.5} ${y+1.5} L${x-5} ${y} L${x-1.5} ${y-1.5}Z" fill="#fff"/>`).join('')}</g>
-        <g class="eyes">${[150,250].map((cx,i)=>`
-          <ellipse cx="${cx}" cy="210" rx="27" ry="25" fill="url(#eyeW)"/>
-          <g clip-path="url(#eye${i?'R':'L'})">
-            <circle cx="${cx+1}" cy="213" r="19.5" fill="url(#irisG)"/>
-            <circle cx="${cx+1}" cy="213" r="19.5" fill="none" stroke="${shade(S.iris,-3.5)}" stroke-width="2.5" opacity=".7"/>
-            <circle cx="${cx+1}" cy="213" r="8.5" fill="#160d22"/>
-            <ellipse cx="${cx}" cy="185" rx="34" ry="22" fill="url(#lidSh)"/>
-            <ellipse cx="${cx+1}" cy="224" rx="11" ry="5" fill="#fff" opacity=".22"/>
-          </g>
-          <ellipse cx="${cx+8}" cy="203" rx="7" ry="6" fill="#fff"/><circle cx="${cx-7}" cy="221" r="3.2" fill="#fff" opacity=".85"/><circle cx="${cx+11}" cy="216" r="1.6" fill="#fff" opacity=".9"/>
-          <path d="M${cx-17} 233 Q${cx} 240 ${cx+17} 233" stroke="#5a3a5a" stroke-width="1.6" fill="none" opacity=".3" stroke-linecap="round"/>`).join('')}
-        </g>
-        <path d="M121 212 Q124 184 150 183 Q170 183 180 202 M279 212 Q276 184 250 183 Q230 183 220 202" stroke="#2a1630" stroke-width="${4.5+S.lash*2.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="${lashes}" stroke="#2a1630" stroke-width="${lashW}" stroke-linecap="round"/>
-        <path d="M126 162 Q148 150 172 158 M228 158 Q252 150 274 162" stroke="${shade(hairBase(),-2)}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
-        <circle cx="122" cy="260" r="32" fill="url(#g_blL)" opacity="${z.blL.a*.65}"/><circle cx="278" cy="260" r="32" fill="url(#g_blR)" opacity="${z.blR.a*.65}"/>
-        <path d="M194 250 Q200 255 206 250" stroke="${shade(S.skin,-2.8)}" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".6"/><ellipse cx="201" cy="240" rx="3" ry="5" fill="#fff" opacity=".4"/>
-        <path d="${LIPS}" fill="url(#lipG)"/>
-        <path d="${LIPS}" fill="${z.lip.c}" opacity="${z.lip.a}"/>
-        <path d="M178 283 Q200 293 222 283" stroke="#a8455a" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>
-        <ellipse cx="206" cy="295" rx="7" ry="2.6" fill="#fff" opacity="${.45 + z.lip.a*.3}"/>
-        ${S.paint.map(p=>`<text x="${p.x.toFixed(0)}" y="${(p.y+9).toFixed(0)}" font-size="26" text-anchor="middle" opacity=".92">${p.e}</text>`).join('')}
-        <path d="${BANGS}" transform="translate(0 9)" fill="${shade(S.skin,-3)}" opacity=".22"/>
-        <path d="${BANGS}" fill="${hc}"/><path d="${BANGS}" fill="url(#volG)"/>
-        <path d="M240 120 Q234 96 216 80 M192 116 Q198 94 188 78 M138 122 Q150 100 152 84 M286 122 Q282 102 268 88" stroke="${shade(hairBase(),-2.2)}" stroke-opacity=".35" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <path d="M112 112 Q140 88 176 80 M204 76 Q232 76 256 84 M270 92 Q282 100 290 110" stroke="#fff" stroke-opacity=".38" stroke-width="7" fill="none" stroke-linecap="round"/>
-        <g opacity="${A('stars')}"><polygon points="278,250 283,262 296,262 286,270 290,283 278,275 266,283 270,270 260,262 273,262" fill="#ffd21f" stroke="#c78a00" stroke-width="1.5"/></g>
-        <g opacity="${A('glasses')}"><circle cx="150" cy="205" r="40" fill="rgba(180,220,255,.25)" stroke="#ff5d8f" stroke-width="7"/><circle cx="250" cy="205" r="40" fill="rgba(180,220,255,.25)" stroke="#ff5d8f" stroke-width="7"/><path d="M190 200 Q200 192 210 200" stroke="#ff5d8f" stroke-width="7" fill="none"/></g>
-        <g opacity="${A('bow')}"><path d="M300 78 L260 52 L262 104 Z M300 78 L340 52 L338 104 Z" fill="#ff3d7f" stroke="#2b2350" stroke-width="3"/><circle cx="300" cy="78" r="12" fill="#ff7ab8" stroke="#2b2350" stroke-width="3"/></g>
-        <g opacity="${A('flower')}">${[0,72,144,216,288].map(a=>`<circle cx="${(100+18*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(90+18*Math.sin(a*Math.PI/180)).toFixed(1)}" r="13" fill="#fff" stroke="#2b2350" stroke-width="2"/>`).join('')}<circle cx="100" cy="90" r="10" fill="#ffd21f"/></g>
-        <g opacity="${A('hat')}"><rect x="110" y="56" width="180" height="16" rx="8" fill="#2b2350"/><rect x="140" y="4" width="120" height="58" rx="10" fill="#2b2350"/><rect x="140" y="44" width="120" height="12" fill="#ff3d7f"/></g>
-        <g opacity="${A('unicorn')}"><path d="M120 92 Q200 40 280 92" stroke="#ff9ad5" stroke-width="12" fill="none" stroke-linecap="round"/><polygon points="186,74 214,74 200,6" fill="#ffe27a" stroke="#e0a800" stroke-width="2.5"/><path d="M190 60 L210 52 M193 44 L207 38 M196 28 L204 24" stroke="#e0a800" stroke-width="2.5"/><circle cx="150" cy="70" r="12" fill="#ff7ab8"/><circle cx="250" cy="70" r="12" fill="#b38cff"/><circle cx="168" cy="60" r="9" fill="#8fd3ff"/><circle cx="232" cy="60" r="9" fill="#ffd21f"/></g>
-        <g opacity="${A('catears')}"><path d="M110 104 L124 30 L176 76 Z M290 104 L276 30 L224 76 Z" fill="#2b2350"/><path d="M124 92 L130 50 L160 76 Z M276 92 L270 50 L240 76 Z" fill="#ff9ad5"/></g>
-        <g opacity="${A('butterfly')}"><ellipse cx="292" cy="96" rx="18" ry="13" fill="#8fd3ff" stroke="#2b2350" stroke-width="2" transform="rotate(-30 292 96)"/><ellipse cx="320" cy="96" rx="18" ry="13" fill="#ff9ad5" stroke="#2b2350" stroke-width="2" transform="rotate(30 320 96)"/><ellipse cx="306" cy="100" rx="4" ry="14" fill="#2b2350"/></g>
-        <g opacity="${A('glitter')}">${[[110,232],[124,222],[290,232],[276,222],[118,246],[284,246],[200,150]].map(([x,y],i)=>`<path d="M${x} ${y-6} L${x+2} ${y-2} L${x+6} ${y} L${x+2} ${y+2} L${x} ${y+6} L${x-2} ${y+2} L${x-6} ${y} L${x-2} ${y-2} Z" fill="${['#ffd21f','#ff9ad5','#8fd3ff'][i%3]}"/>`).join('')}</g>
-        <g opacity="${A('crown')}"><path d="M132 66 L142 14 L172 46 L200 4 L228 46 L258 14 L268 66 Z" fill="#ffc531" stroke="#c78a00" stroke-width="3"/><circle cx="200" cy="40" r="8" fill="#ff3d7f"/><circle cx="160" cy="52" r="6" fill="#2f9bff"/><circle cx="240" cy="52" r="6" fill="#3ccf9a"/></g>
+    function svgDoc(st, withGuides, u = ''){
+      const k = DOLLS[st.doll].k, o = OUTFITS[st.outfit][0];
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VW} ${VH}" aria-label="Տիկնիկ"><defs>${dyeFilter(st, u)}
+          <radialGradient id="flsh${u}"><stop offset="0" stop-color="#3a1850" stop-opacity=".35"/><stop offset="1" stop-color="#3a1850" stop-opacity="0"/></radialGradient></defs>
+        <image href="${src('scene_'+SCENES[st.scene][1]+'.jpg')}" width="${VW}" height="${VH}" preserveAspectRatio="xMidYMid slice"/>
+        <ellipse cx="386" cy="1322" rx="200" ry="26" fill="url(#flsh${u})"/>
+        <image href="${src(`${k}_body_${o}.webp`)}" width="${VW}" height="${VH}"/>
+        ${accSVG(st, true)}
+        <g ${u ? '' : 'id="mk"'}>${makeupSVG(st, u)}</g>
+        <g ${st.hair ? `filter="url(#dye${u})"` : ''}>${st.hair ? `<image href="${src(`${k}_hair_base.webp`)}" width="${VW}" height="${VH}"/>` : ''}<image href="${src(`${k}_hair_${st.style}.webp`)}" width="${VW}" height="${VH}"/></g>
+        ${accSVG(st, false)}
         ${withGuides ? `<g id="guides">${guides()}</g><g id="fall"></g>` : ''}
-      </svg>`);
+      </svg>`;
     }
-    // no heavy black outlines: lines become a soft plum tone, like a rendered toy
-    const softLines = svg => svg.replace(/stroke="#2b2350" stroke-width="(\d+(?:\.\d+)?)"/g, (m, w) => `stroke="#7a4f8a" stroke-opacity=".45" stroke-width="${Math.min(2, +w)}"`);
-    function render(){ box.innerHTML = svgDoc(true); }
-    let rq = false;   // while a finger rubs, redraw at most once per frame (keeps the A12 smooth)
-    function renderSoon(){ if (rq) return; rq = true; requestAnimationFrame(()=>{ rq = false; if (alive) render(); }); }
+    function render(){ box.innerHTML = svgDoc(S, true); preload(S.doll); hairAlpha(hairName()); }
+    let rq = false;   // while a finger rubs, only the makeup layer is redrawn, once per frame
+    function renderSoon(){ if (rq) return; rq = true; requestAnimationFrame(()=>{ rq = false; if (!alive) return; const g = box.querySelector('#mk'); if (g) g.innerHTML = makeupSVG(S); else render(); }); }
+    const ell = (x,y,rx,ry) => `<ellipse class="guide" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
     function guides(){
-      const ell = (x,y,rx,ry) => `<ellipse class="guide" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
       if (ZONES[tool.id]) return ZONES[tool.id].map(([,x,y,rx,ry])=>ell(x,y,rx,ry)).join('');
-      if (tool.id === 'mascara') return EYES.map(([x,y,rx,ry])=>ell(x,y,rx,ry)).join('');
-      if (tool.id === 'face') return ell(200,215,104,112);
+      if (tool.id === 'mascara') return EYES.map(e=>ell(...e)).join('');
+      if (tool.id === 'face') return ell(...FACE);
       if (tool.id === 'wipe') return Object.values(ZONES).flat().map(([,x,y,rx,ry])=>ell(x,y,rx,ry)).join('');
-      if (tool.id === 'wash') return `<rect class="guide" x="30" y="20" width="340" height="780" rx="60"/>`;
-      if (tool.id === 'cut' || tool.id === 'grow') return S.style === 'bun' ? '' : `<rect class="guide" x="26" y="230" width="110" height="210" rx="20"/><rect class="guide" x="264" y="230" width="110" height="210" rx="20"/>`;
-      if (tool.id === 'dye' || tool.id === 'style') return `<path class="guide" d="M44 230 Q42 40 200 36 Q358 40 356 230"/>`;
-      if (tool.id === 'dress') return `<rect class="guide" x="56" y="360" width="288" height="440" rx="40"/>`;
-      if (tool.id === 'acc'){ const [x,y,rx,ry] = SPOTS[accSel]; return ell(x,y,rx,ry); }
+      if (tool.id === 'wash') return `<rect class="guide" x="60" y="40" width="648" height="1300" rx="80"/>`;
+      if (tool.id === 'cut') return S.style === 'bob' || S.style === 'bun' ? '' : `<rect class="guide" x="150" y="440" width="140" height="300" rx="30"/><rect class="guide" x="482" y="440" width="140" height="300" rx="30"/>`;
+      if (tool.id === 'grow') return S.style === 'long' ? '' : ell(386, 260, 200, 170);
+      if (tool.id === 'dye' || tool.id === 'style') return ell(386, 240, 200, 160);
+      if (tool.id === 'dress') return `<rect class="guide" x="140" y="460" width="492" height="860" rx="60"/>`;
+      if (tool.id === 'acc'){ const s = accSpot(accSel); return ell(...s); }
       return '';
     }
-    const inEll = (p,x,y,rx,ry) => ((p.x-x)/rx)**2 + ((p.y-y)/ry)**2 <= 1;
-    function hairAt(p){
-      if (p.y < 232 && inEll(p,200,230,165,200) && !inEll(p,200,200,112,132)) return true;
-      if (S.style === 'bun') return inEll(p,200,34,54,54);
-      if (S.style === 'pigtails') return (p.x < 140 && p.y > 150 && p.y < Math.max(...S.len.slice(0,5))+10) || (p.x > 260 && p.y > 150 && p.y < Math.max(...S.len.slice(5))+10);
-      return HX.some((x,i)=>p.x>=x-6 && p.x<=x+28 && p.y>=150 && p.y<=S.len[i]+8);
+    function accSpot(k){
+      if (k === 'earrings') return [386, 370, 160, 40];
+      if (k === 'glitter' || k === 'stars') return [386, 370, 120, 50];
+      const [x,y,w] = SPOTS[k]; return [x, y + (HEAD.includes(k) && S.style === 'bun' ? -40 : 0), Math.max(60, w*.55), Math.max(50, w*.35)];
     }
+    const inEll = (p,x,y,rx,ry) => ((p.x-x)/rx)**2 + ((p.y-y)/ry)**2 <= 1;
     let wowN = 0;
     function happy(){ box.classList.remove('happy'); void box.offsetWidth; box.classList.add('happy'); uses++; if (uses % 6 === 0) setTimeout(()=>alive && say('d_wow'+(1+(wowN++%3))), 900); }
-    function sparkleAt(p, items){ const r = box.getBoundingClientRect(); burst(r.left + p.x/400*r.width, r.top + p.y/820*r.height, items || ['✨','💖','⭐']); }
+    function sparkleAt(p, items){ const r = box.getBoundingClientRect(); burst(r.left + p.x/VW*r.width, r.top + p.y/VH*r.height, items || ['✨','💖','⭐']); }
     function snip(){ try{ if (!actx) return; const o = actx.createOscillator(), g = actx.createGain(); o.type='square'; o.frequency.value = 900; g.gain.value = .05; g.gain.exponentialRampToValueAtTime(.001, actx.currentTime+.08); o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+.09); }catch(e){} }
     let dragging = false, said = null, washT = 0;
     function nudge(){ if (dragging) return; pulse(); say('here'); }
     function pulse(){ const g = box.querySelector('#guides'); if (!g) return; g.classList.remove('pulse'); requestAnimationFrame(()=>g.classList.add('pulse')); }
-    function cutHair(p){
-      let cut = false;
-      const fall = (x, y, h) => { const piece = document.createElementNS('http://www.w3.org/2000/svg','rect');
-        piece.setAttribute('x', x); piece.setAttribute('y', y); piece.setAttribute('width', 22); piece.setAttribute('height', h); piece.setAttribute('rx', 11);
-        piece.setAttribute('fill', hairBase()); piece.setAttribute('class','fallpiece');
-        setTimeout(()=>{ const g = box.querySelector('#fall'); if (g){ g.appendChild(piece); setTimeout(()=>piece.remove(), 1100); } }, 0); };
-      if (S.style === 'bun') return false;
-      if (S.style === 'pigtails'){
-        const side = p.x < 140 ? [0,5] : p.x > 260 ? [5,10] : null; if (!side) return false;
-        const cur = Math.max(...S.len.slice(side[0], side[1]));
-        if (p.y > 232 && p.y < cur - 8){ for (let i=side[0];i<side[1];i++) S.len[i] = Math.round(p.y); fall(side[0]?300:56, p.y, cur-p.y); cut = true; }
-        return cut;
-      }
-      HX.forEach((x,i)=>{ if (p.x >= x-6 && p.x <= x+28 && p.y > 232 && p.y < S.len[i]-8){ fall(x, p.y, S.len[i]-p.y); S.len[i] = Math.round(p.y); cut = true; } });
-      return cut;
+    function fallHair(p){   // a few locks drop to the floor
+      const g = box.querySelector('#fall'); if (!g) return;
+      for (let i=0;i<5;i++){ const r = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+        r.setAttribute('cx', p.x + (Math.random()*80-40)); r.setAttribute('cy', p.y + Math.random()*40); r.setAttribute('rx', 7); r.setAttribute('ry', 26);
+        r.setAttribute('fill', S.hair && S.hair !== 'rainbow' ? S.hair : ['#b07a3c','#6b4226','#1c1418','#1c1418'][['anna','mane','lilit','nare'].indexOf(dk())]); r.setAttribute('class','fallpiece'); g.appendChild(r); setTimeout(()=>r.remove(), 1100); }
     }
     function act(p, dist, first){
       const id = tool.id;
@@ -3402,61 +3289,60 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
         if (!z){ if (first) nudge(); return; }
         const zs = S.zones[z[0]];
         if (zs.c !== color.hex){ zs.c = color.hex; zs.a = Math.max(.15, zs.a*.3); }
-        const before = zs.a; zs.a = Math.min(1, zs.a + dist/140 + (first?.12:0));
+        const before = zs.a; zs.a = Math.min(1, zs.a + dist/220 + (first?.12:0));
         if (said !== z[0]){ said = z[0]; say('c_'+color.k); }
         if (before < 1 && zs.a >= 1){ sparkleAt(p); happy(); if (S.zones.shL.a>=1 && S.zones.shR.a>=1) S.shimmer = true; }
         return renderSoon();
       }
       if (id === 'mascara'){
-        if (!EYES.some(([x,y,rx,ry])=>inEll(p,x,y,rx,ry))){ if (first) nudge(); return; }
-        const b = S.lash; S.lash = Math.min(1, S.lash + dist/160 + (first?.15:0)); if (b < 1 && S.lash >= 1){ sparkleAt(p); happy(); }
+        if (!EYES.some(e=>inEll(p,...e))){ if (first) nudge(); return; }
+        const b = S.lash; S.lash = Math.min(1, S.lash + dist/240 + (first?.15:0)); if (b < 1 && S.lash >= 1){ sparkleAt(p); happy(); }
         return renderSoon();
       }
       if (id === 'face'){
         if (!first) return;
-        if (!inEll(p,200,215,104,112) || inEll(p,150,205,30,24) || inEll(p,250,205,30,24)){ nudge(); return; }
+        if (!inEll(p,...FACE) || EYES.some(e=>inEll(p,...e))){ nudge(); return; }
         S.paint.push({e:faceSel, x:p.x, y:p.y}); if (S.paint.length > 10) S.paint.shift();
-        render(); sparkleAt(p); happy(); return;
+        renderSoon(); sparkleAt(p); happy(); return;
       }
       if (id === 'wipe' || id === 'wash'){
         let hit = false;
         const zonesHit = id === 'wash' ? Object.keys(S.zones) : Object.values(ZONES).flat().filter(([,x,y,rx,ry])=>inEll(p,x,y,rx,ry)).map(z=>z[0]);
-        zonesHit.forEach(k=>{ const zs = S.zones[k]; if (k==='lip'? zs.a>0 : zs.a>0){ zs.a = Math.max(0, zs.a - dist/90 - (first?.1:0)); hit = true; } });
-        if (id === 'wash' || EYES.some(([x,y,rx,ry])=>inEll(p,x,y,rx,ry))){ if (S.lash>0){ S.lash = Math.max(0, S.lash - dist/120 - (first?.1:0)); hit = true; } }
-        const n = S.paint.length; S.paint = S.paint.filter(q => id==='wash' ? Math.hypot(q.x-p.x,q.y-p.y) > 60 : Math.hypot(q.x-p.x,q.y-p.y) > 26); if (S.paint.length !== n) hit = true;
+        zonesHit.forEach(k=>{ const zs = S.zones[k]; if (zs.a>0){ zs.a = Math.max(0, zs.a - dist/130 - (first?.1:0)); hit = true; } });
+        if (id === 'wash' || EYES.some(e=>inEll(p,...e))){ if (S.lash>0){ S.lash = Math.max(0, S.lash - dist/170 - (first?.1:0)); hit = true; } }
+        const n = S.paint.length; S.paint = S.paint.filter(q => Math.hypot(q.x-p.x,q.y-p.y) > (id==='wash' ? 110 : 50)); if (S.paint.length !== n) hit = true;
         if (id === 'wash'){ if (S.shimmer){ S.shimmer = false; hit = true; } if (Date.now() - washT > 160){ washT = Date.now(); sparkleAt(p, ['🫧','🫧','💧']); } }
         if (hit){ renderSoon(); const clean = Object.values(S.zones).every(z=>z.a===0) && !S.lash && !S.paint.length; if (clean && id==='wash') say('d_clean'); }
         else if (first && id === 'wipe') nudge();
         return;
       }
+      if (!first) return;
       if (id === 'cut'){
-        if (cutHair(p)){ snip(); render(); happy(); } else if (first && !hairAt(p)) nudge();
-        return;
+        if (!hairAt(p) || S.style === 'bob' || S.style === 'bun'){ nudge(); return; }
+        if (p.y < 400){ nudge(); return; }
+        S.style = 'bob'; snip(); setTimeout(snip, 120); fallHair(p); setTimeout(()=>{ if (alive){ render(); sparkleAt(p, ['✂️','✨']); } }, 180); happy(); return;
       }
       if (id === 'grow'){
-        if (S.style === 'bun' || (!hairAt(p) && !(p.y > 230 && (p.x < 140 || p.x > 262)))){ if (first) nudge(); return; }
-        S.len = S.len.map(l=>Math.min(440, l + dist/2.5 + (first?6:0))); renderSoon();
-        return;
+        if (!hairAt(p) && !inEll(p, 386, 260, 200, 170)){ nudge(); return; }
+        if (S.style === 'long'){ sparkleAt(p, ['✨']); return; }
+        S.style = 'long'; render(); sparkleAt(p, ['✨','🌟','💖']); happy(); return;
       }
       if (id === 'dye'){
-        if (!hairAt(p)){ if (first) nudge(); return; }
+        if (!hairAt(p) && !inEll(p, 386, 240, 200, 160)){ nudge(); return; }
         if (S.hair !== color.hex){ S.hair = color.hex; render(); sparkleAt(p); happy(); if (PH['c_'+color.k]) say('c_'+color.k); else sparkleAt(p, ['🌈','✨']); }
         return;
       }
-      if (!first) return;
       if (id === 'style'){
-        if (!hairAt(p) && p.y > 240){ nudge(); return; }
-        S.style = styleSel; if (styleSel !== 'bun' && Math.max(...S.len) < 300) S.len = S.len.map(()=>380);
-        render(); sparkleAt(p, ['✨','💇','💖']); happy(); return;
+        if (!hairAt(p) && !inEll(p, 386, 240, 200, 160)){ nudge(); return; }
+        S.style = styleSel; render(); sparkleAt(p, ['✨','💇','💖']); happy(); return;
       }
       if (id === 'dress'){
-        if (p.y < 340 || p.y > 810){ nudge(); return; }
-        S.outfit = outfitSel; S.oc = color.hex; S.pat = patSel; if (outfitSel !== 5) S.shoe = pick(['#ff5d8f','#2f9bff','#ffd21f','#8b5cf6','#ffffff','#e63950']);
-        render(); sparkleAt(p); happy(); say('c_'+color.k); return;
+        if (p.y < 440 || p.y > 1340){ nudge(); return; }
+        S.outfit = outfitSel; render(); sparkleAt(p); happy(); return;
       }
       if (id === 'acc'){
-        const [x,y,rx,ry] = SPOTS[accSel];
-        if (!inEll(p,x,y,rx,ry)){ nudge(); return; }
+        const s = accSpot(accSel);
+        if (!inEll(p, ...s)){ nudge(); return; }
         S.acc[accSel] = !S.acc[accSel]; if (S.acc[accSel] && HEAD.includes(accSel)) HEAD.forEach(h=>{ if (h!==accSel) S.acc[h] = false; });
         render(); if (S.acc[accSel]){ sparkleAt(p); happy(); }
       }
@@ -3464,27 +3350,27 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
 
     /* ----- touching the doll ----- */
     let last = null;
-    const svgPt = e => { const r = box.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*400, y:(e.clientY-r.top)/r.height*820}; };
-    function cursorIcon(){ return tool.id==='acc' ? (ACC.find(a=>a[0]===accSel)||[])[1] : tool.id==='dress' ? OUTFITS[outfitSel][0] : tool.id==='face' ? faceSel : tool.id==='style' ? (STYLES.find(s=>s[0]===styleSel)||[])[1] : tool.ic; }
+    const svgPt = e => { const r = box.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*VW, y:(e.clientY-r.top)/r.height*VH}; };
+    function cursorIcon(){ return tool.id==='acc' ? (ACC.find(a=>a[0]===accSel)||[])[1] : tool.id==='dress' ? OUTFITS[outfitSel][1] : tool.id==='face' ? faceSel : tool.id==='style' ? (STYLES.find(s=>s[0]===styleSel)||[])[1] : tool.ic; }
     function showCursor(e){ cursor.hidden = false; cursor.textContent = cursorIcon(); cursor.style.left = e.clientX+'px'; cursor.style.top = e.clientY+'px'; }
     box.onpointerdown = e => { e.preventDefault(); try{box.setPointerCapture(e.pointerId);}catch(_){} said = null; gestureStart(); last = svgPt(e); showCursor(e); act(last, 0, true); };
     box.onpointermove = e => { if (!last) return; showCursor(e); const p = svgPt(e); const d = Math.hypot(p.x-last.x, p.y-last.y); last = p; act(p, d, false); };
     box.onpointerup = box.onpointercancel = () => { if (last) gestureEnd(); last = null; cursor.hidden = true; };
 
     /* ----- drag & drop from the panel ----- */
-    const CONTINUOUS = ['lip','shadow','mascara','blush','nails','cut','grow','dye','wipe','wash'];
-    function startDrag(e, src){
-      e.preventDefault(); try{ src.setPointerCapture(e.pointerId); }catch(_){}
+    const CONTINUOUS = ['lip','shadow','mascara','blush','nails','wipe','wash'];
+    function startDrag(e, src0){
+      e.preventDefault(); try{ src0.setPointerCapture(e.pointerId); }catch(_){}
       dragging = true; said = null; let dl = null; gestureStart();
       const inside = ev => { const r = box.getBoundingClientRect(); return ev.clientX>=r.left && ev.clientX<=r.right && ev.clientY>=r.top && ev.clientY<=r.bottom; };
-      src.onpointermove = ev => {
-        showCursor(ev); src.classList.add('dragging');
+      src0.onpointermove = ev => {
+        showCursor(ev); src0.classList.add('dragging');
         if (!inside(ev) || !CONTINUOUS.includes(tool.id)){ dl = null; return; }
         const p = svgPt(ev);
         if (!dl){ dl = p; act(p, 0, true); } else { const d = Math.hypot(p.x-dl.x, p.y-dl.y); dl = p; act(p, d, false); }
       };
-      src.onpointerup = src.onpointercancel = ev => {
-        src.onpointermove = src.onpointerup = src.onpointercancel = null; cursor.hidden = true; src.classList.remove('dragging');
+      src0.onpointerup = src0.onpointercancel = ev => {
+        src0.onpointermove = src0.onpointerup = src0.onpointercancel = null; cursor.hidden = true; src0.classList.remove('dragging');
         dragging = false;
         if (ev.type === 'pointerup' && inside(ev) && !CONTINUOUS.includes(tool.id)) act(svgPt(ev), 0, true);
         gestureEnd();
@@ -3492,15 +3378,15 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
     }
     const dragBtn = (b, pickIt) => { b.onpointerdown = e => { pickIt(); startDrag(e, b); }; b.onclick = e => { if (e.detail === 0) pickIt(); }; };
 
-    /* ----- panel: dolls, tools, actions, options ----- */
+    /* ----- panel ----- */
     DOLLS.forEach((d,i)=>{
-      const b = el('button','dollface'+(i===S.doll?' on':''), `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="${d.hair}"/><circle cx="30" cy="34" r="19" fill="${d.skin}"/><circle cx="24" cy="33" r="2.6" fill="${d.iris}"/><circle cx="36" cy="33" r="2.6" fill="${d.iris}"/><path d="M25 41 Q30 45 35 41" stroke="#c2335b" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M11 30 Q14 8 30 8 Q46 8 49 30 Q40 18 30 20 Q20 18 11 30 Z" fill="${d.hair}"/></svg>`);
+      const b = el('button','dollface'+(i===S.doll?' on':''), `<img src="${src(d.k+'_face.webp')}" alt="">`);
       b.setAttribute('aria-label', d.nm);
-      b.onclick = () => { commit(()=>{ S.doll = i; S.skin = d.skin; S.hair = d.hair; S.iris = d.iris; S.style = d.style; }); picker.querySelectorAll('.dollface').forEach(x=>x.classList.toggle('on', x===b)); render(); burstAt(box,['💖','✨']); happy(); };
+      b.onclick = () => { commit(()=>{ S.doll = i; S.style = d.style; S.hair = null; }); picker.querySelectorAll('.dollface').forEach(x=>x.classList.toggle('on', x===b)); render(); burstAt(box,['💖','✨']); happy(); };
       picker.appendChild(b);
     });
     function showOpts(){
-      opts.innerHTML = ''; opts.classList.toggle('col', tool.id === 'dress');
+      opts.innerHTML = ''; opts.classList.remove('col');
       const sw = (k, on) => { const c = C(k); const s = el('button','sw'+(on?' on':'')); s.style.background = k==='rainbow' ? 'conic-gradient(#ff5a7a,#ff9f1c,#ffd21f,#3ccf9a,#2f9bff,#8b5cf6,#ff5a7a)' : c.hex; s.setAttribute('aria-label', PH['c_'+k] || 'ծիածան');
         s.onclick = () => { color = c; opts.querySelectorAll('.sw').forEach(x=>x.classList.remove('on')); s.classList.add('on'); if (PH['c_'+k]) say('c_'+k); }; return s; };
       const pickRow = (items, isOn, onPick) => items.forEach(([key, ic, label]) => { const b = el('button','tool big'+(isOn(key)?' on':''), ic); b.setAttribute('aria-label', label || key);
@@ -3510,15 +3396,10 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
       if (tool.id === 'style') pickRow(STYLES.map(([k,ic])=>[k,ic]), k=>k===styleSel, k=>{ styleSel = k; });
       if (tool.id === 'acc') pickRow(ACC.map(([k,ic])=>[k,ic]), k=>k===accSel, k=>{ accSel = k; render(); pulse(); });
       if (tool.id === 'dress'){
-        const row1 = el('div','pal'); OUTFITS.forEach(([ic,nm],i)=>{ const b = el('button','tool big'+(i===outfitSel?' on':''), ic); b.setAttribute('aria-label', nm);
-          dragBtn(b, () => { outfitSel=i; row1.querySelectorAll('.tool').forEach(x=>x.classList.remove('on')); b.classList.add('on'); }); row1.appendChild(b); });
-        const row2 = el('div','pal'); PATS.forEach(pt=>{ const b = el('button','patsw'+(pt===patSel?' on':'')); b.dataset.p = pt; b.setAttribute('aria-label', pt);
-          b.onclick=()=>{ patSel=pt; row2.querySelectorAll('.patsw').forEach(x=>x.classList.remove('on')); b.classList.add('on'); }; row2.appendChild(b); });
+        pickRow(OUTFITS.map(([k,ic,nm],i)=>[i,ic,nm]), k=>k===outfitSel, k=>{ outfitSel = k; });
         const dice = el('button','tool big','🎲'); dice.setAttribute('aria-label','Անակնկալ');
-        dice.onclick = () => { const c = pick(COLORS); commit(()=>{ S.outfit = rnd(OUTFITS.length); S.oc = c.hex; S.pat = pick(PATS); }); render(); burstAt(box,['✨','👗','💖']); happy(); say('c_'+c.k); };
-        row2.appendChild(dice);
-        const cols = el('div','pal'); COLORS.forEach(c=>cols.appendChild(sw(c.k, c.k===color.k)));
-        opts.append(row1, row2, cols);
+        dice.onclick = () => { commit(()=>{ S.outfit = rnd(OUTFITS.length); S.style = pick(STYLES)[0]; }); render(); burstAt(box,['✨','👗','💖']); happy(); };
+        opts.appendChild(dice);
       }
     }
     TOOLS.forEach(t=>{ const b = el('button','tool big', t.ic); b.setAttribute('aria-label', PH[t.say]);
@@ -3535,7 +3416,7 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
       say('t_photo');
       setTimeout(()=>{ if (!alive) return;
         const fl = el('div','camflash'); document.body.appendChild(fl); setTimeout(()=>fl.remove(), 700);
-        const photos = store.get('doll_photos', []); photos.unshift(svgDoc(false)); store.set('doll_photos', photos.slice(0, 12));
+        const photos = store.get('doll_photos', []); photos.unshift({v:3, s:JSON.parse(JSON.stringify(S))}); store.set('doll_photos', photos.slice(0, 12));
         happy(); addStar(); levelProgress('doll'); setTimeout(()=>alive && say('d_wow'+(1+rnd(3))), 900);
       }, 1300);
     };
@@ -3545,7 +3426,10 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
       const m = el('div','modal'); const sh = el('div','sheet'); sh.innerHTML = `<h2>Իմ լուսանկարները</h2>`;
       const g = el('div','photogrid');
       if (!photos.length) g.appendChild(el('p', null, 'Դեռ լուսանկար չկա։ Սեղմի՛ր 📸'));
-      photos.forEach(svg => { const img = el('img'); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); img.alt = 'Տիկնիկ'; g.appendChild(img); });
+      photos.forEach((ph, pi) => {
+        if (ph && ph.v === 3){ const d = el('div','photo3'); d.innerHTML = svgDoc(ph.s, false, 'p' + pi); g.appendChild(d); }
+        else if (typeof ph === 'string'){ const img = el('img'); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ph); img.alt = 'Տիկնիկ'; g.appendChild(img); }
+      });
       const close = el('button','big-go','Լավ'); close.onclick = () => m.remove();
       sh.append(g, close); m.appendChild(sh); document.body.appendChild(m);
       m.onclick = e => { if (e.target === m) m.remove(); };
@@ -3554,6 +3438,7 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
     doneB.onclick = () => { say('doll_done'); burstAt(box, ['💖','✨','🌟','💄']); happy(); if (uses >= 4){ addStar(); levelProgress('doll'); uses = 0; } };
     actions.append(undoB, sceneB, photoB, albumB, doneB);
 
+    DOLLS.forEach((d,i)=>preload(i));
     showOpts(); render(); say('t_pickdoll');
     return () => { alive = false; cursor.remove(); document.querySelectorAll('body > .modal:not(#albumModal):not(#parentModal):not(#stkModal)').forEach(m=>m.remove()); };
   }};
