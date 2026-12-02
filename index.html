@@ -481,6 +481,8 @@ body[data-sec="kitchen"] .cloud,body[data-sec="create"] .cloud{display:none}
 .petroom .walkbob{animation:walkbob .4s ease-in-out infinite}
 @keyframes walkbob{50%{transform:translateY(-3px)}}
 .petroom .chew{transform:translateY(3px)}
+.petroom .shakeit{transform-box:fill-box;transform-origin:50% 100%;animation:shakeit .09s linear 10 alternate}
+@keyframes shakeit{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 .petroom .wiggle{transform-box:fill-box;transform-origin:92% 100%;animation:wiggle .14s ease-in-out infinite alternate}
 @keyframes wiggle{from{transform:rotate(-1.6deg) translateY(2px)}to{transform:rotate(1.6deg) translateY(2px)}}
 .petroom .breath{transform-box:fill-box;transform-origin:50% 100%;animation:breath 2.4s ease-in-out infinite alternate}
@@ -1809,20 +1811,22 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
       <radialGradient id="kibG" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c98a4b"/><stop offset=".6" stop-color="#8f5426"/><stop offset="1" stop-color="#5e3314"/></radialGradient>
       <radialGradient id="fishG" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe2d2"/><stop offset=".6" stop-color="#f6b89a"/><stop offset="1" stop-color="#d98a6a"/></radialGradient>
       <radialGradient id="foamG" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#f4f9ff"/><stop offset="1" stop-color="#c9def5"/></radialGradient>
+      <radialGradient id="softW"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <mask id="foamM" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="400"><g id="pfoamM"></g></mask>
+      <clipPath id="noBell"><rect x="-80" y="-190" width="160" height="58"/></clipPath>
       <clipPath id="bowlIn"><ellipse cx="${BOWL}" cy="319" rx="56" ry="23"/></clipPath>
       <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a86c"/><stop offset="1" stop-color="#b9814a"/></linearGradient></defs>
       <image href="pet/room.jpg" x="0" y="0" width="800" height="400" preserveAspectRatio="xMidYMid slice"/>
       <circle id="psun" cx="-50" cy="-50" r="1" opacity="0"/>
-      <image href="pet/bed.webp" x="${BED-105}" y="${398-184}" width="210" height="184"/>
+      <image id="pbed" href="pet/bed.webp" x="${BED-105}" y="${398-184}" width="210" height="184"/>
       <ellipse cx="${BOWL}" cy="386" rx="64" ry="9" fill="url(#catShadow)"/>
       <image href="pet/bowl.webp" x="${BOWL-62}" y="${392-100}" width="124" height="100"/>
       <g id="pfood"></g>
-      <g id="ptubB"></g>
+      <g id="ptub" display="none"><image id="ptubI" href="pet/tub.webp"/><image id="ptubF" href="pet/tub_foam.webp" mask="url(#foamM)"/></g>
       <g id="pcat"></g>
       <image id="pbowlF" display="none" href="pet/bowl_front.webp" x="${BOWL-62}" y="${392-100}" width="124" height="100" pointer-events="none"/>
       <image id="pbedF" display="none" href="pet/bed_front.webp" x="${BED-105}" y="${398-184}" width="210" height="184" pointer-events="none"/>
       <g id="pfoam"></g>
-      <g id="ptubF"></g>
       <g id="pyarn"></g>
       <rect id="pnight" width="800" height="400" fill="#0d1033" opacity="0" pointer-events="none" style="transition:opacity 1.2s"/>
       <g id="pzzz"></g>
@@ -1832,31 +1836,32 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
     const gCat = Q('#pcat'), gFoam = Q('#pfoam'), gYarn = Q('#pyarn'), gNeed = Q('#pneed'), gZzz = Q('#pzzz');
 
     // ----- the cat: a real kitten, one photo-real picture per pose (pet/*.webp), swapped as it acts -----
-    const PM = {"sit":{"w":224,"h":290},"blink":{"w":224,"h":290},"meow":{"w":224,"h":290},"groom":{"w":230,"h":292},"walk1":{"w":286,"h":229},"walk2":{"w":273,"h":259},"sleep":{"w":235,"h":172},"eat":{"w":330,"h":132},"play":{"w":277,"h":284},"bowl":{"w":140,"h":113},"bed":{"w":230,"h":201},"yarn":{"w":60,"h":48}};
-    const FRONT = ['sit','blink','meow','groom'];
+    const PM = {"sit":{"w":224,"h":290},"blink":{"w":224,"h":290},"meow":{"w":224,"h":290},"groom":{"w":230,"h":292},"walk1":{"w":286,"h":229},"walk2":{"w":273,"h":259},"sleep":{"w":235,"h":172},"eat":{"w":330,"h":132},"play":{"w":277,"h":284},"bowl":{"w":140,"h":113},"bed":{"w":230,"h":201},"yarn":{"w":60,"h":48},"crouch":{"w":281,"h":289},"leap":{"w":306,"h":258},"bat":{"w":261,"h":291},"belly":{"w":319,"h":294},"stretch":{"w":297,"h":290},"purr":{"w":212,"h":294},"wet":{"w":207,"h":289},"tub":{"w":300,"h":264},"collar":{"w":240,"h":164},"bow":{"w":240,"h":152}};
+    const FRONT = ['sit','blink','meow','groom','purr','wet'];
     let frame = 0, frameT = 0;
-    const petImgs = Object.keys(PM).map(k => { const i = new Image(); i.src = 'pet/' + k + '.webp'; return i; });   // decoded up front: swaps never flicker
+    const petImgs = [...Object.keys(PM), 'tub_cat','tub_foam','bed_sleep','bed_wake','bowl_milk','bowl_fish'].map(k => { const i = new Image(); i.src = 'pet/' + k + '.webp'; return i; });   // decoded up front: swaps never flicker
     function poseImg(){
       if (cat.pose === 'loaf') return 'sleep';
-      if (cat.pose === 'eat' || cat.pose === 'crouch') return 'eat';
-      if (cat.pose === 'pounce') return 'play';
+      if (cat.pose === 'eat') return 'eat';
+      if (cat.pose === 'pounce') return 'leap';
+      if (['play','bat','crouch','belly','stretch','wet'].includes(cat.pose)) return cat.pose;
       if (cat.pose === 'walk') return frame ? 'walk2' : 'walk1';
       if (cat.act === 'groom') return 'groom';
       if (cat.mouth) return 'meow';
-      if (cat.shut || cat.content) return 'blink';
+      if (cat.content) return 'purr';
+      if (cat.shut) return 'blink';
       return 'sit';
     }
     const extras = () => ({ collar: P.stage >= 1, bell: P.stage >= 2, bow: P.stage >= 3 });
-    function extrasSVG(){   // collar, bell and bow sit on the front-facing kitten only
+    function extrasSVG(){   // a real red collar with a golden bell, and a satin bow, on the front-facing kitten
       const X = extras(); let o = '';
-      if (X.collar) o += `<path d="M-52 -150 Q0 -128 52 -150" stroke="#d93a4a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-48 -152 Q0 -132 48 -152" stroke="#ff8a95" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>`;
-      if (X.bell) o += `<circle cx="0" cy="-130" r="10" fill="url(#bell)"/><circle cx="-3" cy="-134" r="3" fill="#fff" opacity=".85"/><path d="M-4 -126 h8" stroke="#8a6a00" stroke-width="2" stroke-linecap="round"/>`;
-      if (X.bow) o += `<g transform="translate(58 -262) rotate(18)"><path d="M0 0 Q-24 -20 -24 4 Q-24 24 0 2 Q24 24 24 4 Q24 -20 0 0 Z" fill="url(#bowG)"/><circle r="7" fill="#ff7ab8"/><circle cx="-2" cy="-2" r="2.2" fill="#fff" opacity=".7"/></g>`;
+      if (X.collar){ const w = 116, h = w*PM.collar.h/PM.collar.w; o += `<image href="pet/collar.webp" x="${-w/2}" y="-178" width="${w}" height="${h}"${X.bell ? '' : ' clip-path="url(#noBell)"'}/>`; }
+      if (X.bow){ const w = 66, h = w*PM.bow.h/PM.bow.w; o += `<g transform="translate(56 -262) rotate(18)"><image href="pet/bow.webp" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}"/></g>`; }
       return o;
     }
     function renderCat(){
       const k = poseImg(), m = PM[k];
-      const cls = cat.pose === 'crouch' ? 'wiggle' : cat.pose === 'walk' ? 'walkbob' : cat.pose === 'loaf' ? 'breath' : (cat.pose === 'eat' && cat.mouth) ? 'chew' : '';
+      const cls = cat.pose === 'crouch' ? 'wiggle' : cat.pose === 'wet' ? 'shakeit' : cat.pose === 'walk' ? 'walkbob' : cat.pose === 'loaf' ? 'breath' : (cat.pose === 'eat' && cat.mouth) ? 'chew' : '';
       gCat.innerHTML = `<g id="catpos"><ellipse cx="0" cy="2" rx="${m.w*.4}" ry="12" fill="url(#catShadow)"/><g id="catflip" class="${cls}">
         <image href="pet/${k}.webp" x="${-m.w/2}" y="${-m.h}" width="${m.w}" height="${m.h}"/>${FRONT.includes(k) ? extrasSVG() : ''}</g></g>`;
       // the front rim of the bowl / bed covers her only while her head is in the bowl or she is curled up in bed
@@ -1866,7 +1871,7 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
     }
     function placeCat(){
       const s = sc(), jy = jump ? jump.y : 0;
-      const flip = cat.pose === 'sit' ? 1 : cat.dir;   // side poses face right in the pictures
+      const flip = (cat.pose === 'sit' || cat.pose === 'belly' || cat.pose === 'wet') ? 1 : cat.dir;   // side poses face right in the pictures
       const cp = gCat.firstChild; if (cp) cp.setAttribute('transform', `translate(${cat.x} ${cat.y + jy}) scale(${s*flip} ${s})`);
       gNeed.setAttribute('transform', `translate(${Math.min(720, cat.x + 70)} ${cat.y - 250*s})`);
       gZzz.setAttribute('transform', `translate(${cat.x + 40} ${cat.y - 130*s})`);
@@ -1890,7 +1895,7 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
         placeCat();
       }
       if (jump){ jump.t += dt; const k = Math.min(1, jump.t / jump.d); jump.y = -Math.sin(k*Math.PI) * jump.h; cat.x = jump.x0 + (jump.x1 - jump.x0)*k; placeCat();
-        if (k >= 1){ const f = jump.then; jump = null; setPose('sit'); placeCat(); f && f(); } }
+        if (k >= 1){ const f = jump.then, land = jump.land; jump = null; setPose(land || 'sit'); placeCat(); f && f(); } }
       if (mode === 'play') yarnStep(dt);
       if (mode === 'idle' && !dark && target === null && !jump && now > nextIdle) idleAct();
       raf = requestAnimationFrame(loop);
@@ -1906,7 +1911,9 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
       else if (r < .55) groom();
       else if (r < .68){ cat.look = {x:0, y:0}; renderCat(); meow(['short','trill','hi'][rnd(3)]); hop(); }
       else if (r < .78) yawn();
-      else if (r < .88) chaseTail();
+      else if (r < .83) chaseTail();
+      else if (r < .9){ setPose('belly'); meow('trill'); later(()=>{ if (cat.pose === 'belly') setPose('sit'); }, 2600); }
+      else if (r < .95){ cat.dir = Math.random() < .5 ? 1 : -1; setPose('stretch'); later(()=>{ if (cat.pose === 'stretch') setPose('sit'); }, 1600); }
       else { cat.look = {x: Math.random()*10-5, y: Math.random()*6-3}; renderCat(); }
     }
     function groom(){ cat.act = 'groom'; setPose('sit'); renderCat(); later(()=>{ if (cat.act === 'groom'){ cat.act = ''; renderCat(); } }, 2200); }
@@ -1949,10 +1956,10 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
       const p = toSvg(e);
       if (mode === 'play'){ if (down){ ball.vx = (p.x - ball.x) * 30; ball.vy = (p.y - ball.y) * 30; moveBall(p); } return; }
       if (!down) return; const d = Math.hypot(p.x-down.x, p.y-down.y); down = p; moved += d;
-      if (mode === 'bath' && onCat(p)){ if (foam.length < 40){ foam.push({x:p.x + (Math.random()*20-10), y:p.y+(Math.random()*20-10), r:10+Math.random()*12}); drawFoam(); }
+      if (mode === 'bath' && onTub(p) && gCat.style.display === 'none'){ if (foam.length < 40){ foam.push({x:p.x + (Math.random()*20-10), y:p.y+(Math.random()*20-10), r:10+Math.random()*12}); drawFoam(); }
         if (foam.length >= 40 && !rinseNext){ rinseNext = true; say('pet_rinse'); drawTools(); } return; }
-      if (mode === 'rinse' && onCat(p)){ foam = foam.filter(f=>Math.hypot(f.x-p.x, f.y-p.y) > 44); burst(e.clientX, e.clientY, ['💧']); drawFoam();
-        if (!foam.length){ mode = 'idle'; rinseNext = false; Q('#ptubB').innerHTML = Q('#ptubF').innerHTML = ''; gain('clean', 1, 6); meow('happy'); hop(); say('pet_clean'); burstAt(room, ['✨','🫧','💖']); drawTools(); } return; }
+      if (mode === 'rinse' && onTub(p)){ foam = foam.filter(f=>Math.hypot(f.x-p.x, f.y-p.y) > 44); burst(e.clientX, e.clientY, ['💧']); drawFoam();
+        if (!foam.length){ mode = 'idle'; endBath(true); drawTools(); nextIdle = performance.now() + 4000; } return; }
       if (mode === 'idle' && cat.pose === 'sit' && onCat(p)){
         if (!cat.content){ cat.content = true; renderCat(); }
         petAmt += d; if (petAmt > 240){ petAmt = 0; purr(); burst(e.clientX, e.clientY, ['💖','💕']); gain('fun', .05, 1); nextIdle = performance.now() + 4000; if (Math.random() < .2) say('pet_purr'); } }
@@ -1967,7 +1974,26 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
       else { cat.look = {x:(wasDown.x - cat.x)/25, y:(wasDown.y - 230)/25}; renderCat(); }
     };
     let rinseNext = false;
-    function drawFoam(){ gFoam.innerHTML = foam.map(f=>`<circle cx="${f.x}" cy="${f.y}" r="${f.r}" fill="url(#foamG)" opacity=".96"/><circle cx="${f.x+f.r*.55}" cy="${f.y+f.r*.3}" r="${f.r*.55}" fill="url(#foamG)" opacity=".9"/><circle cx="${f.x-f.r*.3}" cy="${f.y-f.r*.35}" r="${f.r*.22}" fill="#fff"/>`).join(''); }
+    const TUB = () => { const w = 340*sc(); return {w, h: w*PM.tub.h/PM.tub.w, x: MID - w/2, y: 394 - w*PM.tub.h/PM.tub.w}; };
+    const onTub = p => { const t = TUB(); return p.x > t.x + 20 && p.x < t.x + t.w - 20 && p.y > t.y && p.y < t.y + t.h; };
+    function showTub(withCat){
+      const t = TUB(), g = Q('#ptub'); g.setAttribute('display', 'inline');
+      [Q('#ptubI'), Q('#ptubF')].forEach(im => { im.setAttribute('x', t.x); im.setAttribute('y', t.y); im.setAttribute('width', t.w); im.setAttribute('height', t.h); });
+      Q('#ptubI').setAttribute('href', withCat ? 'pet/tub_cat.webp' : 'pet/tub.webp');
+      Q('#ptubF').setAttribute('display', withCat ? 'inline' : 'none');
+      gCat.style.display = withCat ? 'none' : '';
+    }
+    function endBath(clean){
+      foam = []; drawFoam(); rinseNext = false; Q('#ptub').setAttribute('display', 'none'); gCat.style.display = ''; target = null; jump = null;
+      cat.x = MID; cat.y = GROUND;
+      if (clean){ cat.pose = ''; setPose('wet'); burstAt(room, ['💧','💦','💧']);   // out of the water, all wet: shake shake!
+        later(()=>{ setPose('sit'); gain('clean', 1, 6); meow('happy'); hop(); say('pet_clean'); burstAt(room, ['✨','🫧','💖']); }, 1500); }
+      else setPose('sit');
+    }
+    function drawFoam(){
+      Q('#pfoamM').innerHTML = foam.map(f=>`<circle cx="${f.x}" cy="${f.y}" r="${f.r*2.4}" fill="url(#softW)"/>`).join('');
+      gFoam.innerHTML = foam.filter((f, i) => i % 4 === 0).map(f=>`<circle cx="${f.x+f.r}" cy="${f.y-f.r*1.2}" r="${f.r*.45}" fill="url(#foamG)" opacity=".8"/><circle cx="${f.x+f.r*.8}" cy="${f.y-f.r*1.4}" r="${f.r*.12}" fill="#fff"/>`).join('');
+    }
 
     // ----- yarn: the kitten really chases it and pounces -----
     const ball = {x:260, y:350, vx:0, vy:0, held:false, rot:0};
@@ -2000,8 +2026,8 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
       if (near && ball.y > 210 && performance.now() - lastPounce > 1100){
         lastPounce = performance.now(); target = null; cat.dir = dx > 0 ? 1 : -1; crouching = true; setPose('crouch');   // eyes on the ball, bottom wiggles...
         later(() => { crouching = false; if (mode !== 'play') { setPose('sit'); return; } const dx2 = ball.x - cat.x; cat.dir = dx2 > 0 ? 1 : -1; setPose('pounce');   // ...then the leap
-        jump = {t:0, d:.42, h: Math.max(40, 380 - ball.y + 40), x0:cat.x, x1: Math.max(110, Math.min(690, ball.x - cat.dir*20)), y:0,
-          then: () => { meow(['short','trill','happy'][rnd(3)]); burstAt(room, ['🧶','✨']); if (!ball.held){ ball.vx = cat.dir*(350+Math.random()*300); ball.vy = -300; }
+        jump = {t:0, d:.42, land:'play', h: Math.max(40, 380 - ball.y + 40), x0:cat.x, x1: Math.max(110, Math.min(690, ball.x - cat.dir*20)), y:0,
+          then: () => { later(()=>{ if (mode === 'play' && cat.pose === 'play') setPose('bat'); }, 300); later(()=>{ if (mode === 'play' && cat.pose === 'bat') setPose('sit'); }, 750); meow(['short','trill','happy'][rnd(3)]); burstAt(room, ['🧶','✨']); if (!ball.held){ ball.vx = cat.dir*(350+Math.random()*300); ball.vy = -300; }
             gain('fun', .1, 2); if (P.fun >= 1 && mode === 'play') later(()=>{ if (mode !== 'play') return; mode = 'idle'; drawYarn(); say('pet_happy'); drawTools(); drawNeed(); }, 900); } }; }, 420);
       } else if (!near && target === null && !jump){ goTo(ball.x - Math.sign(dx)*60, null, true); }
       else if (target !== null && Math.abs(target - (ball.x - Math.sign(dx)*60)) > 60){ target = Math.max(110, Math.min(690, ball.x - Math.sign(dx)*60)); cat.dir = target > cat.x ? 1 : -1; }
@@ -2028,18 +2054,11 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
       });
       if (!Object.values(pantry).some(n=>n>0)){ const hint = el('span','pethint','🧁🍕🥕 → 🐱'); hint.onclick = () => say('pet_pantry'); shelf.appendChild(hint); }
     }
-    const KIB = Array.from({length:46}, (_, i) => { const a = i*2.39996, r = Math.sqrt((i+.5)/46); return {x: BOWL + Math.cos(a)*r*50, y: 326 + Math.sin(a)*r*17, r: 4.2 + (i*7%3)*.7, t: (i*53)%180}; })
-      .sort((a, b) => a.y - b.y);
     function drawFood(e, amt){
       const g = Q('#pfood'); if (!e || amt <= 0){ g.innerHTML = ''; return; }
-      let o = '';
-      if (e === '🥛'){ const cy = 322 + (1-amt)*12, rx = 54 - (1-amt)*8;
-        o = `<ellipse cx="${BOWL}" cy="${cy}" rx="${rx}" ry="${21 - (1-amt)*4}" fill="url(#milkG)"/><ellipse cx="${BOWL-16}" cy="${cy-6}" rx="16" ry="4" fill="#fff" opacity=".8"/>`; }
-      else if (e === '🐟'){ const n = Math.ceil(KIB.length*amt);
-        o = KIB.slice(KIB.length - n).map((k, i) => i % 3 ? `<ellipse cx="${k.x}" cy="${k.y - amt*6}" rx="${k.r}" ry="${k.r*.7}" transform="rotate(${k.t} ${k.x} ${k.y - amt*6})" fill="url(#kibG)"/>`
-          : `<ellipse cx="${k.x}" cy="${k.y - amt*6}" rx="${k.r*1.6}" ry="${k.r}" transform="rotate(${k.t} ${k.x} ${k.y - amt*6})" fill="url(#fishG)"/>`).join(''); }
-      else o = `<text x="${BOWL}" y="${346 + (1-amt)*14}" font-size="${28 + amt*10}" text-anchor="middle">${e}</text>`;
-      g.innerHTML = `<g clip-path="url(#bowlIn)">${o}</g>`;
+      const img = {'🥛':'bowl_milk', '🐟':'bowl_fish'}[e];
+      g.innerHTML = img ? `<image href="pet/${img}.webp" x="${BOWL-62}" y="${392-100}" width="124" height="100" opacity="${Math.pow(amt, .6).toFixed(2)}"/>`
+        : `<g clip-path="url(#bowlIn)"><text x="${BOWL}" y="${346 + (1-amt)*14}" font-size="${28 + amt*10}" text-anchor="middle">${e}</text></g>`;
     }
     function feed(e, fromPantry){
       if (mode !== 'idle' || dark) return;
@@ -2057,25 +2076,31 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
     function drawTools(){
       tools.innerHTML = '';
       const mk = (ic, label, on, fn) => { const b = el('button','ingr'+(on?' on':''), ic); b.setAttribute('aria-label', label); b.onclick = fn; tools.appendChild(b); };
-      mk('🛁', 'Լողանալ', mode === 'bath' || mode === 'rinse', () => { if (dark || mode === 'eat') return;
-        if (mode === 'bath' || mode === 'rinse'){ mode = 'idle'; foam = []; drawFoam(); rinseNext = false; Q('#ptubB').innerHTML = Q('#ptubF').innerHTML = ''; }
-        else { mode = 'bath'; foam = []; drawFoam(); drawYarn();
-          Q('#ptubB').innerHTML = `<path d="M240 300 Q240 384 400 384 Q560 384 560 300 Z" fill="#e3f2fd" stroke="#90caf9" stroke-width="6"/><rect x="230" y="290" width="340" height="20" rx="10" fill="#bbdefb"/>`;
-          Q('#ptubF').innerHTML = `<path d="M250 318 Q400 346 550 318 L548 330 Q400 392 252 330 Z" fill="#e3f2fd" stroke="#90caf9" stroke-width="5"/>`;
-          goTo(MID, () => { meow('ask'); say('pet_soap'); }); }
+      mk('🛁', 'Լողանալ', mode === 'bath' || mode === 'rinse', () => { if (dark || mode === 'eat' || mode === 'sleep') return;
+        if (mode === 'bath' || mode === 'rinse'){ mode = 'idle'; endBath(false); }
+        else { mode = 'bath'; foam = []; drawFoam(); drawYarn(); showTub(false);
+          const t = TUB(), side = cat.x < MID ? -1 : 1;
+          goTo(MID + side*(t.w/2 + 50), () => { if (mode !== 'bath') return; cat.dir = -side; setPose('crouch');   // a look... and in she hops
+            later(()=>{ if (mode !== 'bath') return; setPose('pounce'); jump = {t:0, d:.45, h:70, x0:cat.x, x1:MID, y:0, land:'sit', then: () => { if (mode !== 'bath') return; showTub(true); meow('ask'); say('pet_soap'); }}; }, 450); }); }
         drawTools(); drawNeed(); });
       if (rinseNext) mk('🚿', 'Ցնցուղ', mode === 'rinse', () => { mode = 'rinse'; drawTools(); });
       mk(dark ? '☀️' : '💡', 'Լույս', dark, () => {
         if (!dark){ if (mode !== 'idle') return; mode = 'sleep'; drawNeed(); say('pet_night');
-          goTo(BED, () => { yawn(); later(()=>{ if (mode !== 'sleep') return; dark = true; setPose('loaf'); cat.y = GROUND - 18; placeCat(); Q('#pnight').setAttribute('opacity', '.62'); Q('#psun').setAttribute('opacity', '0');
+          goTo(BED - 150, () => { yawn(); later(()=>{ if (mode !== 'sleep') return; cat.dir = 1; setPose('pounce');
+            jump = {t:0, d:.45, h:60, x0:cat.x, x1:BED, y:0, land:'sit', then: () => { if (mode !== 'sleep') return;
+            dark = true; gCat.style.display = 'none'; Q('#pbed').setAttribute('href', 'pet/bed_sleep.webp'); cat.y = GROUND - 18; placeCat(); Q('#pnight').setAttribute('opacity', '.62'); Q('#psun').setAttribute('opacity', '0');
             gZzz.innerHTML = '<text font-size="44" class="zzz">💤</text>'; drawTools();
-            later(()=>{ if (dark){ gain('sleep', 1, 4); } }, 6000); }, 1000); });
+            later(()=>{ if (dark){ gain('sleep', 1, 4); } }, 6000); } }; }, 1000); });
           drawTools(); }
-        else { dark = false; mode = 'idle'; Q('#pnight').setAttribute('opacity', '0'); Q('#psun').setAttribute('opacity', '1'); gZzz.innerHTML = '';
-          cat.y = GROUND; setPose('sit'); yawn(); say('pet_morning'); later(()=>{ meow('hi'); hop(); }, 1200); nextIdle = performance.now() + 4000; drawTools(); drawNeed(); } });
+        else { if (mode !== 'sleep') return; dark = false; Q('#pnight').setAttribute('opacity', '0'); Q('#psun').setAttribute('opacity', '1'); gZzz.innerHTML = '';
+          Q('#pbed').setAttribute('href', 'pet/bed_wake.webp'); say('pet_morning'); meow('sleepy');   // she lifts her head, sleepy...
+          later(()=>{ Q('#pbed').setAttribute('href', 'pet/bed.webp'); gCat.style.display = ''; cat.x = BED; cat.y = GROUND; cat.dir = -1; setPose('pounce');   // ...hops out...
+            jump = {t:0, d:.45, h:50, x0:BED, x1:BED - 170, y:0, land:'stretch', then: () => {   // ...and has a big stretch
+              later(()=>{ mode = 'idle'; setPose('sit'); meow('hi'); hop(); nextIdle = performance.now() + 4000; drawTools(); drawNeed(); }, 1500); }}; }, 1600);
+          drawTools(); } });
       mk('🧶', 'Կծիկ', mode === 'play', () => { if (dark || mode === 'eat' || mode === 'sleep') return;
         if (mode === 'play'){ mode = 'idle'; drawYarn(); }
-        else { if (mode === 'bath' || mode === 'rinse'){ foam = []; drawFoam(); rinseNext = false; Q('#ptubB').innerHTML = Q('#ptubF').innerHTML = ''; }
+        else { if (mode === 'bath' || mode === 'rinse') endBath(false);
           mode = 'play'; ball.x = cat.x > 400 ? 180 : 620; ball.y = 360; ball.vx = ball.vy = 0; drawYarn(); say('pet_play'); }
         drawTools(); drawNeed(); });
     }
