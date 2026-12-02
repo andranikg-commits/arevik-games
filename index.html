@@ -473,6 +473,9 @@ body[data-sec="kitchen"] .cloud,body[data-sec="create"] .cloud{display:none}
 @keyframes catbob{to{transform:translateY(-5px)}}
 .petroom .tailw{transform-box:fill-box;transform-origin:100% 100%;animation:tailw 1.2s ease-in-out infinite alternate}
 @keyframes tailw{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+.petroom .walkbob{animation:walkbob .4s ease-in-out infinite}
+@keyframes walkbob{50%{transform:translateY(-3px)}}
+.petroom .chew{transform:translateY(3px)}
 .petroom .breath{transform-box:fill-box;transform-origin:50% 100%;animation:breath 2.4s ease-in-out infinite alternate}
 @keyframes breath{to{transform:scale(1.03,1.06)}}
 .petroom .lick{transform-box:fill-box;transform-origin:50% 100%;animation:lick .45s ease-in-out infinite alternate}
@@ -1796,12 +1799,12 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
       <radialGradient id="yarn" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ff9ad5"/><stop offset="1" stop-color="#e91e63"/></radialGradient>
       <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3ec"/><stop offset="1" stop-color="#f6d3ff"/></linearGradient>
       <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a86c"/><stop offset="1" stop-color="#b9814a"/></linearGradient></defs>
-      <rect width="800" height="300" fill="url(#wall)"/>${[...Array(9)].map((_,i)=>`<circle cx="${40+i*90}" cy="${40+(i%2)*30}" r="6" fill="#fff" opacity=".7"/>`).join('')}
-      <rect y="300" width="800" height="100" fill="url(#floor)"/>${[...Array(8)].map((_,i)=>`<path d="M${i*110} 300 L${i*110-60} 400" stroke="#a8743f" stroke-width="2" opacity=".5"/>`).join('')}
-      <rect x="300" y="50" width="150" height="110" rx="10" fill="#bfe6ff" stroke="#fff" stroke-width="10"/><path d="M375 50 V160 M300 105 H450" stroke="#fff" stroke-width="6"/>
-      <circle id="psun" cx="420" cy="80" r="16" fill="#ffd54f"/>
-      <g transform="translate(610 325)"><ellipse cx="72" cy="38" rx="104" ry="30" fill="#7e57c2"/><ellipse cx="72" cy="28" rx="88" ry="20" fill="#b39ddb"/><ellipse cx="72" cy="24" rx="60" ry="10" fill="#d1c4e9"/></g>
-      <g transform="translate(${BOWL-50} 350)"><ellipse cx="50" cy="20" rx="56" ry="18" fill="#e53935"/><ellipse cx="50" cy="14" rx="44" ry="10" fill="#7a1d14"/><text id="pbowl" x="50" y="16" font-size="26" text-anchor="middle"></text></g>
+      <image href="pet/room.jpg" x="0" y="0" width="800" height="400" preserveAspectRatio="xMidYMid slice"/>
+      <circle id="psun" cx="-50" cy="-50" r="1" opacity="0"/>
+      <image href="pet/bed.webp" x="${BED-105}" y="${398-184}" width="210" height="184"/>
+      <ellipse cx="${BOWL}" cy="386" rx="64" ry="9" fill="url(#catShadow)"/>
+      <image href="pet/bowl.webp" x="${BOWL-62}" y="${392-100}" width="124" height="100"/>
+      <text id="pbowl" x="${BOWL}" y="326" font-size="30" text-anchor="middle"></text>
       <g id="ptubB"></g>
       <g id="pcat"></g>
       <g id="pfoam"></g>
@@ -1814,105 +1817,39 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
     const Q = s => room.querySelector(s);
     const gCat = Q('#pcat'), gFoam = Q('#pfoam'), gYarn = Q('#pyarn'), gNeed = Q('#pneed'), gZzz = Q('#pzzz');
 
-    // ----- the cat, in three poses -----
-    const extras = () => ({
-      collar: P.stage >= 1, bell: P.stage >= 2, bow: P.stage >= 3 });
-    function sitSVG(){   // facing her; drawn with its paws at (200, 366)
-      const ex = Math.max(-5, Math.min(5, cat.look.x)), ey = Math.max(-4, Math.min(4, cat.look.y)), X = extras();
-      const half = cat.content && !cat.shut;
-      const eye = cx => cat.shut ? `<path d="M${cx-16} 166 Q${cx} 178 ${cx+16} 166" stroke="#4a2f1e" stroke-width="4.5" fill="none" stroke-linecap="round"/>`
-        : half ? `<path d="M${cx-18} 168 Q${cx} 156 ${cx+18} 168 Q${cx} 180 ${cx-18} 168Z" fill="url(#iris)"/><path d="M${cx-18} 168 Q${cx} 156 ${cx+18} 168" stroke="#4a2f1e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="${cx+6}" cy="166" r="2.6" fill="#fff"/>`
-        : `<ellipse cx="${cx}" cy="166" rx="21" ry="23" fill="url(#catEyeW)"/>
-           <ellipse cx="${cx+ex}" cy="${168+ey}" rx="16.5" ry="19.5" fill="url(#iris)"/>
-           <ellipse cx="${cx+ex}" cy="${168+ey}" rx="7" ry="13" fill="#1a1020"/>
-           <ellipse cx="${cx}" cy="146" rx="22" ry="9" fill="url(#catLid)"/>
-           <ellipse cx="${cx+ex+6}" cy="${158+ey}" rx="6" ry="5.5" fill="#fff"/><circle cx="${cx+ex-6}" cy="${178+ey}" r="3" fill="#fff" opacity=".85"/><circle cx="${cx+ex+9}" cy="${172+ey}" r="1.5" fill="#fff" opacity=".9"/>
-           <path d="M${cx-20} 158 Q${cx} 136 ${cx+20} 158" stroke="#4a2f1e" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>`;
-      const groom = cat.act === 'groom';
-      const HEAD = 'M112 186 Q106 106 200 92 Q294 106 288 186 L306 196 L290 204 L302 216 L282 220 Q252 252 200 252 Q148 252 118 220 L98 216 L110 204 L94 196 Z';
-      const BODY = 'M118 362 Q106 252 200 228 Q294 252 282 362 Z';
-      const paw = (x, toes) => `<ellipse cx="${x}" cy="354" rx="27" ry="16" fill="url(#fur)"/><ellipse cx="${x}" cy="354" rx="27" ry="16" fill="url(#furSh)"/><ellipse cx="${x-7}" cy="347" rx="9" ry="4" fill="#fff" opacity=".3"/>${toes ? `<path d="M${x-8} 362 v-6 M${x} 363 v-7 M${x+8} 362 v-6" stroke="#b8621e" stroke-width="2" stroke-linecap="round" opacity=".45"/>` : ''}`;
-      return `<g transform="translate(-200 -366)">
-        <ellipse cx="200" cy="368" rx="118" ry="16" fill="url(#catShadow)"/>
-        <path class="tail" d="M270 330 Q352 322 342 250 Q336 212 310 220" stroke="url(#fur)" stroke-width="28" fill="none" stroke-linecap="round"/>
-        <path d="M296 236 Q310 226 322 236" stroke="#d9772a" stroke-width="6" fill="none" stroke-linecap="round" opacity=".45"/>
-        <path d="${BODY}" fill="url(#fur)"/><path d="${BODY}" fill="url(#furSh)"/>
-        <path d="M134 290 Q146 280 156 292 M244 292 Q254 280 266 290 M128 318 Q140 310 150 320 M250 320 Q260 310 272 318" stroke="#d9772a" stroke-width="6" fill="none" stroke-linecap="round" opacity=".4"/>
-        <path d="M158 362 Q152 304 168 280 L178 292 L186 274 L194 290 L200 270 L206 290 L214 274 L222 292 L232 280 Q248 304 242 362 Z" fill="url(#chest)"/>
-        ${paw(156, true)}${groom ? '' : paw(244, true)}
-        <g class="head${groom ? ' groomhead' : ''}">
-          <path d="M116 146 Q104 92 112 58 Q146 70 174 102 Z" fill="url(#fur)"/><path class="ear" d="M284 146 Q296 92 288 58 Q254 70 226 102 Z" fill="url(#fur)"/>
-          <path d="M126 128 Q120 96 124 76 Q146 88 160 106 Z" fill="url(#earIn)"/><path d="M274 128 Q280 96 276 76 Q254 88 240 106 Z" fill="url(#earIn)"/>
-          <path d="M128 110 l-8 -10 M134 104 l-6 -12 M272 110 l8 -10 M266 104 l6 -12" stroke="#fff8ee" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
-          <path d="${HEAD}" fill="url(#fur)"/><path d="${HEAD}" fill="url(#furSh)"/>
-          <path d="M184 100 Q200 122 216 100 M166 106 Q176 120 174 132 M234 106 Q224 120 226 132" stroke="#d9772a" stroke-width="7" fill="none" stroke-linecap="round" opacity=".5"/>
-          <ellipse cx="150" cy="122" rx="26" ry="12" fill="#fff" opacity=".18" transform="rotate(-20 150 122)"/>
-          <ellipse cx="184" cy="214" rx="22" ry="17" fill="url(#chest)"/><ellipse cx="216" cy="214" rx="22" ry="17" fill="url(#chest)"/><ellipse cx="200" cy="230" rx="14" ry="10" fill="url(#chest)"/>
-          ${eye(158)}${eye(242)}
-          <path d="M190 196 Q200 192 210 196 Q206 205 200 207 Q194 205 190 196 Z" fill="url(#nose)"/><ellipse cx="197" cy="197" rx="3" ry="1.6" fill="#fff" opacity=".7"/>
-          ${cat.mouth ? `<path d="M186 214 Q200 210 214 214 Q212 236 200 238 Q188 236 186 214 Z" fill="#7a2235"/><ellipse cx="200" cy="230" rx="8" ry="5" fill="#ff8fa6"/>` : `<path d="M200 207 Q200 214 191 216 Q186 216 184 212 M200 207 Q200 214 209 216 Q214 216 216 212" stroke="#4a2f1e" stroke-width="2.6" fill="none" stroke-linecap="round"/>`}
-          <path d="M160 210 Q128 202 100 198 M160 218 Q128 218 98 222 M240 210 Q272 202 300 198 M240 218 Q272 218 302 222" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85" fill="none"/>
-          <ellipse cx="140" cy="200" rx="15" ry="9" fill="#ff8fa6" opacity=".45"/><ellipse cx="260" cy="200" rx="15" ry="9" fill="#ff8fa6" opacity=".45"/>
-          ${X.bow ? `<path d="M262 86 Q238 64 238 90 Q238 112 262 88 Q286 112 286 90 Q286 64 262 86 Z" fill="url(#bowG)"/><circle cx="262" cy="87" r="8" fill="#ff7ab8"/><circle cx="259" cy="84" r="2.5" fill="#fff" opacity=".7"/>` : ''}
-        </g>
-        ${groom ? `<g class="lick"><ellipse cx="226" cy="236" rx="24" ry="17" fill="url(#fur)"/><ellipse cx="226" cy="236" rx="24" ry="17" fill="url(#furSh)"/><ellipse cx="226" cy="240" rx="10" ry="6" fill="#ffb3c1"/></g>` : ''}
-        ${X.collar ? `<path d="M140 250 Q200 274 260 250" stroke="#e53935" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M146 249 Q200 270 254 249" stroke="#ff8a80" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>` : ''}
-        ${X.bell ? `<circle cx="200" cy="272" r="12" fill="url(#bell)"/><circle cx="196" cy="267" r="3.5" fill="#fff" opacity=".8"/><path d="M195 276 h10" stroke="#8a6a00" stroke-width="2" stroke-linecap="round"/>` : ''}
-      </g>`;
+    // ----- the cat: a real kitten, one photo-real picture per pose (pet/*.webp), swapped as it acts -----
+    const PM = {"sit":{"w":224,"h":290},"blink":{"w":224,"h":290},"meow":{"w":224,"h":290},"groom":{"w":230,"h":292},"walk1":{"w":286,"h":229},"walk2":{"w":273,"h":259},"sleep":{"w":235,"h":172},"eat":{"w":330,"h":132},"play":{"w":277,"h":284},"bowl":{"w":140,"h":113},"bed":{"w":230,"h":201},"yarn":{"w":60,"h":48}};
+    const FRONT = ['sit','blink','meow','groom'];
+    let frame = 0, frameT = 0;
+    const petImgs = Object.keys(PM).map(k => { const i = new Image(); i.src = 'pet/' + k + '.webp'; return i; });   // decoded up front: swaps never flicker
+    function poseImg(){
+      if (cat.pose === 'loaf') return 'sleep';
+      if (cat.pose === 'eat') return 'eat';
+      if (cat.pose === 'pounce') return 'play';
+      if (cat.pose === 'walk') return frame ? 'walk2' : 'walk1';
+      if (cat.act === 'groom') return 'groom';
+      if (cat.mouth) return 'meow';
+      if (cat.shut || cat.content) return 'blink';
+      return 'sit';
     }
-    function walkSVG(){  // side view, facing right, paws on y = 0
-      const X = extras();
-      const leg = (x, cls, front) => `<g class="leg ${cls}"><rect x="${x-10}" y="-62" width="20" height="58" rx="10" fill="url(#furS)"/><ellipse cx="${x + (front?4:2)}" cy="-5" rx="14" ry="8" fill="#ffe2c2"/></g>`;
-      return `<g>
-        <ellipse cx="0" cy="0" rx="100" ry="12" fill="#000" opacity=".15"/>
-        ${leg(-52,'b',0)}${leg(40,'a',1)}
-        <g class="bodyb">
-          <path class="tailw" d="M-78 -86 Q-130 -96 -128 -150 Q-127 -172 -110 -170" stroke="url(#furS)" stroke-width="20" fill="none" stroke-linecap="round"/>
-          <ellipse cx="-4" cy="-84" rx="88" ry="42" fill="url(#furS)"/><ellipse cx="-4" cy="-84" rx="88" ry="42" fill="url(#furSh)"/><ellipse cx="-20" cy="-110" rx="40" ry="9" fill="#fff" opacity=".2"/>
-          <path d="M-56 -118 Q-48 -96 -58 -74 M-26 -124 Q-18 -100 -28 -76 M4 -126 Q12 -102 2 -78" stroke="#d9772a" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>
-          <ellipse cx="6" cy="-58" rx="58" ry="14" fill="url(#chest)" opacity=".9"/>
-          <g transform="translate(78 -128)">
-            <path d="M-34 -22 L-40 -74 L-6 -42 Z" fill="url(#fur)" /><path d="M14 -30 L26 -78 L42 -30 Z" fill="url(#fur)" />
-            <path d="M-30 -30 L-34 -62 L-14 -42 Z M20 -34 L27 -64 L35 -36 Z" fill="url(#earIn)"/>
-            <ellipse cx="0" cy="0" rx="52" ry="46" fill="url(#fur)"/><ellipse cx="0" cy="0" rx="52" ry="46" fill="url(#furSh)"/>
-            <ellipse cx="20" cy="18" rx="30" ry="20" fill="url(#chest)"/>
-            ${cat.shut ? `<path d="M-14 -4 Q-6 4 2 -4 M18 -4 Q26 4 34 -4" stroke="#3a2a1e" stroke-width="4" fill="none" stroke-linecap="round"/>`
-              : [-6, 26].map(x=>`<ellipse cx="${x}" cy="-4" rx="12" ry="15" fill="url(#catEyeW)"/><ellipse cx="${x+3}" cy="-2" rx="9.5" ry="12" fill="url(#iris)"/><ellipse cx="${x+4}" cy="-2" rx="4" ry="8" fill="#1a1020"/><circle cx="${x+7}" cy="-8" r="3.4" fill="#fff"/><circle cx="${x}" cy="4" r="1.8" fill="#fff" opacity=".85"/><path d="M${x-11} -12 Q${x} -21 ${x+11} -13" stroke="#4a2f1e" stroke-width="2" fill="none" stroke-linecap="round" opacity=".4"/>`).join('')}
-            <path d="M40 10 Q46 14 40 18 Q36 14 40 10Z" fill="url(#nose)"/>
-            <path d="M40 18 Q40 26 32 27" stroke="#3a2a1e" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M34 20 L76 12 M34 26 L76 28" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
-            ${X.bow ? `<path d="M-30 -48 L-46 -62 L-44 -34 Z M-30 -48 L-14 -62 L-16 -34 Z" fill="#ff5d8f" stroke="#c2335b" stroke-width="3"/><circle cx="-30" cy="-48" r="6" fill="#ff7ab8" stroke="#c2335b" stroke-width="2"/>` : ''}
-          </g>
-          ${X.collar ? `<path d="M50 -112 Q60 -84 74 -78" stroke="#e53935" stroke-width="11" fill="none" stroke-linecap="round"/>` : ''}
-          ${X.bell ? `<circle cx="72" cy="-72" r="9" fill="url(#bell)" stroke="#b8860b" stroke-width="2"/>` : ''}
-        </g>
-        ${leg(-34,'a',0)}${leg(58,'b',1)}
-      </g>`;
-    }
-    function loafSVG(){  // curled up asleep in the bed
-      return `<g class="breath">
-        <ellipse cx="0" cy="-2" rx="96" ry="12" fill="#000" opacity=".12"/>
-        <ellipse cx="-6" cy="-42" rx="84" ry="44" fill="url(#furS)"/><ellipse cx="-6" cy="-42" rx="84" ry="44" fill="url(#furSh)"/><ellipse cx="-24" cy="-72" rx="38" ry="9" fill="#fff" opacity=".2"/>
-        <path d="M-60 -72 Q-50 -50 -60 -28 M-30 -82 Q-20 -58 -30 -34" stroke="#d9772a" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>
-        <path d="M-84 -18 Q-60 4 10 -6 Q50 -12 60 -26" stroke="url(#furS)" stroke-width="20" fill="none" stroke-linecap="round"/>
-        <g transform="translate(48 -44)">
-          <path d="M-30 -20 L-34 -62 L-4 -36 Z M14 -28 L26 -66 L38 -26 Z" fill="url(#fur)" />
-          <ellipse cx="0" cy="0" rx="46" ry="38" fill="url(#fur)"/><ellipse cx="0" cy="0" rx="46" ry="38" fill="url(#furSh)"/>
-          <ellipse cx="6" cy="16" rx="26" ry="16" fill="url(#chest)"/>
-          <path d="M-20 0 Q-12 7 -4 0 M12 0 Q20 7 28 0" stroke="#3a2a1e" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <path d="M4 10 Q8 13 12 10" stroke="#ff7a93" stroke-width="4" fill="none" stroke-linecap="round"/>
-        </g>
-      </g>`;
+    const extras = () => ({ collar: P.stage >= 1, bell: P.stage >= 2, bow: P.stage >= 3 });
+    function extrasSVG(){   // collar, bell and bow sit on the front-facing kitten only
+      const X = extras(); let o = '';
+      if (X.collar) o += `<path d="M-52 -150 Q0 -128 52 -150" stroke="#d93a4a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-48 -152 Q0 -132 48 -152" stroke="#ff8a95" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>`;
+      if (X.bell) o += `<circle cx="0" cy="-130" r="10" fill="url(#bell)"/><circle cx="-3" cy="-134" r="3" fill="#fff" opacity=".85"/><path d="M-4 -126 h8" stroke="#8a6a00" stroke-width="2" stroke-linecap="round"/>`;
+      if (X.bow) o += `<g transform="translate(58 -262) rotate(18)"><path d="M0 0 Q-24 -20 -24 4 Q-24 24 0 2 Q24 24 24 4 Q24 -20 0 0 Z" fill="url(#bowG)"/><circle r="7" fill="#ff7ab8"/><circle cx="-2" cy="-2" r="2.2" fill="#fff" opacity=".7"/></g>`;
+      return o;
     }
     function renderCat(){
-      const body = cat.pose === 'sit' ? sitSVG() : cat.pose === 'loaf' ? loafSVG() : walkSVG();
-      const cls = cat.pose === 'walk' ? (speed > 200 ? 'walking running' : 'walking') : '';
-      gCat.innerHTML = `<g id="catpos"><g class="${cls}" id="catflip">${body}</g></g>`;
+      const k = poseImg(), m = PM[k];
+      const cls = cat.pose === 'walk' ? 'walkbob' : cat.pose === 'loaf' ? 'breath' : (cat.pose === 'eat' && cat.mouth) ? 'chew' : '';
+      gCat.innerHTML = `<g id="catpos"><ellipse cx="0" cy="2" rx="${m.w*.4}" ry="12" fill="url(#catShadow)"/><g id="catflip" class="${cls}">
+        <image href="pet/${k}.webp" x="${-m.w/2}" y="${-m.h}" width="${m.w}" height="${m.h}"/>${FRONT.includes(k) ? extrasSVG() : ''}</g></g>`;
       placeCat();
     }
     function placeCat(){
       const s = sc(), jy = jump ? jump.y : 0;
-      const flip = cat.pose === 'sit' ? 1 : cat.dir;
+      const flip = cat.pose === 'sit' ? 1 : cat.dir;   // side poses face right in the pictures
       const cp = gCat.firstChild; if (cp) cp.setAttribute('transform', `translate(${cat.x} ${cat.y + jy}) scale(${s*flip} ${s})`);
       gNeed.setAttribute('transform', `translate(${Math.min(720, cat.x + 70)} ${cat.y - 250*s})`);
       gZzz.setAttribute('transform', `translate(${cat.x + 40} ${cat.y - 130*s})`);
@@ -1921,7 +1858,7 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
 
     // ----- movement: walk to a spot, then do something -----
     function goTo(x, then, fast){
-      target = Math.max(110, Math.min(690, x)); onArrive = then || null; speed = fast ? 330 : 150;
+      jump = null; target = Math.max(110, Math.min(690, x)); onArrive = then || null; speed = fast ? 330 : 150;
       if (Math.abs(target - cat.x) < 6){ const f = onArrive; target = null; onArrive = null; f && f(); return; }
       cat.dir = target > cat.x ? 1 : -1; cat.act = ''; cat.pose = ''; setPose('walk');
     }
@@ -1931,7 +1868,8 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
       if (target !== null){
         const step = speed * dt, d = target - cat.x;
         if (Math.abs(d) <= step){ cat.x = target; target = null; const f = onArrive; onArrive = null; setPose('sit'); f && f(); }
-        else { cat.x += Math.sign(d) * step; if (Math.sign(d) !== cat.dir){ cat.dir = Math.sign(d); } }
+        else { cat.x += Math.sign(d) * step; if (Math.sign(d) !== cat.dir){ cat.dir = Math.sign(d); }
+          frameT += dt; if (frameT > (speed > 200 ? .12 : .2)){ frameT = 0; frame = 1 - frame; renderCat(); } }
         placeCat();
       }
       if (jump){ jump.t += dt; const k = Math.min(1, jump.t / jump.d); jump.y = -Math.sin(k*Math.PI) * jump.h; cat.x = jump.x0 + (jump.x1 - jump.x0)*k; placeCat();
@@ -2017,7 +1955,7 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
     // ----- yarn: the kitten really chases it and pounces -----
     const ball = {x:260, y:350, vx:0, vy:0, held:false};
     function moveBall(p){ ball.x = Math.max(30, Math.min(770, p.x)); ball.y = Math.max(40, Math.min(375, p.y)); drawYarn(); }
-    function drawYarn(){ gYarn.innerHTML = mode === 'play' ? `<g transform="translate(${ball.x} ${ball.y}) rotate(${ball.x*2})"><circle r="24" fill="url(#yarn)"/><path d="M-17 -8 Q0 9 17 -10 M-20 5 Q0 20 19 3 M-7 -22 Q7 0 -5 22" stroke="#c2185b" stroke-width="3" fill="none"/></g><path d="M${ball.x-10} ${ball.y+20} Q${ball.x-60} ${ball.y+30} ${ball.x-90} ${ball.y+24}" stroke="#e91e63" stroke-width="3" fill="none"/>` : ''; }
+    function drawYarn(){ gYarn.innerHTML = mode === 'play' ? `<path d="M${ball.x-10} ${ball.y+18} Q${ball.x-60} ${ball.y+30} ${ball.x-90} ${ball.y+24}" stroke="#f48fb1" stroke-width="2.5" fill="none"/><g transform="translate(${ball.x} ${ball.y}) rotate(${ball.x*2})"><image href="pet/yarn.webp" x="-28" y="-26" width="56" height="52"/></g>` : ''; }
     let lastPounce = 0;
     function yarnStep(dt){
       if (!ball.held){ // it rolls and settles on the floor
@@ -2030,7 +1968,7 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
       const dx = ball.x - cat.x, near = Math.abs(dx) < 150;
       if (cat.pose === 'sit' || cat.pose === 'walk'){ cat.look = {x: dx/25, y: (ball.y - 230)/25}; }
       if (near && ball.y > 210 && performance.now() - lastPounce > 1100){
-        lastPounce = performance.now(); target = null; cat.dir = dx > 0 ? 1 : -1; setPose('walk');
+        lastPounce = performance.now(); target = null; cat.dir = dx > 0 ? 1 : -1; setPose('pounce');
         jump = {t:0, d:.42, h: Math.max(40, 380 - ball.y + 40), x0:cat.x, x1: Math.max(110, Math.min(690, ball.x - cat.dir*20)), y:0,
           then: () => { meow(['short','trill','happy'][rnd(3)]); burstAt(room, ['🧶','✨']); if (!ball.held){ ball.vx = cat.dir*(350+Math.random()*300); ball.vy = -300; }
             gain('fun', .1, 2); if (P.fun >= 1 && mode === 'play') later(()=>{ if (mode !== 'play') return; mode = 'idle'; drawYarn(); say('pet_happy'); drawTools(); drawNeed(); }, 900); } };
@@ -2065,9 +2003,9 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
       if (fromPantry){ const f = store.get('pet_food', {}); f[e] = Math.max(0, (f[e]||0) - 1); store.set('pet_food', f); }
       mode = 'eat'; Q('#pbowl').textContent = e; drawNeed(); meow('ask');
       goTo(BOWL + 62, () => {
-        cat.look = {x:-5, y:4}; let n = 0;
+        cat.look = {x:-5, y:4}; let n = 0; cat.dir = -1; setPose('eat');
         const tick = () => { cat.mouth = !cat.mouth; if (cat.mouth) chomp(); renderCat(); if (++n < 8) later(tick, 230);
-          else { cat.mouth = false; Q('#pbowl').textContent = ''; mode = 'idle'; groom(); gain('food', fromPantry ? .5 : .3, fromPantry ? 5 : 2); drawShelf();
+          else { cat.mouth = false; Q('#pbowl').textContent = ''; mode = 'idle'; cat.pose = 'sit'; groom(); gain('food', fromPantry ? .5 : .3, fromPantry ? 5 : 2); drawShelf();
             later(()=>{ meow('happy'); burstAt(room, [e, '💖']); if (Math.random() < .5) say('pet_yum'); }, 400); nextIdle = performance.now() + 3000; } };
         tick();
       });
@@ -2085,7 +2023,7 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
       if (rinseNext) mk('🚿', 'Ցնցուղ', mode === 'rinse', () => { mode = 'rinse'; drawTools(); });
       mk(dark ? '☀️' : '💡', 'Լույս', dark, () => {
         if (!dark){ if (mode !== 'idle') return; mode = 'sleep'; drawNeed(); say('pet_night');
-          goTo(BED, () => { yawn(); later(()=>{ if (mode !== 'sleep') return; dark = true; setPose('loaf'); cat.y = GROUND - 22; placeCat(); Q('#pnight').setAttribute('opacity', '.62'); Q('#psun').setAttribute('opacity', '0');
+          goTo(BED, () => { yawn(); later(()=>{ if (mode !== 'sleep') return; dark = true; setPose('loaf'); cat.y = GROUND - 26; placeCat(); Q('#pnight').setAttribute('opacity', '.62'); Q('#psun').setAttribute('opacity', '0');
             gZzz.innerHTML = '<text font-size="44" class="zzz">💤</text>'; drawTools();
             later(()=>{ if (dark){ gain('sleep', 1, 4); } }, 6000); }, 1000); });
           drawTools(); }
