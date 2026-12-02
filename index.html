@@ -1836,10 +1836,10 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
     const gCat = Q('#pcat'), gFoam = Q('#pfoam'), gYarn = Q('#pyarn'), gNeed = Q('#pneed'), gZzz = Q('#pzzz');
 
     // ----- the cat: a real kitten, one photo-real picture per pose (pet/*.webp), swapped as it acts -----
-    const PM = {"sit":{"w":224,"h":290},"blink":{"w":224,"h":290},"meow":{"w":224,"h":290},"groom":{"w":230,"h":292},"walk1":{"w":286,"h":229},"walk2":{"w":273,"h":259},"sleep":{"w":235,"h":172},"eat":{"w":330,"h":132},"play":{"w":277,"h":284},"bowl":{"w":140,"h":113},"bed":{"w":230,"h":201},"yarn":{"w":60,"h":48},"crouch":{"w":281,"h":289},"leap":{"w":306,"h":258},"bat":{"w":261,"h":291},"belly":{"w":319,"h":294},"stretch":{"w":297,"h":290},"purr":{"w":212,"h":294},"wet":{"w":207,"h":289},"tub":{"w":300,"h":264},"collar":{"w":240,"h":164},"bow":{"w":240,"h":152}};
+    const PM = {"sit":{"w":224,"h":290},"blink":{"w":224,"h":291},"meow":{"w":224,"h":291},"groom":{"w":230,"h":292},"walk1":{"w":286,"h":229},"walk2":{"w":289,"h":233},"sleep":{"w":235,"h":173},"eat":{"w":330,"h":131},"play":{"w":277,"h":285},"bowl":{"w":140,"h":113},"bed":{"w":230,"h":201},"yarn":{"w":60,"h":48},"crouch":{"w":282,"h":290},"leap":{"w":307,"h":258},"bat":{"w":261,"h":292},"belly":{"w":320,"h":294},"stretch":{"w":298,"h":291},"purr":{"w":212,"h":294},"wet":{"w":206,"h":289},"tub":{"w":300,"h":263}};
     const FRONT = ['sit','blink','meow','groom','purr','wet'];
     let frame = 0, frameT = 0;
-    const petImgs = [...Object.keys(PM), 'tub_cat','tub_foam','bed_sleep','bed_wake','bowl_milk','bowl_fish'].map(k => { const i = new Image(); i.src = 'pet/' + k + '.webp'; return i; });   // decoded up front: swaps never flicker
+    const petImgs = [...Object.keys(PM), ...FRONT.flatMap(k => [k+'_c', k+'_cb']), 'tub_cat','tub_foam','bed_sleep','bed_wake','bowl_milk','bowl_fish'].map(k => { const i = new Image(); i.src = 'pet/' + k + '.webp'; return i; });   // decoded up front: swaps never flicker
     function poseImg(){
       if (cat.pose === 'loaf') return 'sleep';
       if (cat.pose === 'eat') return 'eat';
@@ -1853,17 +1853,13 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
       return 'sit';
     }
     const extras = () => ({ collar: P.stage >= 1, bell: P.stage >= 2, bow: P.stage >= 3 });
-    function extrasSVG(){   // a real red collar with a golden bell, and a satin bow, on the front-facing kitten
-      const X = extras(); let o = '';
-      if (X.collar){ const w = 116, h = w*PM.collar.h/PM.collar.w; o += `<image href="pet/collar.webp" x="${-w/2}" y="-178" width="${w}" height="${h}"${X.bell ? '' : ' clip-path="url(#noBell)"'}/>`; }
-      if (X.bow){ const w = 66, h = w*PM.bow.h/PM.bow.w; o += `<g transform="translate(56 -262) rotate(18)"><image href="pet/bow.webp" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}"/></g>`; }
-      return o;
-    }
+    // facing her, the kitten really wears its collar with the golden bell (from stage 1) and a satin bow (from stage 3): photos, not stickers
+    const dressed = k => !FRONT.includes(k) || P.stage < 1 ? '' : P.stage >= 3 ? '_cb' : '_c';
     function renderCat(){
       const k = poseImg(), m = PM[k];
       const cls = cat.pose === 'crouch' ? 'wiggle' : cat.pose === 'wet' ? 'shakeit' : cat.pose === 'walk' ? 'walkbob' : cat.pose === 'loaf' ? 'breath' : (cat.pose === 'eat' && cat.mouth) ? 'chew' : '';
       gCat.innerHTML = `<g id="catpos"><ellipse cx="0" cy="2" rx="${m.w*.4}" ry="12" fill="url(#catShadow)"/><g id="catflip" class="${cls}">
-        <image href="pet/${k}.webp" x="${-m.w/2}" y="${-m.h}" width="${m.w}" height="${m.h}"/>${FRONT.includes(k) ? extrasSVG() : ''}</g></g>`;
+        <image href="pet/${k}${dressed(k)}.webp" x="${-m.w/2}" y="${-m.h}" width="${m.w}" height="${m.h}"/></g></g>`;
       // the front rim of the bowl / bed covers her only while her head is in the bowl or she is curled up in bed
       Q('#pbowlF').setAttribute('display', cat.pose === 'eat' ? 'inline' : 'none');
       Q('#pbedF').setAttribute('display', cat.pose === 'loaf' ? 'inline' : 'none');
