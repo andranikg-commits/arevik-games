@@ -234,6 +234,30 @@ canvas.draw{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(43,35,80,
 .dough{position:relative;width:180px;height:160px;border-radius:50%;box-shadow:inset 0 -10px 0 rgba(0,0,0,.12),0 8px 0 rgba(43,35,80,.15);touch-action:none}
 .dough.flat{width:min(460px,86vw);height:200px;border-radius:30%}
 .hole{position:absolute;width:64px;height:64px;transform:translate(-50%,-50%);pointer-events:none}
+.kpic{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 4px 4px rgba(60,30,10,.25))}
+.ingr .kpic{width:64px;height:64px}
+.ri .kpic{width:40px;height:40px;vertical-align:middle;filter:none}
+.dollcursor .kpic{width:84px;height:84px}
+body[data-sec].kreal{background:#e9d5bd url(kitchen/kbg.jpg) center bottom/cover no-repeat}
+body.kreal .shelf{background:rgba(255,250,242,.82);box-shadow:0 6px 18px rgba(80,50,20,.18)}
+body.kreal .ktray{background:rgba(255,255,255,.55);box-shadow:0 6px 18px rgba(80,50,20,.15)}
+.kbowl{position:relative;width:250px;height:250px;filter:drop-shadow(0 12px 14px rgba(70,40,10,.3))}
+.kbowl > img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.kbowl .kraw{opacity:0;transition:opacity .9s}.kbowl.full .kraw{opacity:1}.kbowl.full .inbowl{opacity:0;transition:opacity .9s}
+.kbowl .inbowl{position:absolute;inset:0;height:auto}
+.kbowl .drop{position:absolute;bottom:auto;width:62px;height:62px;transform:translate(-50%,-50%)}
+.kbowl.big{width:min(380px,80vw);height:min(380px,80vw);touch-action:none}
+.kspin{position:absolute;inset:0}.kspin img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.kspin .ksmooth{opacity:0}
+.spoon img{width:150px;height:auto;pointer-events:none}.spoon.pin img{width:240px}
+.dough.kreal{background:none;box-shadow:none}
+.dough.kreal img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.dough.kreal .kball{object-fit:contain}.dough.kreal .kflat{opacity:0}
+.oven.kreal{--wl:16%;--wt:38%;--ww:68%;--wh:44%;--cl:71%;--ct:6%;--cw:18%;--ch:7%;position:relative;width:340px;height:auto;aspect-ratio:636/612;background:none;box-shadow:none;padding:0;display:block}
+.oven.kreal > img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(70,40,10,.3))}
+.oven.kreal .ovwin{position:absolute;left:var(--wl,22%);top:var(--wt,45%);width:var(--ww,56%);height:var(--wh,30%);background:transparent;border-radius:10px;display:grid;place-items:center;overflow:hidden}
+.oven.kreal.on .ovwin{background:radial-gradient(circle,rgba(255,180,70,.75),rgba(255,106,0,.55) 70%,rgba(138,43,0,.4));animation:ovglow 1s ease-in-out infinite alternate}
+.oven.kreal .ovclock{position:absolute;left:var(--cl,58%);top:var(--ct,14%);width:var(--cw,16%);height:var(--ch,7%);background:none;color:#7dffb0;font-weight:900;font-size:20px;display:grid;place-items:center}
 .bite{position:absolute;width:46px;height:46px;border-radius:50%;background:#d8dbe8;transform:translate(-50%,-50%);pointer-events:none}
 .kitem.gone{animation:gone .5s forwards}
 @keyframes gone{to{transform:scale(0);opacity:0}}
@@ -2118,8 +2142,12 @@ MODES.pet = { title:'Փիսիկ', icon:'🐱', bg:'#ff9f43', levels:false, sec:'
 /* ---------- kitchen: bake cupcakes (1), a cake (2) or cookies (3) ---------- */
 MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, sec:'kitchen', rounds:2,
   start(st, lv){
-    const INGR = { flour:['🌾','k_flour'], egg:['🥚','k_egg'], milk:['🥛','k_milk'], sugar:['🍬','k_sugar'], butter:['🧈','k_butter'], choc:['🍫','k_choc'] };
-    const DISTRACT = ['🥕','🧅','🐟','🥦','🌶️'];
+    // photo-real: every ingredient, bowl, cake and topping is a real picture (kitchen/*.webp)
+    const KM = {"ing_flour":[164,220],"ing_egg":[220,171],"ing_milk":[80,220],"ing_sugar":[220,165],"ing_butter":[220,213],"ing_choc":[220,107],"dis_carrot":[77,220],"dis_onion":[199,220],"dis_fish":[220,47],"dis_broccoli":[220,202],"dis_chili":[205,220],"top_strawberry":[106,140],"top_cherry":[87,140],"top_blueberry":[140,102],"top_star":[140,136],"top_heart":[140,132],"top_chocpiece":[140,140],"top_rainbow":[140,82],"top_candle":[12,140],"spoon":[320,248],"dough_ball":[420,398],"dough_flat":[804,602],"pin":[560,77],"oven":[636,612],"bowl_top":[640,640],"bowl_raw":[640,640],"bowl_rawc":[640,640],"bowl_batter":[640,640],"bowl_batterc":[640,640],"cup_empty":[272,320],"cup_raw":[272,320],"cup_baked":[272,320],"cup_cream":[272,320],"pan_empty":[620,436],"pan_full":[620,436],"cake_baked":[640,452],"cake_cream":[640,452],"cookie_raw_circle":[238,240],"cookie_baked_circle":[238,240],"cookie_icing_circle":[238,240],"cookie_raw_heart":[240,233],"cookie_baked_heart":[240,233],"cookie_icing_heart":[240,233],"cookie_raw_star":[240,230],"cookie_baked_star":[240,230],"cookie_icing_star":[240,230]}, KI = n => 'kitchen/' + n + '.webp';
+    const pic = n => `<img class="kpic" src="${KI(n)}" alt="" draggable="false">`;
+    const INGR = { flour:['ing_flour','k_flour','🌾'], egg:['ing_egg','k_egg','🥚'], milk:['ing_milk','k_milk','🥛'], sugar:['ing_sugar','k_sugar','🍬'], butter:['ing_butter','k_butter','🧈'], choc:['ing_choc','k_choc','🍫'] };
+    const DISTRACT = ['dis_carrot','dis_onion','dis_fish','dis_broccoli','dis_chili'];
+    document.body.classList.add('kreal');
     const RECIPES = {
       1: {kind:'cupcake', need:{flour:1, egg:1, milk:1, sugar:1}},
       2: {kind:'cake',    need:{flour:1, egg:2, milk:1, sugar:1, butter:1, choc:1}},
@@ -2129,7 +2157,7 @@ MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, se
     const hasChoc = !!R.need.choc;
     const RAW = hasChoc ? '#a8714a' : '#f3dca6', BAKED = hasChoc ? '#7a4a2c' : '#dc9b52';
     const CREAMS = ['pink','white','yellow','blue','purple','green','brown','orange'];
-    const TOPS = ['🍓','🍒','🫐','⭐','💖','🍫','🌈','🕯️'];
+    const TOPS = ['top_strawberry','top_cherry','top_blueberry','top_star','top_heart','top_chocpiece','top_rainbow','top_candle'];
     let alive = true, timers = [];
     const later = (f, ms) => { const t = setTimeout(()=>{ if (alive) f(); }, ms); timers.push(t); return t; };
     const wrap = el('div','kitchen'); st.appendChild(wrap);
@@ -2137,36 +2165,48 @@ MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, se
 
     /* ---- pastry drawings ---- */
     const N = kind === 'cupcake' ? 6 : kind === 'cookie' ? 6 : 1;
-    const items = Array.from({length:N}, () => ({fill:0, baked:false, cream:null, tops:[], shape:'circle', bites:0, cut:false}));
+    const items = Array.from({length:N}, (_, id) => ({id, fill:0, baked:false, cream:null, tops:[], shape:'circle', bites:[]}));
+    const fit = (n, W, H, pad = 0) => { const [w, h] = KM[n]; const sc = Math.min((W - 2*pad)/w, (H - pad)/h); return {x:(W - w*sc)/2, y:H - h*sc, w:w*sc, h:h*sc}; };
+    const im = (n, f, extra = '') => `<image href="${KI(n)}" x="${f.x.toFixed(1)}" y="${f.y.toFixed(1)}" width="${f.w.toFixed(1)}" height="${f.h.toFixed(1)}" ${extra}/>`;
+    // frosting / icing are white pictures, tinted to the chosen cream colour (their own light and shadow stay)
+    function tint(id, hex){ const n = parseInt(hex.slice(1),16), c = [n>>16, (n>>8)&255, n&255].map(v => (.38 + v/255*.7).toFixed(3));   // soft pastel, like real sugar icing
+      return `<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/>
+        <feComponentTransfer><feFuncR type="linear" slope="${c[0]}"/><feFuncG type="linear" slope="${c[1]}"/><feFuncB type="linear" slope="${c[2]}"/></feComponentTransfer></filter>`; }
+    // bites: real bite marks cut out of the picture
+    function bitesMask(it, W, H, r){
+      if (!it.bites.length) return ['', ''];
+      const cut = it.bites.map(q => [[0,0,r],[r*.8,-r*.45,r*.42],[-r*.8,-r*.45,r*.42],[r*.95,r*.3,r*.36],[-r*.95,r*.3,r*.36]].map(([dx,dy,rr]) => `<circle cx="${(q.x+dx).toFixed(1)}" cy="${(q.y+dy).toFixed(1)}" r="${rr.toFixed(1)}" fill="#000"/>`).join('')).join('');
+      return [`<mask id="bm${it.id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${cut}</mask>`, `mask="url(#bm${it.id})"`];
+    }
+    const topsSVG = (it, spots, size) => it.tops.map((t, i) => { const [x, y] = spots[i % spots.length], [w, h] = KM[t], sc = size/Math.max(w, h);
+      return `<image href="${KI(t)}" x="${(x - w*sc/2).toFixed(1)}" y="${(y - h*sc*.75).toFixed(1)}" width="${(w*sc).toFixed(1)}" height="${(h*sc).toFixed(1)}"/>`; }).join('');
     function cupcakeSVG(it){
-      const dome = it.fill > 0 ? `<path d="M16 72 Q60 ${72 - 46*it.fill} 104 72 Z" fill="${it.baked?BAKED:RAW}" stroke="#6b3e1f" stroke-width="2"/>` : '';
-      const cream = it.cream ? `<ellipse cx="60" cy="66" rx="46" ry="16" fill="${it.cream}" stroke="rgba(0,0,0,.15)" stroke-width="2"/><ellipse cx="60" cy="50" rx="34" ry="14" fill="${it.cream}" stroke="rgba(0,0,0,.15)" stroke-width="2"/><ellipse cx="60" cy="36" rx="20" ry="11" fill="${it.cream}" stroke="rgba(0,0,0,.15)" stroke-width="2"/><path d="M40 46 Q50 40 58 44" stroke="#fff" stroke-width="4" opacity=".6" fill="none" stroke-linecap="round"/>` : '';
-      const tops = it.tops.map((t,i)=>`<text x="${36+((i*24)%52)}" y="${30 - Math.floor(i/3)*8}" font-size="22" text-anchor="middle">${t}</text>`).join('');
-      return `<svg viewBox="0 0 120 140">${dome}${cream}${tops}
-        <polygon points="12,72 108,72 96,134 24,134" fill="#ff9ad5" stroke="#c2335b" stroke-width="2"/>
-        ${[24,40,56,72,88].map(x=>`<path d="M${x} 74 L${x+4} 132" stroke="#fff" stroke-width="4" opacity=".55"/>`).join('')}</svg>`;
+      const f = fit('cup_empty', 120, 140), base = it.baked ? 'cup_baked' : it.fill > 0 ? 'cup_raw' : 'cup_empty';
+      const [mdef, mref] = bitesMask(it, 120, 140, 15);
+      const topY = f.y + f.h*(it.cream ? .2 : .36);
+      const spots = [[60, topY], [44, topY + 8], [76, topY + 8], [60, topY + 14], [36, topY + 18], [84, topY + 18]];
+      return `<svg viewBox="0 0 120 140"><defs>${it.cream ? tint('t'+it.id, it.cream) : ''}${mdef}</defs><g ${mref}>${im(base, f)}
+        ${it.cream ? im('cup_cream', f, `filter="url(#t${it.id})"`) : ''}${topsSVG(it, spots, 24)}</g></svg>`;
     }
     function cakeSVG(it){
-      const h = 100*it.fill, top = 190 - h;
-      const body = it.fill > 0 ? `<rect x="50" y="${top}" width="200" height="${h}" rx="12" fill="${it.baked?BAKED:RAW}" stroke="#6b3e1f" stroke-width="3"/><ellipse cx="150" cy="${top}" rx="100" ry="18" fill="${it.baked?shadeHex(BAKED,1):RAW}" stroke="#6b3e1f" stroke-width="3"/>` : '';
-      const cream = it.cream && it.fill>0 ? `<ellipse cx="150" cy="${top}" rx="104" ry="22" fill="${it.cream}" stroke="rgba(0,0,0,.15)" stroke-width="2"/>${[70,100,130,160,190,220].map((x,i)=>`<path d="M${x} ${top+8} q8 ${18+(i%3)*10} 16 0" fill="${it.cream}"/>`).join('')}<path d="M80 ${top-6} Q120 ${top-16} 150 ${top-10}" stroke="#fff" stroke-width="5" opacity=".6" fill="none" stroke-linecap="round"/>` : '';
-      const tops = it.tops.map((t,i)=>`<text x="${80 + (i*37)%150}" y="${top - 4 - Math.floor(i/5)*14}" font-size="30" text-anchor="middle">${t}</text>`).join('');
-      return `<svg viewBox="0 0 300 230"><ellipse cx="150" cy="200" rx="140" ry="22" fill="#ffffff" stroke="#c9c2e0" stroke-width="3"/>
-        ${it.fill===0 ? `<rect x="46" y="80" width="208" height="112" rx="14" fill="none" stroke="#9a96b0" stroke-width="5" stroke-dasharray="10 8"/>` : ''}${body}${cream}${tops}</svg>`;
+      if (!it.baked){ const f = fit('pan_empty', 300, 230, 10);
+        return `<svg viewBox="0 0 300 230">${im('pan_empty', f)}${it.fill > 0 ? im('pan_full', f, `opacity="${Math.min(1, .25 + it.fill*.75).toFixed(2)}"`) : ''}</svg>`; }
+      const f = fit('cake_baked', 300, 230, 6), [mdef, mref] = bitesMask(it, 300, 230, 26);
+      const ty = f.y + f.h*.2;
+      const spots = [[150, ty], [110, ty + 4], [190, ty + 4], [80, ty + 12], [220, ty + 12], [130, ty + 16], [170, ty + 16], [150, ty - 8], [100, ty - 6], [200, ty - 6]];
+      return `<svg viewBox="0 0 300 230"><defs>${it.cream ? tint('t'+it.id, it.cream) : ''}${mdef}</defs><g ${mref}>${im('cake_baked', f)}
+        ${it.cream ? im('cake_cream', f, `filter="url(#t${it.id})"`) : ''}${topsSVG(it, spots, 34)}</g></svg>`;
+    }
+    function cookieSVG(it){
+      const s = it.shape, f = fit('cookie_raw_' + s, 60, 60), [mdef, mref] = bitesMask(it, 60, 60, 9);
+      return `<svg viewBox="0 0 60 60"><defs>${it.cream ? tint('t'+it.id, it.cream) : ''}${mdef}</defs><g ${mref}>${im((it.baked ? 'cookie_baked_' : 'cookie_raw_') + s, f)}
+        ${it.cream ? im('cookie_icing_' + s, f, `filter="url(#t${it.id})"`) : ''}${topsSVG(it, [[30, 32], [22, 26], [38, 26], [30, 42]], 15)}</g></svg>`;
     }
     const SHAPE_D = {
       circle:'M30 4 A26 26 0 1 1 29.9 4 Z',
       heart:'M30 54 C6 38 2 20 14 10 C22 4 28 8 30 14 C32 8 38 4 46 10 C58 20 54 38 30 54 Z',
       star:'M30 3 L37 22 L57 22 L41 34 L47 54 L30 42 L13 54 L19 34 L3 22 L23 22 Z'
     };
-    function cookieSVG(it){
-      const d = SHAPE_D[it.shape];
-      return `<svg viewBox="0 0 60 60"><path d="${d}" fill="${it.baked?BAKED:RAW}" stroke="#6b3e1f" stroke-width="2"/>
-        ${hasChoc ? [[22,24],[36,30],[28,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#3a2010"/>`).join('') : ''}
-        ${it.cream ? `<path d="${d}" fill="${it.cream}" transform="translate(7.5 7.5) scale(.75)" opacity=".95"/>` : ''}
-        ${it.tops.map((t,i)=>`<text x="${30+(i%2?8:-8)}" y="${38-(i>1?10:0)}" font-size="14" text-anchor="middle">${t}</text>`).join('')}</svg>`;
-    }
-    function shadeHex(hex, step){ const n = parseInt(hex.slice(1),16); const f = v => Math.max(0, Math.min(255, Math.round(v + step*24))); return '#' + [n>>16,(n>>8)&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join(''); }
     const drawItem = it => kind === 'cupcake' ? cupcakeSVG(it) : kind === 'cake' ? cakeSVG(it) : cookieSVG(it);
 
     /* ---- generic drag: press an emoji, slide it onto a target ---- */
@@ -2175,7 +2215,7 @@ MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, se
       btn.onpointerdown = e => {
         e.preventDefault(); try{ btn.setPointerCapture(e.pointerId); }catch(_){}
         let moved = false; const x0 = e.clientX, y0 = e.clientY;
-        btn.onpointermove = ev => { if (Math.hypot(ev.clientX-x0, ev.clientY-y0) > 8) moved = true; ghost.hidden = false; ghost.textContent = icon; ghost.style.left = ev.clientX+'px'; ghost.style.top = ev.clientY+'px'; };
+        btn.onpointermove = ev => { if (Math.hypot(ev.clientX-x0, ev.clientY-y0) > 8) moved = true; ghost.hidden = false; ghost.innerHTML = icon; ghost.style.left = ev.clientX+'px'; ghost.style.top = ev.clientY+'px'; };
         btn.onpointerup = btn.onpointercancel = ev => {
           btn.onpointermove = btn.onpointerup = btn.onpointercancel = null; ghost.hidden = true;
           if (ev.type !== 'pointerup') return;
@@ -2190,21 +2230,22 @@ MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, se
       wrap.innerHTML = '';
       const card = el('div','recipe'); const bowl = el('div','bowl'); const shelf = el('div','shelf');
       const have = {}; Object.keys(R.need).forEach(k=>have[k]=0);
-      function drawCard(){ card.innerHTML = Object.entries(R.need).map(([k,n])=>`<span class="ri${have[k]>=n?' ok':''}">${INGR[k][0].repeat(n)}${have[k]>=n?'<b>✓</b>':''}</span>`).join(''); }
-      const inBowl = el('div','inbowl'); bowl.innerHTML = '<div class="bowlbody"></div>'; bowl.appendChild(inBowl);
+      function drawCard(){ card.innerHTML = Object.entries(R.need).map(([k,n])=>`<span class="ri${have[k]>=n?' ok':''}">${pic(INGR[k][0]).repeat(n)}${have[k]>=n?'<b>✓</b>':''}</span>`).join(''); }
+      bowl.className = 'kbowl'; bowl.innerHTML = `<img src="${KI('bowl_top')}" alt="" draggable="false"><img class="kraw" src="${KI(hasChoc ? 'bowl_rawc' : 'bowl_raw')}" alt="" draggable="false">`;
+      const inBowl = el('div','inbowl'); bowl.appendChild(inBowl);
       drawCard();
       const shelfItems = shuffle([...Object.keys(R.need).map(k=>({k, e:INGR[k][0]})), ...shuffle(DISTRACT).slice(0,2).map(e=>({k:null, e}))]);
       shelfItems.forEach(it => {
-        const b = el('button','ingr', it.e); b.setAttribute('aria-label', it.k ? PH[INGR[it.k][1]] : it.e);
-        draggable(b, it.e, (target, moved) => {
+        const b = el('button','ingr', pic(it.e)); b.setAttribute('aria-label', it.k ? PH[INGR[it.k][1]] : it.e.slice(4));
+        draggable(b, pic(it.e), (target, moved) => {
           if (moved && !(target && bowl.contains(target))) return;           // dropped elsewhere: nothing happens
           if (!it.k){ b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); say('k_wrong'); return; }
           if (have[it.k] >= R.need[it.k]){ say('k_enough'); return; }
           have[it.k]++; drawCard();
-          const drop = el('span','drop', it.e); drop.style.left = (20 + rnd(60))+'%'; inBowl.appendChild(drop);
+          const drop = el('span','drop', pic(it.e)); const a = Math.random()*6.28, rr = Math.random()*22; drop.style.left = (50 + Math.cos(a)*rr)+'%'; drop.style.top = (50 + Math.sin(a)*rr)+'%'; inBowl.appendChild(drop);
           say(it.k === 'egg' ? ['n'+have.egg, 'k_egg'] : INGR[it.k][1], it.k === 'egg' ? `${have.egg} ${PH.k_egg}` : null);
-          burstAt(bowl, ['✨', it.e]);
-          if (Object.keys(R.need).every(k=>have[k] >= R.need[k])) later(stepMix, 1500);
+          burstAt(bowl, ['✨', INGR[it.k][2]]);
+          if (Object.keys(R.need).every(k=>have[k] >= R.need[k])){ later(()=>{ bowl.classList.add('full'); }, 500); later(stepMix, 1900); }   // everything in: the real flour, eggs and milk in the bowl
         });
         shelf.appendChild(b);
       });
@@ -2215,9 +2256,11 @@ MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, se
     /* ---- step 2: mix by stirring ---- */
     function stepMix(){
       wrap.innerHTML = '';
-      const bowl = el('div','bowl big'); const batter = el('div','batter'); const spoon = el('div','spoon','🥄');
+      const bowl = el('div','kbowl big'); const batter = el('div','kspin'); const spoon = el('div','spoon', `<img src="${KI('spoon')}" alt="" draggable="false">`);
       const bar = el('div','kbar'); const fill = el('div'); bar.appendChild(fill);
-      batter.style.background = `conic-gradient(${RAW}, #fff6df, ${RAW}, #e8c98a, ${RAW})`;
+      // the bowl seen from above: the lumpy mix turns into smooth batter as she stirs
+      batter.innerHTML = `<img src="${KI(hasChoc ? 'bowl_rawc' : 'bowl_raw')}" alt="" draggable="false"><img class="ksmooth" src="${KI(hasChoc ? 'bowl_batterc' : 'bowl_batter')}" alt="" draggable="false">`;
+      const smooth = batter.querySelector('.ksmooth');
       bowl.append(batter, spoon); wrap.append(bowl, bar);
       let prog = 0, last = null, rot = 0, done = false;
       bowl.onpointerdown = e => { e.preventDefault(); try{ bowl.setPointerCapture(e.pointerId); }catch(_){} last = [e.clientX, e.clientY]; };
@@ -2225,8 +2268,8 @@ MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, se
         if (!last || done) return; const d = Math.hypot(e.clientX-last[0], e.clientY-last[1]); last = [e.clientX, e.clientY];
         const r = bowl.getBoundingClientRect(); spoon.style.left = (e.clientX - r.left)+'px'; spoon.style.top = (e.clientY - r.top)+'px';
         prog = Math.min(1, prog + d/2600); rot += d/3; batter.style.transform = `rotate(${rot}deg)`; fill.style.width = (prog*100)+'%';
-        batter.style.filter = `saturate(${1 - prog*.4})`;
-        if (prog >= 1){ done = true; batter.style.background = RAW; burstAt(bowl, ['✨','💫']); praise(); later(stepPour, 1800); }
+        smooth.style.opacity = Math.min(1, prog*1.15).toFixed(2);
+        if (prog >= 1){ done = true; smooth.style.opacity = 1; burstAt(bowl, ['✨','💫']); praise(); later(stepPour, 1800); }
       };
       bowl.onpointerup = bowl.onpointercancel = () => { last = null; };
       say('k_mix');
@@ -2253,14 +2296,15 @@ MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, se
     }
     function stepRoll(){
       wrap.innerHTML = '';
-      const dough = el('div','dough'); dough.style.background = RAW; const pin = el('div','spoon','🥖');
+      const dough = el('div','dough kreal'); dough.innerHTML = `<img class="kball" src="${KI('dough_ball')}" alt="" draggable="false"><img class="kflat" src="${KI('dough_flat')}" alt="" draggable="false">`;
+      const pin = el('div','spoon pin', `<img src="${KI('pin')}" alt="" draggable="false">`); const flatI = dough.querySelector('.kflat');
       wrap.append(dough); dough.appendChild(pin);
       let flat = 0, last = null;
       dough.onpointerdown = e => { e.preventDefault(); try{ dough.setPointerCapture(e.pointerId); }catch(_){} last = [e.clientX, e.clientY]; };
       dough.onpointermove = e => {
         if (!last) return; const d = Math.hypot(e.clientX-last[0], e.clientY-last[1]); last = [e.clientX, e.clientY];
         const r = dough.getBoundingClientRect(); pin.style.left = (e.clientX-r.left)+'px'; pin.style.top = (e.clientY-r.top)+'px';
-        flat = Math.min(1, flat + d/1800); dough.style.width = (180 + flat*280)+'px'; dough.style.height = (160 - flat*40)+'px'; dough.style.borderRadius = (50 - flat*20)+'%';
+        flat = Math.min(1, flat + d/1800); dough.style.width = (180 + flat*280)+'px'; dough.style.height = (160 - flat*40)+'px'; flatI.style.opacity = Math.min(1, flat*1.3).toFixed(2);
         if (flat >= 1){ dough.onpointermove = null; burstAt(dough, ['✨']); praise(); later(stepCut, 1500); }
       };
       dough.onpointerup = () => { last = null; };
@@ -2268,7 +2312,7 @@ MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, se
     }
     function stepCut(){
       wrap.innerHTML = '';
-      const dough = el('div','dough flat'); dough.style.background = RAW; const cutters = el('div','shelf'); const row = el('div','ktray');
+      const dough = el('div','dough flat kreal'); dough.innerHTML = `<img class="kflat" style="opacity:1" src="${KI('dough_flat')}" alt="" draggable="false">`; const cutters = el('div','shelf'); const row = el('div','ktray');
       let shape = 'heart', cutN = 0;
       [['circle','s_circle'],['heart','s_heart'],['star','s_star']].forEach(([sh,key])=>{
         const b = el('button','ingr'+(sh===shape?' on':''), `<svg viewBox="0 0 60 60" width="54" height="54"><path d="${SHAPE_D[sh]}" fill="none" stroke="#8a8fa8" stroke-width="5"/></svg>`);
@@ -2278,7 +2322,7 @@ MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, se
       });
       dough.onpointerdown = e => {
         e.preventDefault(); if (cutN >= N) return;
-        const r = dough.getBoundingClientRect(); const hole = el('div','hole'); hole.innerHTML = `<svg viewBox="0 0 60 60"><path d="${SHAPE_D[shape]}" fill="#fff6e6" stroke="#6b3e1f" stroke-width="2" stroke-dasharray="4 3"/></svg>`;
+        const r = dough.getBoundingClientRect(); const hole = el('div','hole'); hole.innerHTML = `<svg viewBox="0 0 60 60"><path d="${SHAPE_D[shape]}" fill="#c99a68" stroke="#7a5332" stroke-width="2.5" opacity=".85"/><path d="${SHAPE_D[shape]}" fill="none" stroke="#3b2414" stroke-width="1.2" opacity=".5" transform="translate(1.5 2)"/></svg>`;
         hole.style.left = (e.clientX - r.left)+'px'; hole.style.top = (e.clientY - r.top)+'px'; dough.appendChild(hole);
         items[cutN].shape = shape; cutN++; say('n'+cutN, String(cutN));
         row.innerHTML = ''; items.slice(0,cutN).forEach(it=>{ const d = el('div','kitem'); d.innerHTML = drawItem(it); row.appendChild(d); });
@@ -2291,7 +2335,7 @@ MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, se
     /* ---- step 4: bake ---- */
     function stepBake(){
       wrap.innerHTML = '';
-      const oven = el('button','oven', `<div class="ovtop"><span></span><span></span><span class="ovclock"></span></div><div class="ovdoor"><div class="ovwin"></div></div>`);
+      const oven = el('button','oven kreal', `<img src="${KI('oven')}" alt="" draggable="false"><span class="ovclock"></span><div class="ovwin"></div>`);
       oven.setAttribute('aria-label','Ջեռոց');
       const row = trayRow(kind === 'cake' ? 'single small' : 'small'); const win = oven.querySelector('.ovwin'); const clock = oven.querySelector('.ovclock');
       wrap.append(row, oven);
@@ -2317,13 +2361,13 @@ MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, se
       CREAMS.forEach((k,i)=>{ const c = C(k); const s = el('button','sw'+(i===0?' on':'')); s.style.background = c.hex; s.setAttribute('aria-label', PH['c_'+k]);
         s.onclick = () => { cream = c; pal.querySelectorAll('.sw').forEach(x=>x.classList.remove('on')); s.classList.add('on'); say('c_'+k); }; pal.appendChild(s); });
       [...row.children].forEach((d,i)=>{ d.onpointerdown = e => { e.preventDefault(); items[i].cream = cream.hex; d.innerHTML = drawItem(items[i]); burstAt(d, ['✨']); }; });
-      TOPS.forEach(t=>{ const b = el('button','ingr', t); b.setAttribute('aria-label', t);
-        draggable(b, t, (target, moved) => {
+      TOPS.forEach(t=>{ const b = el('button','ingr', pic(t)); b.setAttribute('aria-label', t.slice(4));
+        draggable(b, pic(t), (target, moved) => {
           let d = target && target.closest ? target.closest('.kitem') : null;
           if (!moved){ d = [...row.children].find((x,i)=>items[i].tops.length < (kind==='cake'?10:4)); }
           if (!d || !row.contains(d)) return;
           const it = items[+d.dataset.i]; if (it.tops.length >= (kind==='cake'?10:4)) return;
-          it.tops.push(t); d.innerHTML = drawItem(it); burstAt(d, ['✨', t]);
+          it.tops.push(t); d.innerHTML = drawItem(it); burstAt(d, ['✨']);
         }); tops.appendChild(b); });
       const go = el('button','big-go small','🍽️ Պատրաստ է'); go.onclick = () => { if (!items.some(it=>it.cream || it.tops.length)) { say('k_cream'); return; } stepEat(); };
       wrap.append(row, pal, tops, go);
@@ -2337,16 +2381,16 @@ MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, se
       let eaten = 0; const maxBites = kind === 'cake' ? 6 : 2;
       [...row.children].forEach((d,i)=>{
         d.onpointerdown = e => {
-          e.preventDefault(); const it = items[i]; if (it.bites >= maxBites) return;
-          it.bites++; const r = d.getBoundingClientRect(); const bite = el('div','bite');
-          bite.style.left = (e.clientX - r.left)+'px'; bite.style.top = (e.clientY - r.top)+'px'; d.appendChild(bite);
-          crunch(); burst(e.clientX, e.clientY, ['🟤','✨','😋']);
-          if (it.bites >= maxBites){ d.classList.add('gone'); eaten++; }
+          e.preventDefault(); const it = items[i]; if (it.bites.length >= maxBites) return;
+          const r = d.getBoundingClientRect(), vb = d.querySelector('svg').viewBox.baseVal;
+          it.bites.push({x:(e.clientX - r.left)/r.width*vb.width, y:(e.clientY - r.top)/r.height*vb.height}); d.innerHTML = drawItem(it);
+          crunch(); burst(e.clientX, e.clientY, ['✨','😋']);
+          if (it.bites.length >= maxBites){ d.classList.add('gone'); eaten++; }
           if (eaten === items.length){
             say('k_yum'); addStar(); petGift(kind === 'cake' ? '🍰' : kind === 'cookie' ? '🍪' : '🧁', kind === 'cake' ? 1 : 2); const up = levelProgress('kitchen', true);
             later(()=>{ const again = el('button','big-go','🔁 Եկ նորից թխենք'); again.onclick = () => openMode('kitchen'); wrap.appendChild(again);
               if (up === 'up'){ say('levelup'); burst(innerWidth/2, innerHeight/2, ['🎂','🍪','⭐']); } }, 1600);
-          } else if (it.bites === 1 && eaten === 0 && i === 0) say('k_yum');
+          } else if (it.bites.length === 1 && eaten === 0 && i === 0) say('k_yum');
         };
       });
       say('k_eat');
@@ -2354,7 +2398,7 @@ MODES.kitchen = { title:'Թխենք', icon:'🧁', bg:'#ff8c5a', levels:true, se
     function crunch(){ try{ if (!actx) return; const len = .12, b = actx.createBuffer(1, actx.sampleRate*len, actx.sampleRate), ch = b.getChannelData(0); for (let i=0;i<ch.length;i++) ch[i] = (Math.random()*2-1) * (1 - i/ch.length) * .35; const s = actx.createBufferSource(); s.buffer = b; s.connect(actx.destination); s.start(); }catch(e){} }
 
     stepIngredients();
-    return () => { alive = false; timers.forEach(clearTimeout); ghost.remove(); };
+    return () => { alive = false; timers.forEach(clearTimeout); ghost.remove(); document.body.classList.remove('kreal'); };
   }};
 
 /* ---------- pizza: stretch, sauce, cheese, toppings, bake, cut, eat ---------- */
