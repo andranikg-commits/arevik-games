@@ -259,6 +259,12 @@ body.kreal .ktray{background:rgba(255,255,255,.55);box-shadow:0 6px 18px rgba(80
 .oven.kreal.on .ovwin{background:radial-gradient(circle,rgba(255,180,70,.75),rgba(255,106,0,.55) 70%,rgba(138,43,0,.4));animation:ovglow 1s ease-in-out infinite alternate}
 .oven.kreal .ovwin .pzin{width:58%;height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 .oven.kreal .ovclock{position:absolute;left:var(--cl,58%);top:var(--ct,14%);width:var(--cw,16%);height:var(--ch,7%);background:none;color:#7dffb0;font-weight:900;font-size:20px;display:grid;place-items:center}
+.basket .bk{width:54px;height:54px;object-fit:contain}.bkc img{width:34px;height:34px;object-fit:contain;vertical-align:middle}
+.shelf:empty{display:none}
+body.kreal .ktray,body.kreal .icbuild{background:none;box-shadow:none}
+body.kreal .ovwin .ktray{background:transparent}
+body.kreal .pizza,body.kreal .armbox,body.kreal .glass,body.kreal .blender,body.kreal .ktray .kitem,body.kreal .icbuild,body.kreal .iccust .icwant{filter:drop-shadow(0 12px 12px rgba(60,35,10,.32))}
+.dough.kreal .kflat{object-fit:contain}
 .armpic{width:200px;height:160px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(70,40,10,.3))}
 .bite{position:absolute;width:46px;height:46px;border-radius:50%;background:#d8dbe8;transform:translate(-50%,-50%);pointer-events:none}
 .kitem.gone{animation:gone .5s forwards}
@@ -323,7 +329,7 @@ body.kreal .cboard{background:url(kitchen/sm_board.webp) center/100% 100% no-rep
 .bpieces{position:absolute;left:20%;right:20%;top:22%;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:40px;transition:opacity .4s}
 .bpieces.spin span{display:inline-block;animation:spin .6s linear infinite}
 .blendbtn{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:70px;height:70px;border-radius:50%;background:#ff5a5a;color:#fff;font-size:30px;box-shadow:0 5px 0 #b33}
-.glass{width:300px;cursor:pointer}
+.glass{width:min(300px,calc((100dvh - 490px)/1.65));cursor:pointer}   /* the serve button stays on screen on iPad */
 .glass svg{width:100%;display:block}
 .hiddenorder{width:170px;height:142px;display:grid;place-items:center;font-size:80px;background:#f1eefc;border-radius:20px}
 .kitchen.tight{gap:10px}
@@ -492,7 +498,8 @@ body[data-sec="kitchen"] .cloud,body[data-sec="create"] .cloud{display:none}
 .pm i{display:block;width:70px;height:12px;border-radius:99px;background:#eee8fb;overflow:hidden}
 .pm u{display:block;height:100%;border-radius:99px;transition:width .4s}
 .pm.stage{font-size:18px}
-.petrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:stretch}
+.petrow{display:flex;gap:14px;flex-wrap:nowrap;justify-content:center;align-items:stretch;max-width:100%}
+.petrow .petshelf{flex-wrap:nowrap;overflow-x:auto;min-width:0;-webkit-overflow-scrolling:touch}   /* a full pantry scrolls instead of pushing the tools off screen */
 .pettools{background:#c9b6f0}
 .petroom{width:100%;max-width:min(980px, calc((100vh - 400px) * 2));max-width:min(980px, calc((100dvh - 400px) * 2));aspect-ratio:2/1;border-radius:30px;overflow:hidden;touch-action:none;box-shadow:0 10px 0 rgba(43,35,80,.15),0 20px 30px rgba(43,35,80,.18)}
 .petroom svg{width:100%;height:100%;display:block}
@@ -2488,7 +2495,8 @@ MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:
     let stage = 'stretch', last = null, checkT = 0;
     pz.onpointerdown = e => { e.preventDefault(); try{ pz.setPointerCapture(e.pointerId); }catch(_){} last = P(e); act(last, 0, e, true); };
     pz.onpointermove = e => { if (!last) return; const p = P(e); const d = Math.hypot(p.x-last.x, p.y-last.y); act(p, d, e, false); last = p; };
-    pz.onpointerup = pz.onpointercancel = e => { if (stage === 'cut' && last) endCut(P(e)); cursor.hidden = true; last = null; cutStart = null; };
+    pz.onpointerup = pz.onpointercancel = e => { if (stage === 'cut' && last) endCut(P(e)); if (stage === 'sauce' && coverage(sctx) > .8){ stage = 'wait'; burstAt(pz, ['✨']); praise(); later(startCheese, 1400); }
+      else if (stage === 'cheese' && coverage(cctx) > .6){ stage = 'wait'; burstAt(pz, ['✨']); praise(); later(startToppings, 1400); } cursor.hidden = true; last = null; cutStart = null; };
     let cutStart = null;
 
     function act(p, d, e, first){
@@ -2572,13 +2580,13 @@ MODES.pizza = { title:'Պիցցա', icon:'🍕', bg:'#e2553b', levels:true, sec:
       const q = placed.splice(i, 1)[0]; counts[q.k]--; renderTops(); drawOrder();
       const r = pz.getBoundingClientRect(); burst(r.left + q.x/S*r.width, r.top + q.y/S*r.height, ['💨','✨']);
       const inOrder = order && order.find(o=>o[0]===q.k);
-      if (inOrder) say('n'+counts[q.k] in PH ? 'n'+counts[q.k] : null, String(counts[q.k]));
+      if (inOrder && counts[q.k] > 0) say('n'+counts[q.k], String(counts[q.k]));
     }
     function toOven(){
       if (order && order.some(([k,n]) => counts[k] > n)){ say(['pz_toomany','pz_remove']); head.classList.remove('wrongpulse'); void head.offsetWidth; head.classList.add('wrongpulse'); return; }
       if (order && !order.every(([k,n]) => counts[k] === n)){ say(['pz_need']); later(sayOrder, 1600); head.classList.remove('wrongpulse'); void head.offsetWidth; head.classList.add('wrongpulse'); return; }
       stage = 'bake'; bar.innerHTML = ''; next.hidden = true;
-      const oven = el('div','oven kreal on', `<img src="${KI('oven')}" alt=""><span class="ovclock">3</span><div class="ovwin"><img class="pzin" src="${KI('pz_cheese')}" alt=""></div>`);
+      const oven = el('div','oven kreal on', `<img src="${KI('oven')}" alt=""><span class="ovclock">3</span><div class="ovwin"><svg class="pzin" viewBox="38 38 424 424"><image href="${KI('pz_cheese')}" x="38" y="38" width="424" height="424"/>${topsG.innerHTML}</svg></div>`);
       pz.hidden = true; wrap.insertBefore(oven, pz); say('k_wait');
       let n = 3; const clock = oven.querySelector('.ovclock');
       const tick = () => { clock.textContent = n; say('n'+n, String(n)); if (n-- > 1) later(tick, 1200); else later(done, 1300); };
@@ -2607,7 +2615,7 @@ MODES.icecream = { title:'Պաղպաղակ', icon:'🍦', bg:'#5fb8e8', levels:t
     let alive = true, timers = [], firstTry = true;
     const later = (f, ms) => { const t = setTimeout(()=>{ if (alive) f(); }, ms); timers.push(t); };
     const wrap = el('div','kitchen icshop'); st.appendChild(wrap);
-    let order, cur;
+    let order, cur, served = true, acts = [];   // served: the bell is quiet until a customer is waiting
     // a real cone or cup with real scoops stacked on it
     function icSVG(o, w){
       const img = (n, cx, bottom, wd) => { const [iw, ih] = KM[n], h = wd*ih/iw; return `<image href="${KI(n)}" x="${(cx - wd/2).toFixed(1)}" y="${(bottom - h).toFixed(1)}" width="${wd}" height="${h.toFixed(1)}"/>`; };
@@ -2617,10 +2625,11 @@ MODES.icecream = { title:'Պաղպաղակ', icon:'🍦', bg:'#5fb8e8', levels:t
       const topY = base - (o.scoops.length - 1)*48 - (o.scoops.length ? 84 : 0);
       const topping = o.top === 'cherry' ? img('top_cherry', 102, topY + 8, 44) : o.top === 'sprinkles' ? img('top_rainbow', 100, topY + 34, 74) : '';
       const holder = cone ? img('ic_cone', 100, 300, 112) : img('ic_cup', 100, 300, 132);
-      return `<svg viewBox="0 ${-60} 200 360" width="${w}" height="${w*1.8}">${cone ? holder + scoops : scoops + holder}${topping}</svg>`;
+      const vTop = Math.min(-60, topY - 40);   // tall stacks and their cherry stay inside the picture
+      return `<svg viewBox="0 ${vTop} 200 ${300 - vTop}" width="${w}" height="${w*1.8}">${cone ? holder + scoops : scoops + holder}${topping}</svg>`;
     }
     function newCustomer(){
-      firstTry = true;
+      firstTry = true; served = false; acts = [];
       const n = lv; const pool = FLAV.map(f=>f[0]);
       order = { holder: pick(['cone','cup']), scoops: Array.from({length:n}, ()=>pick(pool)), top: lv === 3 ? pick(['cherry','sprinkles']) : null, who: pick(ANIMALS_IC) };
       cur = { holder: order.holder === 'cone' ? 'cup' : 'cone', scoops: [], top: null };
@@ -2637,19 +2646,20 @@ MODES.icecream = { title:'Պաղպաղակ', icon:'🍦', bg:'#5fb8e8', levels:t
         b.setAttribute('aria-label', h); b.onclick = () => { cur.holder = h; draw(); }; holders.appendChild(b); });
       const tubs = el('div','shelf tubs'); FLAV.forEach(([k,c])=>{ const b = el('button','tub', `<img class="scoopimg" src="${KI('ic_' + k)}" alt="">`);
         b.setAttribute('aria-label', PH['c_'+k]);
-        b.onclick = () => { if (cur.scoops.length >= 4) return; cur.scoops.push(k); say('c_'+k); draw(); burstAt(wrap.querySelector('.icbuild'), ['✨']); }; tubs.appendChild(b); });
+        b.onclick = () => { if (served || cur.scoops.length >= 4) return; cur.scoops.push(k); acts.push('scoop'); say('c_'+k); draw(); burstAt(wrap.querySelector('.icbuild'), ['✨']); }; tubs.appendChild(b); });
       const extras = el('div','shelf');
-      if (lv === 3) [['cherry','top_cherry'],['sprinkles','top_rainbow']].forEach(([t,ic])=>{ const b = el('button','ingr'+(cur.top===t?' on':''), `<img class="kpic" src="${KI(ic)}" alt="">`); b.setAttribute('aria-label', t); b.onclick = () => { cur.top = cur.top === t ? null : t; draw(); }; extras.appendChild(b); });
-      const undo = el('button','ingr','↩️'); undo.setAttribute('aria-label','Հետ'); undo.onclick = () => { if (cur.top) cur.top = null; else cur.scoops.pop(); draw(); };
+      if (lv === 3) [['cherry','top_cherry'],['sprinkles','top_rainbow']].forEach(([t,ic])=>{ const b = el('button','ingr'+(cur.top===t?' on':''), `<img class="kpic" src="${KI(ic)}" alt="">`); b.setAttribute('aria-label', t); b.onclick = () => { if (served) return; cur.top = cur.top === t ? null : t; acts = acts.filter(a => a !== 'top'); if (cur.top) acts.push('top'); draw(); }; extras.appendChild(b); });
+      const undo = el('button','ingr','↩️'); undo.setAttribute('aria-label','Հետ'); undo.onclick = () => { if (served) return; const a = acts.pop(); if (a === 'top') cur.top = null; else if (a === 'scoop') cur.scoops.pop(); draw(); };
       const bell = el('button','ingr bell','🛎️'); bell.setAttribute('aria-label','Զանգ'); bell.onclick = serve;
       extras.append(undo, bell);
       wrap.append(counter, holders, tubs, extras);
     }
     function serve(){
+      if (served) return;   // one customer, one win (and nothing before the first customer arrives)
       const ok = cur.holder === order.holder && cur.scoops.length === order.scoops.length && cur.scoops.every((k,i)=>k===order.scoops[i]) && (lv < 3 || cur.top === order.top);
       if (!ok){ firstTry = false; say('ic_wrong'); const c = wrap.querySelector('.iccust'); c.classList.remove('wrongpulse'); void c.offsetWidth; c.classList.add('wrongpulse');
         later(()=>say(['n'+order.scoops.length, 'ic_scoop', ...order.scoops.map(k=>'c_'+k)]), 2400); return; }
-      const c = wrap.querySelector('.iccust'); c.classList.add('happyc'); burstAt(c, ['💖','⭐','🍦']); say('ic_thanks'); addStar(); petGift('🍦');
+      served = true; const c = wrap.querySelector('.iccust'); c.classList.add('happyc'); burstAt(c, ['💖','⭐','🍦']); say('ic_thanks'); addStar(); petGift('🍦');
       const up = levelProgress('icecream', firstTry);
       later(()=>{ if (up === 'up'){ say('levelup'); burst(innerWidth/2, innerHeight/2); later(()=>openMode('icecream'), 2400); } else { say('ic_next'); later(newCustomer, 1200); } }, 2200);
     }
@@ -2683,7 +2693,7 @@ MODES.smoothie = { title:'Կոկտեյլ', icon:'🥤', bg:'#ff6fa3', levels:tru
       if (r && y && b) return 'brown'; if (r && y) return 'orange'; if (y && b) return 'green'; if (r && b) return 'purple';
       if (r) return t.w ? 'pink' : 'red'; if (y) return 'yellow'; return 'blue';
     }
-    const HEX = {brown:'#8a5a33', orange:'#ff9a2e', green:'#7cc84a', purple:'#9b59d0', pink:'#ff8fb1', red:'#e8344a', yellow:'#ffd84a', blue:'#5a78e0'};
+    const HEX = {brown:'#b26a58', orange:'#ff9a2e', green:'#7cc84a', purple:'#9b59d0', pink:'#ff8fb1', red:'#e8344a', yellow:'#ffd84a', blue:'#5a78e0'};
     const wrap = el('div','kitchen tight'); st.appendChild(wrap);
     const head = el('div','orderrow'); const area = el('div','smarea'); const shelf = el('div','shelf'); const btn = el('button','big-go small'); btn.hidden = true;
     wrap.append(head, area, shelf, btn);
@@ -2799,7 +2809,7 @@ MODES.sandwich = { title:'Սենդվիչ', icon:'🥪', bg:'#7cb342', levels:tru
     function pic(n, cx, bottom, w){ const [iw, ih] = KM[n], h = w*ih/iw; return `<image href="${KI(n)}" x="${(cx - w/2).toFixed(1)}" y="${(bottom - h).toFixed(1)}" width="${w}" height="${h.toFixed(1)}"/>`; }
     function stackSVG(list, w, ghost){
       let y = 296, out = '';
-      list.forEach((k, i) => { out += pic('sw_' + k, 150 + (i % 2 ? 3 : -3), y + 8, k === 'bread' ? 236 : 248); y -= ING[k].h; });
+      list.forEach((k, i) => { out += pic('sw_' + k, 150 + (i % 2 ? 3 : -3), y + 8, k === 'bread' ? 236 : 222); y -= ING[k].h; });
       return `<svg viewBox="0 -20 300 340" width="${w}" height="${w*340/300}">${pic('sw_plate', 150, 318, 300)}${out}</svg>`;
     }
     const wrap = el('div','kitchen tight'); st.appendChild(wrap);
@@ -2810,16 +2820,18 @@ MODES.sandwich = { title:'Սենդվիչ', icon:'🥪', bg:'#7cb342', levels:tru
     function drawCust(){ cust.innerHTML = `<img class="icwho" src="${KI('pl_' + who)}" alt=""><div class="icwant">${hidden ? '<div class="hiddenorder">❓</div>' : stackSVG(order, 210, true)}</div>`; }
     function drawBuild(){ build.innerHTML = stackSVG(stack, 340); }
     drawCust(); drawBuild();
+    var done = false;
     Object.entries(ING).forEach(([k,v])=>{ const b = el('button','ingr', `<img class="kpic" src="${KI('sw_' + k)}" alt="">`); b.setAttribute('aria-label', PH[v.say]);
-      b.onclick = () => { if (stack.length >= 8) return; stack.push(k); drawBuild(); say(v.say); burstAt(build, ['✨']); }; shelf.appendChild(b); });
-    const undo = el('button','ingr','↩️'); undo.setAttribute('aria-label','Հետ'); undo.onclick = () => { stack.pop(); drawBuild(); };
+      b.onclick = () => { if (done || stack.length >= 8) return; stack.push(k); drawBuild(); say(v.say); burstAt(build, ['✨']); }; shelf.appendChild(b); });
+    const undo = el('button','ingr','↩️'); undo.setAttribute('aria-label','Հետ'); undo.onclick = () => { if (done) return; stack.pop(); drawBuild(); };
     const peek = el('button','ingr','👀'); peek.setAttribute('aria-label','Նայել պատվերին'); peek.hidden = lv < 3;
     peek.onclick = () => { if (!hidden) return; firstTry = false; hidden = false; drawCust(); later(()=>{ hidden = true; drawCust(); }, 2500); };
     const bell = el('button','ingr bell','🛎️'); bell.setAttribute('aria-label','Զանգ');
     bell.onclick = () => {
+      if (done) return;
       const ok = stack.length === order.length && stack.every((k,i)=>k===order[i]);
       if (!ok){ firstTry = false; say('sw_wrong'); cust.classList.remove('wrongpulse'); void cust.offsetWidth; cust.classList.add('wrongpulse'); return; }
-      hidden = false; drawCust(); cust.classList.add('happyc'); burstAt(cust, ['💖','⭐','🥪']); say('ic_thanks'); addStar(); petGift('🥪');
+      done = true; hidden = false; drawCust(); cust.classList.add('happyc'); burstAt(cust, ['💖','⭐','🥪']); say('ic_thanks'); addStar(); petGift('🥪');
       const up = levelProgress('sandwich', firstTry);
       later(()=>{ if (up === 'up'){ say('levelup'); burst(innerWidth/2, innerHeight/2); } later(()=>openMode('sandwich'), up === 'up' ? 2400 : 400); }, 2200);
     };
@@ -2962,14 +2974,14 @@ MODES.armenian = { title:'Գաթա և լավաշ', icon:'🫓', bg:'#b5452c', le
       }
       function khoriz(){
         const {box} = scene(); const cv = document.createElement('canvas'); cv.width = S; cv.height = S; const cx = cv.getContext('2d'); let check = 0;
-        const mc = document.createElement('canvas'); mc.width = S; mc.height = S; const mk = mc.getContext('2d'); const khI = new Image(); khI.src = KI('arm_gata_khoriz');
+        const mc = document.createElement('canvas'); mc.width = S; mc.height = S; const mk = mc.getContext('2d'); const khI = new Image(); khI.src = KI('arm_gata_khoriz'); let pend = false;
         box.innerHTML = gataSVG(); say('gt_khoriz');
         rubber(box, (p)=>{
           if (Math.hypot(p.x-250, p.y-250) > 175) return;
           mk.save(); mk.beginPath(); mk.arc(250, 250, 172, 0, Math.PI*2); mk.clip();
           for (let i=0;i<3;i++){ const x = p.x+(Math.random()-.5)*30, y = p.y+(Math.random()-.5)*30, gr = mk.createRadialGradient(x, y, 10, x, y, 34); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)'); mk.fillStyle = gr; mk.beginPath(); mk.arc(x, y, 34, 0, Math.PI*2); mk.fill(); }
           mk.restore(); cx.clearRect(0, 0, S, S); cx.drawImage(mc, 0, 0); if (khI.complete){ cx.globalCompositeOperation = 'source-in'; cx.drawImage(khI, 60, 60, 380, 380); cx.globalCompositeOperation = 'source-over'; }
-          g.crumb = cv.toDataURL(); box.innerHTML = gataSVG();
+          if (!pend){ pend = true; requestAnimationFrame(()=>{ pend = false; g.crumb = cv.toDataURL(); box.innerHTML = gataSVG(); }); }
           if (Date.now() - check > 300){ check = Date.now(); const d = cx.getImageData(0,0,S,S).data; let hit = 0, n = 0;
             for (let a=0;a<360;a+=15) for (let rr=20; rr<160; rr+=25){ const x = Math.round(250+rr*Math.cos(a*Math.PI/180)), y = Math.round(250+rr*Math.sin(a*Math.PI/180)); n++; if (d[(y*S+x)*4+3] > 60) hit++; }
             if (hit/n > .55){ box.onpointermove = null; cursor.hidden = true; praise(); later(fold, 1300); } }
@@ -3023,7 +3035,7 @@ MODES.armenian = { title:'Գաթա և լավաշ', icon:'🫓', bg:'#b5452c', le
     }
     function finish(box, btn){
       addStar(); levelProgress('armenian'); petGift('🫓'); burstAt(box, ['⭐','🌟','💖']);
-      say('k_yum'); btn.hidden = false; btn.textContent = '🔁 Նորից'; btn.onclick = () => openMode('armenian');
+      say('k_yum'); btn.onclick = null; btn.hidden = true; later(()=>{ btn.hidden = false; btn.textContent = '🔁 Նորից'; btn.onclick = () => openMode('armenian'); }, 1800);
     }
     chooser();
     return () => { alive = false; timers.forEach(clearTimeout); cursor.remove(); document.body.classList.remove('kreal'); };
@@ -3550,9 +3562,11 @@ MODES.doll = { title:'Տիկնիկի սրահ', icon:'💄', bg:'#c056e0', level
     const sceneB = el('button','tool big act','🏞️'); sceneB.setAttribute('aria-label','Տեղը');
     sceneB.onclick = () => { commit(()=>{ S.scene = (S.scene + 1) % SCENES.length; }); render(); burstAt(box, [SCENES[S.scene][0],'✨']); say('t_scene'); };
     const photoB = el('button','tool big act','📸'); photoB.setAttribute('aria-label','Լուսանկար');
+    let shooting = false;
     photoB.onclick = () => {
+      if (shooting) return; shooting = true; photoB.classList.add('on');   // one photo at a time
       say('t_photo');
-      setTimeout(()=>{ if (!alive) return;
+      setTimeout(()=>{ shooting = false; photoB.classList.remove('on'); if (!alive) return;
         const fl = el('div','camflash'); document.body.appendChild(fl); setTimeout(()=>fl.remove(), 700);
         const photos = store.get('doll_photos', []); photos.unshift({v:3, s:JSON.parse(JSON.stringify(S))}); store.set('doll_photos', photos.slice(0, 12));
         happy(); addStar(); levelProgress('doll'); setTimeout(()=>alive && say('d_wow'+(1+rnd(3))), 900);
@@ -3609,7 +3623,7 @@ const PLACE_ART = {
   create: `<rect width="1000" height="600" fill="url(#plLav)"/>
     <circle cx="120" cy="120" r="70" fill="#ff7ab8" opacity=".25"/><circle cx="880" cy="160" r="90" fill="#2f9bff" opacity=".18"/><circle cx="520" cy="80" r="50" fill="#ffd21f" opacity=".3"/>
     <g transform="translate(110 130)"><path d="M60 0 L0 260 M60 0 L120 260 M60 0 L60 260" stroke="#8d5a3b" stroke-width="10"/><rect x="0" y="20" width="120" height="110" rx="6" fill="#fff" stroke="#c98d55" stroke-width="6"/>
-      <circle cx="40" cy="70" r="18" fill="#ff7ab8"/><circle cx="78" cy="58" r="14" fill="#2f9bff"/><path d="M20 110 Q60 80 100 110" stroke="#3ccf9a" stroke-width="8" fill="none"/></g>
+      <circle cx="40" cy="70" r="18" fill="#ff7ab8"/><circle cx="78" cy="58" r="14" fill="#2f9bff"/><path d="M28 92 Q60 122 92 92" stroke="#3ccf9a" stroke-width="8" fill="none" stroke-linecap="round"/></g>
     <g transform="translate(760 110)"><ellipse cx="80" cy="90" rx="70" ry="90" fill="#cfe8ff" stroke="#ffc531" stroke-width="12"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${80+86*Math.cos(i*Math.PI/4)}" cy="${90+106*Math.sin(i*Math.PI/4)}" r="7" fill="#fff59d"/>`).join('')}<path d="M50 50 Q70 40 80 60" stroke="#fff" stroke-width="8" opacity=".7" fill="none"/></g>`
 };
 const PLACE_DEFS = `<defs><linearGradient id="plSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#e6f6ff"/></linearGradient>
