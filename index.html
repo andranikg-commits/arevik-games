@@ -4987,6 +4987,23 @@ const BIG = (() => {
 .mcoin.gold{background:radial-gradient(circle at 35% 30%,#fff2b0,#d9a72b)}
 .mnote{width:104px;height:56px;border-radius:8px;color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.35);cursor:pointer;user-select:none}
 .shCounter .mcoin{width:54px;height:54px;font-size:14px}.shCounter .mnote{width:84px;height:46px;font-size:15px}
+.p3{align-items:flex-start}
+.p3 .iso{width:min(640px,calc(100vw - 420px));height:min(620px,calc(100vh - 120px));min-width:300px;min-height:300px;touch-action:none;border-radius:20px;background:rgba(255,255,255,.05)}
+.iso.tgt{width:250px;height:190px;background:rgba(255,255,255,.08);border-radius:16px}
+.iso.thumb{width:150px;height:130px}
+.iso.cnt{width:min(460px,90vw);height:min(420px,calc(100vh - 260px));background:rgba(255,255,255,.05);border-radius:20px}
+.tl3{gap:10px!important;max-width:330px}
+.pal3{display:grid;grid-template-columns:repeat(5,46px);gap:8px}
+.sw3{width:46px;height:46px;border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.35)}.sw3.on{box-shadow:0 0 0 4px #ffd84a;transform:scale(1.08)}
+.row3{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tb3{width:84px;height:62px;border-radius:14px;background:rgba(255,255,255,.14);font-size:24px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.tb3 small{font-size:11px;font-weight:700;margin-top:3px}.tb3.on{background:#3a63d6;box-shadow:0 0 0 3px #ffd84a}
+.tgtwrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.gal3box{max-width:min(860px,94vw);max-height:90vh;overflow:auto}
+.gal3{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;width:min(800px,88vw)}
+.gal3it{background:rgba(255,255,255,.08);border-radius:14px;padding:4px}
+.cntwrap{display:flex;justify-content:center}
+@media (orientation:portrait){.p3 .iso{width:calc(100vw - 40px);height:min(560px,55vh)}}
 @media (max-height:760px){.bgq{font-size:46px;min-height:60px}.bgk{height:58px}.bgpad{grid-template-columns:repeat(3,74px)}}
 `;
   const sty = document.createElement('style'); sty.textContent = css; document.head.appendChild(sty);
@@ -5040,6 +5057,9 @@ const BIG = (() => {
     {id: 'riddle', ic: '🤔', name: 'Հանելուկներ', sub: 'Հանելուկներ ու խորամանկ հարցեր', c: '#c2541f'},
     {id: 'logic', ic: '🧩', name: 'Գլուխկոտրուկներ', sub: 'Թվային շարքեր, բուրգեր, կախարդական քառակուսիներ', c: '#7a3fd6'},
     {id: 'shop', ic: '🛒', name: 'Խանութ ու դրամ', sub: 'Վճարի՛ր, հաշվի՛ր մանրը, գնի՛ր խելացի', c: '#1f8f7a'},
+    {id: 'build3', ic: '🧊', name: '3D կառուցող', sub: 'Կառուցի՛ր ինչ ուզում ես խորանարդներից', c: '#e0782f'},
+    {id: 'plan3', ic: '📐', name: 'Կառուցիր ըստ նախագծի', sub: 'Տուն, դարպաս, հրթիռ, ամրոց…', c: '#3b8fd9'},
+    {id: 'count3', ic: '🔍', name: 'Քանի՞ խորանարդ', sub: 'Պտտի՛ր ու հաշվի՛ր', c: '#a4508b'},
     {id: 'mult', ic: '✖️', name: 'Բազմապատկման աղյուսակ', sub: 'Սովորի՛ր ամբողջ աղյուսակը', c: '#3f7bff'},
     {id: 'robot', ic: '🤖', name: 'Ռոբոտ-ծրագրավորող', sub: 'Գրի՛ր ծրագիր, որ ռոբոտը հավաքի գնդակները', c: '#14a37f'},
     {id: 'scale', ic: '⚖️', name: 'Կախարդական կշեռք', sub: 'Գտի՛ր, թե ինչքան է կշռում ամեն պատկերը', c: '#9b4cff'}];
@@ -5052,6 +5072,9 @@ const BIG = (() => {
     if (id === 'riddle') return `${Object.keys(G('riddle').solved || {}).length}/${RID.length + RIDL.length}`;
     if (id === 'logic') return `Մակ. ${G('logic').level}/6`;
     if (id === 'shop') return `Մակ. ${G('shop').level}/4`;
+    if (id === 'build3') return `💾 ${store.get('big_gallery', []).length}`;
+    if (id === 'plan3') return `${Object.keys(G('plan3').done || {}).length}/${MODELS.length}`;
+    if (id === 'count3') return `Մակ. ${G('count3').level}/5`;
     if (id === 'mult') return `${FACTS.filter(k => (B.stats.facts[k] || [0])[0] >= 4).length}/${FACTS.length}`;
     if (id === 'robot') return `${Object.keys(B.stats.robot).length}/${LEVELS.length}`;
     if (id === 'scale') return `Մակ. ${G('scale').level}/8`;
@@ -5073,7 +5096,7 @@ const BIG = (() => {
     SOON.forEach(([ic, n]) => grid.appendChild(el('div', 'bgcard soon', `<span class="ic" style="font-size:34px">${ic}</span><b>${n}</b><small>Շուտով</small>`)));
     body.append(rk, mis, grid);
   }
-  function open(id){ leave(); cur = id; ({calc, word, mult, robot, scale, sudoku, chess, riddle: riddles, logic, shop})[id](); }
+  function open(id){ leave(); cur = id; ({calc, word, mult, robot, scale, sudoku, chess, riddle: riddles, logic, shop, build3, plan3, count3})[id](); }
 
   /* ================= ⚡ quick maths ================= */
   function genCalc(L){
@@ -5141,7 +5164,7 @@ const BIG = (() => {
         if (streak && streak % 5 === 0) burstAt(qEl, ['🔥', '⭐', '⚡']); i++; drawMeta(); setTimeout(next, 550); }
       else { tries++; streak = 0; sNo(); ans.classList.remove('no'); void ans.offsetWidth; ans.classList.add('no'); dd.children[i].classList.add('no'); drawMeta();
         if (tries >= 2){ st[1]++; save(); msg.textContent = `Ճիշտ պատասխանը՝ ${cq.a}`; E = {key(){}}; setTimeout(() => { i++; next(); }, 1800); }
-        else { msg.textContent = 'Մի՛ շտապիր, նորից փորձիր'; setTimeout(() => E.clear(), 400); } }
+        else { msg.textContent = 'Մի՛ շտապիր, նորից փորձիր'; setTimeout(() => E.clear && E.clear(), 400); } }
     }
     function done(){
       keyFn = null; const sec = Math.round((Date.now() - t0) / 1000), stars = right >= 9 ? 3 : right >= 7 ? 2 : right >= 5 ? 1 : 0;
@@ -5206,7 +5229,7 @@ const BIG = (() => {
         f[2]++; f[3] += t; save(); i++; setTimeout(next, 500); }
       else { tries++; sNo(); ans.classList.remove('no'); void ans.offsetWidth; ans.classList.add('no'); if (i < N) dd.children[i].classList.add('no');
         if (tries === 1){ f[0] = 0; f[2]++; save(); if (!cq.again) qs.push({k: cq.k, again: true}); }
-        msg.textContent = tries >= 2 ? (cq.div ? `${a * b} : ${a} = ${b}։ Գրի՛ր այն։` : `${a} × ${b} = ${a * b}։ Գրի՛ր այն։`) : 'Ոչինչ, նորից փորձիր'; setTimeout(() => E.clear(), 400); }
+        msg.textContent = tries >= 2 ? (cq.div ? `${a * b} : ${a} = ${b}։ Գրի՛ր այն։` : `${a} × ${b} = ${a * b}։ Գրի՛ր այն։`) : 'Ոչինչ, նորից փորձիր'; setTimeout(() => E.clear && E.clear(), 400); }
     }
     function done(){
       keyFn = null; const stars = right >= N - 1 ? 3 : right >= N * .7 ? 2 : right >= N / 2 ? 1 : 0; roundDone('mult', right, N); addStars(stars); if (stars === 3) sWin();
@@ -5359,7 +5382,7 @@ const BIG = (() => {
       if (v === P.v[P.ask]){ ans.classList.add('ok'); sOk(); if (!tries){ right++; dd.children[i].classList.add('ok'); } wrapS.innerHTML = P.eqs.map(e => scaleSvg(e, P.v)).join(''); msg.textContent = '✔ Ճիշտ է'; E = {key(){}}; i++; setTimeout(next, 1700); }
       else { tries++; sNo(); ans.classList.remove('no'); void ans.offsetWidth; ans.classList.add('no'); dd.children[i].classList.add('no');
         if (tries >= 3){ msg.textContent = `Պատասխանը՝ ${P.v[P.ask]}`; wrapS.innerHTML = P.eqs.map(e => scaleSvg(e, P.v)).join(''); E = {key(){}}; i++; setTimeout(next, 2600); }
-        else { msg.textContent = tries === 2 ? '💡 ' + HINT[L] : 'Մտածի՛ր ու նորից փորձիր'; setTimeout(() => E.clear(), 400); } }
+        else { msg.textContent = tries === 2 ? '💡 ' + HINT[L] : 'Մտածի՛ր ու նորից փորձիր'; setTimeout(() => E.clear && E.clear(), 400); } }
     }
     function done(){
       keyFn = null; const stars = right >= 6 ? 3 : right >= 4 ? 2 : right >= 3 ? 1 : 0; let note = '';
@@ -5429,7 +5452,7 @@ const BIG = (() => {
       if (v === P[1]){ ans.classList.add('ok'); sOk(); if (!tries){ right++; dd.children[i].classList.add('ok'); } msg.textContent = '✔ Ճիշտ է'; E = {key(){}}; i++; setTimeout(next, 1300); }
       else { tries++; sNo(); ans.classList.remove('no'); void ans.offsetWidth; ans.classList.add('no'); dd.children[i].classList.add('no'); hintB.style.visibility = '';
         if (tries >= 3){ msg.textContent = `Պատասխանը՝ ${P[1]}։ ${P[2]}`; E = {key(){}}; i++; setTimeout(next, 4500); }
-        else { msg.textContent = 'Կարդա՛ խնդիրը ևս մեկ անգամ ու նորից փորձիր'; setTimeout(() => E.clear(), 400); } }
+        else { msg.textContent = 'Կարդա՛ խնդիրը ևս մեկ անգամ ու նորից փորձիր'; setTimeout(() => E.clear && E.clear(), 400); } }
     }
     function done(){
       keyFn = null; const stars = right >= 6 ? 3 : right >= 4 ? 2 : right >= 3 ? 1 : 0; let note = '';
@@ -5691,7 +5714,7 @@ const BIG = (() => {
       if (v === P.a){ ans.classList.add('ok'); sOk(); if (!tries){ right++; dd.children[i].classList.add('ok'); } msg.textContent = '✔ ' + P.why; E = {key(){}}; i++; setTimeout(next, 2000); }
       else { tries++; sNo(); shake(ans); dd.children[i].classList.add('no');
         if (tries >= 3){ msg.textContent = `Պատասխանը՝ ${P.a}։ ${P.why}`; E = {key(){}}; i++; setTimeout(next, 3500); }
-        else { msg.textContent = tries === 2 ? '💡 ' + P.why : 'Նորից փորձիր'; setTimeout(() => E.clear(), 400); } }
+        else { msg.textContent = tries === 2 ? '💡 ' + P.why : 'Նորից փորձիր'; setTimeout(() => E.clear && E.clear(), 400); } }
     }
     side.appendChild(pad(k => E && E.key(k))); next(); stop = () => { alive = false; };
   }
@@ -5734,7 +5757,191 @@ const BIG = (() => {
       if (v === P.a){ ans.classList.add('ok'); sOk(); if (!tries){ right++; dd.children[i].classList.add('ok'); } msg.textContent = '✔ Ճիշտ է'; E = {key(){}}; i++; setTimeout(next, 1400); }
       else { tries++; sNo(); shake(ans); dd.children[i].classList.add('no');
         if (tries >= 3){ msg.textContent = `Պատասխանը՝ ${fmt(P.a)} (${P.why})`; E = {key(){}}; i++; setTimeout(next, 3500); }
-        else { msg.textContent = tries === 2 ? '💡 ' + P.why : 'Նորից հաշվի՛ր'; setTimeout(() => E.clear(), 400); } }
+        else { msg.textContent = tries === 2 ? '💡 ' + P.why : 'Նորից հաշվի՛ր'; setTimeout(() => E.clear && E.clear(), 400); } }
+    }
+    next(); stop = () => { alive = false; };
+  }
+
+  /* ================= 🧊 3D: a small isometric voxel engine (canvas 2D, no library, works offline) ================= */
+  const C3 = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#8e24aa', '#f5f5f5', '#8d6e63', '#78909c', '#263238'];
+  const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(v * f)))); return `rgb(${c[0]},${c[1]},${c[2]})`; };
+  function Iso(cv, N, H){
+    const ctx = cv.getContext('2d'), S = {N, H, rot: 0, cubes: new Map(), a: 30, ox: 0, oy: 0, hover: null, list: []};
+    const K = (x, y, z) => x + ',' + y + ',' + z;
+    const view = (x, y) => { const n = N - 1; return S.rot === 0 ? [x, y] : S.rot === 1 ? [n - y, x] : S.rot === 2 ? [n - x, n - y] : [y, n - x]; };
+    const world = (vx, vy) => { const n = N - 1; return S.rot === 0 ? [vx, vy] : S.rot === 1 ? [vy, n - vx] : S.rot === 2 ? [n - vx, n - vy] : [n - vy, vx]; };
+    const P = (vx, vy, z) => [S.ox + (vx - vy) * S.a, S.oy + (vx + vy) * S.a / 2 - z * S.a * 1.15];
+    const faces = (vx, vy, z) => ({
+      top: [P(vx, vy, z + 1), P(vx + 1, vy, z + 1), P(vx + 1, vy + 1, z + 1), P(vx, vy + 1, z + 1)],
+      px: [P(vx + 1, vy, z + 1), P(vx + 1, vy + 1, z + 1), P(vx + 1, vy + 1, z), P(vx + 1, vy, z)],
+      py: [P(vx, vy + 1, z + 1), P(vx + 1, vy + 1, z + 1), P(vx + 1, vy + 1, z), P(vx, vy + 1, z)]});
+    function fit(){
+      const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; if (!r.width) return;
+      cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      S.a = Math.min(r.width / (2 * N + 1), r.height / (N + H * 1.15 + 1.2)); S.ox = r.width / 2; S.oy = (r.height - (N + H * 1.15) * S.a) / 2 + H * 1.15 * S.a;
+    }
+    function poly(pts, fill, stroke){ ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); if (fill){ ctx.fillStyle = fill; ctx.fill(); } if (stroke){ ctx.strokeStyle = stroke; ctx.stroke(); } }
+    function draw(){
+      const r = cv.getBoundingClientRect(); ctx.clearRect(0, 0, r.width, r.height); ctx.lineWidth = 1;
+      for (let vx = 0; vx < N; vx++) for (let vy = 0; vy < N; vy++) poly(faces(vx, vy, -1).top, (vx + vy) % 2 ? 'rgba(160,220,140,.55)' : 'rgba(130,200,120,.55)', 'rgba(255,255,255,.25)');
+      S.list = [...S.cubes.entries()].map(([k, c]) => { const [x, y, z] = k.split(',').map(Number), [vx, vy] = view(x, y); return {k, x, y, z, vx, vy, c}; }).sort((p, q) => (p.vx + p.vy) - (q.vx + q.vy) || p.z - q.z);
+      ctx.lineWidth = 1.2;
+      for (const q of S.list){ const f = faces(q.vx, q.vy, q.z), dark = shade(q.c, .45);
+        poly(f.py, shade(q.c, .82), dark); poly(f.px, shade(q.c, .64), dark); poly(f.top, shade(q.c, 1.08), dark); }
+      if (S.hover){ ctx.lineWidth = 3; poly(S.hover, null, '#ffd84a'); }
+    }
+    const inPoly = (x, y, pts) => { let ins = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++){ const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) ins = !ins; } return ins; };
+    function hit(px, py){
+      for (let i = S.list.length - 1; i >= 0; i--){ const q = S.list[i], f = faces(q.vx, q.vy, q.z);
+        for (const nm of ['top', 'px', 'py']) if (inPoly(px, py, f[nm])){
+          const nb = nm === 'top' ? [q.vx, q.vy, q.z + 1] : nm === 'px' ? [q.vx + 1, q.vy, q.z] : [q.vx, q.vy + 1, q.z];
+          const [wx, wy] = nb[0] < N && nb[1] < N ? world(nb[0], nb[1]) : [-1, -1];
+          return {cube: q, face: nm, poly: f[nm], next: nb[0] < N && nb[1] < N && nb[2] < H ? [wx, wy, nb[2]] : null}; } }
+      const u = (px - S.ox) / S.a, v = (py - S.oy) / (S.a / 2), vx = Math.floor((u + v) / 2), vy = Math.floor((v - u) / 2);
+      if (vx >= 0 && vy >= 0 && vx < N && vy < N){ const [wx, wy] = world(vx, vy); return {cube: null, face: 'ground', poly: faces(vx, vy, -1).top, next: [wx, wy, 0]}; }
+      return null;
+    }
+    // is this point drawn by the cube itself (used to make sure nothing is hidden in the counting puzzles)
+    function topVisible(x, y, z){ const [vx, vy] = view(x, y), f = faces(vx, vy, z).top, cx = (f[0][0] + f[2][0]) / 2, cy = (f[0][1] + f[2][1]) / 2; const h = hit(cx, cy); return h && h.cube && h.cube.k === K(x, y, z) && h.face === 'top'; }
+    function groundVisible(x, y){ const [vx, vy] = view(x, y), f = faces(vx, vy, -1).top, cx = (f[0][0] + f[2][0]) / 2, cy = (f[0][1] + f[2][1]) / 2; const h = hit(cx, cy); return h && !h.cube; }
+    return {S, K, fit, draw, hit, topVisible, groundVisible, set(list){ S.cubes = new Map(list.map(([x, y, z, c]) => [K(x, y, z), c])); }, get(){ return [...S.cubes.entries()].map(([k, c]) => k.split(',').map(Number).concat([c])); }};
+  }
+  // shapes are compared up to moving and turning (only around the vertical axis)
+  function norm3(list){ const mx = Math.min(...list.map(q => q[0])), my = Math.min(...list.map(q => q[1])), mz = Math.min(...list.map(q => q[2])); return list.map(([x, y, z, c]) => [x - mx, y - my, z - mz, c].join(',')).sort().join(';'); }
+  function same3(a, b){ if (a.length !== b.length) return false; const t = norm3(b); let cur = a; for (let r = 0; r < 4; r++){ if (norm3(cur) === t) return true; cur = cur.map(([x, y, z, c]) => [-y, x, z, c]); } return false; }
+  function isoPanel(N, H, cls){ const cv = document.createElement('canvas'); cv.className = cls || 'iso'; const iso = Iso(cv, N, H); return {cv, iso}; }
+  function attachBuild(cv, iso, st, onChange){   // tap: add on the face you touched / remove / paint; drag-free so it is precise on the iPad
+    const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    cv.onpointermove = e => { if (e.pointerType === 'touch') return; const h = iso.hit(...pt(e)); iso.S.hover = h ? h.poly : null; iso.draw(); };
+    cv.onpointerleave = () => { iso.S.hover = null; iso.draw(); };
+    cv.onpointerup = e => { const h = iso.hit(...pt(e)); if (!h) return;
+      if (st.mode === 'add'){ if (!h.next){ sNo(); return; } const k = iso.K(...h.next); if (iso.S.cubes.has(k)) return; st.undo.push(iso.get()); iso.S.cubes.set(k, st.col); sTap(); }
+      else if (!h.cube) return; else { st.undo.push(iso.get()); if (st.mode === 'del') iso.S.cubes.delete(h.cube.k); else iso.S.cubes.set(h.cube.k, st.col); sTap(); }
+      if (st.undo.length > 60) st.undo.shift(); iso.draw(); onChange && onChange(); };
+  }
+  function toolPanel(iso, st, extra, onChange){
+    const side = el('div', 'bgside tl3');
+    const pal = el('div', 'pal3'); (st.colors || C3).forEach(c => { const b = el('button', 'sw3' + (c === st.col ? ' on' : '')); b.style.background = c; b.onclick = () => { st.col = c; if (st.mode === 'del') setMode('add'); pal.querySelectorAll('.sw3').forEach(x => x.classList.toggle('on', x === b)); sTap(); }; pal.appendChild(b); });
+    const modes = el('div', 'row3'), mb = {};
+    const setMode = m => { st.mode = m; Object.entries(mb).forEach(([k, b]) => b.classList.toggle('on', k === m)); };
+    [['add', '➕', 'Ավելացնել'], ['del', '➖', 'Հանել'], ['paint', '🖌️', 'Ներկել']].forEach(([k, ic, n]) => { const b = el('button', 'tb3', `${ic}<small>${n}</small>`); b.onclick = () => { setMode(k); sTap(); }; mb[k] = b; modes.appendChild(b); });
+    const view = el('div', 'row3');
+    const rl = el('button', 'tb3', '⟲<small>Պտտել</small>'), rr = el('button', 'tb3', '⟳<small>Պտտել</small>'), un = el('button', 'tb3', '↶<small>Ետ</small>');
+    rl.onclick = () => { iso.S.rot = (iso.S.rot + 3) % 4; iso.draw(); extra && extra.onRot && extra.onRot(); }; rr.onclick = () => { iso.S.rot = (iso.S.rot + 1) % 4; iso.draw(); extra && extra.onRot && extra.onRot(); };
+    un.onclick = () => { const u = st.undo.pop(); if (u){ iso.set(u); iso.draw(); onChange && onChange(); sTap(); } };
+    view.append(rl, rr, un); side.append(pal, modes, view); setMode(st.mode || 'add'); return side;
+  }
+
+  /* ---- 🧊 free builder with a gallery ---- */
+  function build3(){
+    const body = frame('🧊 3D կառուցող', hub), N = 10, H = 9, {cv, iso} = isoPanel(N, H);
+    const st = {mode: 'add', col: C3[0], undo: []}; iso.set(store.get('big_build', []));
+    const save3 = () => store.set('big_build', iso.get());
+    const count = el('div', 'bgmeta'); const upd = () => { count.innerHTML = `<span>🧊 ${iso.S.cubes.size} խորանարդ</span>`; save3(); };
+    attachBuild(cv, iso, st, upd);
+    const side = toolPanel(iso, st, null, upd);
+    const acts = el('div', 'row3'), sv = el('button', 'tb3', '💾<small>Պահել</small>'), gl = el('button', 'tb3', '🖼️<small>Պատկերասրահ</small>'), cl = el('button', 'tb3', '🗑️<small>Մաքրել</small>');
+    sv.onclick = () => { const cubes = iso.get(); if (!cubes.length) return; const g = store.get('big_gallery', []); g.unshift({t: Date.now(), cubes}); store.set('big_gallery', g.slice(0, 18)); toast('💾 Պահված է պատկերասրահում'); sWin();
+      const gg = G('build3'); gg.saved = (gg.saved || 0) + 1; gg.last = Date.now(); if (cubes.length >= 20) addStars(1); save(); };
+    cl.onclick = () => { if (!iso.S.cubes.size) return; st.undo.push(iso.get()); iso.set([]); iso.draw(); upd(); };
+    gl.onclick = () => gallery3(iso, upd);
+    acts.append(sv, gl, cl); side.append(acts, count);
+    const play = el('div', 'bgplay p3'); play.append(cv, side); body.appendChild(play);
+    requestAnimationFrame(() => { iso.fit(); iso.draw(); upd(); }); const ro = new ResizeObserver(() => { iso.fit(); iso.draw(); }); ro.observe(cv);
+    stop = () => ro.disconnect();
+  }
+  function gallery3(iso, upd){
+    const g = store.get('big_gallery', []); const m = el('div', 'bggate'), box = el('div', 'gal3box', '<b>🖼️ Իմ կառույցները</b>'), grid = el('div', 'gal3');
+    if (!g.length) grid.appendChild(el('div', 'bgmsg', 'Դեռ ոչինչ չես պահել'));
+    g.forEach((it, j) => { const {cv: c, iso: s} = isoPanel(10, 9, 'iso thumb'); const b = el('button', 'gal3it'); b.appendChild(c); s.set(it.cubes);
+      b.onclick = () => { iso.set(it.cubes); iso.draw(); upd(); m.remove(); }; grid.appendChild(b); requestAnimationFrame(() => { s.fit(); s.draw(); }); });
+    const cl = el('button', 'bgbtn alt', 'Փակել'); cl.onclick = () => m.remove(); box.append(grid, cl); m.appendChild(box); root.appendChild(m);
+  }
+
+  /* ---- 📐 build the model shown in the blueprint ---- */
+  const MODELS = (() => {
+    const R = C3[0], O = C3[1], Y = C3[2], Gr = C3[3], Bl = C3[4], Pu = C3[5], Wh = C3[6], Br = C3[7], Gy = C3[8];
+    const box = (x0, y0, z0, w, d, h, c) => { const o = []; for (let x = 0; x < w; x++) for (let y = 0; y < d; y++) for (let z = 0; z < h; z++) o.push([x0 + x, y0 + y, z0 + z, c]); return o; };
+    return [
+      {n: 'Աշտարակ', c: box(0, 0, 0, 1, 1, 4, R)},
+      {n: 'Աստիճաններ', c: [...box(0, 0, 0, 1, 1, 1, Bl), ...box(1, 0, 0, 1, 1, 2, Bl), ...box(2, 0, 0, 1, 1, 3, Bl)]},
+      {n: 'Պատ', c: box(0, 0, 0, 4, 1, 2, O)},
+      {n: 'Կամուրջ', c: [...box(0, 0, 0, 1, 1, 2, Gy), ...box(3, 0, 0, 1, 1, 2, Gy), ...box(0, 0, 2, 4, 1, 1, Br)]},
+      {n: 'Ֆուտբոլի դարպաս', c: [...box(0, 0, 0, 1, 1, 3, Wh), ...box(4, 0, 0, 1, 1, 3, Wh), ...box(1, 0, 2, 3, 1, 1, Wh)]},
+      {n: 'Բուրգ', c: [...box(0, 0, 0, 3, 3, 1, O), [1, 1, 1, O]]},
+      {n: 'Ծառ', c: [...box(1, 1, 0, 1, 1, 2, Br), ...box(0, 0, 2, 3, 3, 1, Gr), [1, 1, 3, Gr]]},
+      {n: 'Տուն', c: [...box(0, 0, 0, 3, 3, 2, Y), ...box(0, 1, 2, 3, 1, 1, R)]},
+      {n: 'Մեքենա', c: [...box(0, 0, 0, 4, 2, 1, R), ...box(1, 0, 1, 2, 2, 1, Bl)]},
+      {n: 'Հրթիռ', c: [...box(1, 1, 0, 1, 1, 4, Wh), [0, 1, 0, R], [2, 1, 0, R], [1, 0, 0, R], [1, 2, 0, R], [1, 1, 4, R]].filter((q, i, a) => a.findIndex(p => p[0] === q[0] && p[1] === q[1] && p[2] === q[2]) === i)},
+      {n: 'Աթոռ', c: [[0, 0, 0, Br], [2, 0, 0, Br], [0, 2, 0, Br], [2, 2, 0, Br], ...box(0, 0, 1, 3, 3, 1, Br), ...box(0, 2, 2, 3, 1, 2, Br)]},
+      {n: 'Ամրոց', c: [...box(0, 0, 0, 4, 1, 1, Gy), ...box(0, 3, 0, 4, 1, 1, Gy), ...box(0, 1, 0, 1, 2, 1, Gy), ...box(3, 1, 0, 1, 2, 1, Gy), [0, 0, 1, Gy], [3, 0, 1, Gy], [0, 3, 1, Gy], [3, 3, 1, Gy], [0, 0, 2, R], [3, 0, 2, R], [0, 3, 2, R], [3, 3, 2, R]]},
+      {n: 'Գնացք', c: [...box(0, 0, 0, 3, 1, 2, Gr), [2, 0, 2, Gy], ...box(3, 0, 0, 2, 1, 1, Bl), ...box(5, 0, 0, 2, 1, 1, Pu)]},
+      {n: 'Եկեղեցի', c: [...box(0, 0, 0, 3, 5, 2, Wh), ...box(1, 2, 2, 1, 1, 2, Wh), [1, 2, 4, Y], ...box(0, 0, 2, 3, 1, 1, Gy), ...box(0, 4, 2, 3, 1, 1, Gy)]}
+    ];
+  })();
+  function plan3(){
+    const body = frame('📐 Կառուցիր ըստ նախագծի', hub), g = G('plan3'); g.done = g.done || {};
+    body.appendChild(el('div', 'bgmsg', 'Ընտրի՛ր նախագիծը և կառուցի՛ր ճիշտ նույնը՝ նույն գույներով։ Կարող ես կառուցել ցանկացած տեղում և ցանկացած կողմով։'));
+    const lv = el('div', 'bglevels'), first = MODELS.findIndex((_, i) => !g.done[i]);
+    MODELS.forEach((m, i) => { const s = g.done[i] || 0, lock = i > (first < 0 ? MODELS.length : first + 2);
+      const b = el('button', lock ? 'lock' : '', `${i + 1}<small>${lock ? '🔒' : s ? '⭐'.repeat(s) : m.n}</small>`); b.style.height = '96px'; b.onclick = () => { if (!lock){ sTap(); plan3Level(i); } }; lv.appendChild(b); });
+    body.appendChild(lv);
+  }
+  function plan3Level(i){
+    const M = MODELS[i], body = frame(`📐 ${M.n}`, plan3), g = G('plan3');
+    const {cv: tc, iso: ti} = isoPanel(8, 6, 'iso tgt'); { const w = Math.max(...M.c.map(q => q[0])) + 1, d = Math.max(...M.c.map(q => q[1])) + 1, sx = (8 - w) >> 1, sy = (8 - d) >> 1; ti.set(M.c.map(([x, y, z, c]) => [x + sx, y + sy, z, c])); }
+    const {cv, iso} = isoPanel(8, 7); const st = {mode: 'add', col: M.c[0][3], undo: [], colors: C3}; let checks = 0, alive = true;
+    const info = el('div', 'bgmeta'), msg = el('div', 'bgmsg');
+    const upd = () => { info.innerHTML = `<span>Նախագծում՝ ${M.c.length} 🧊</span><span>Քոնում՝ ${iso.S.cubes.size} 🧊</span>`;
+      if (iso.S.cubes.size === M.c.length && same3(iso.get(), M.c)){ const stars = checks === 0 ? 3 : checks <= 2 ? 2 : 1, was = g.done[i] || 0; if (stars > was){ g.done[i] = stars; addStars(stars - was); } roundDone('plan3', 1, 1); save(); sWin(); burstAt(cv, ['⭐', '🧊', '✨', '🎉']);
+        msg.textContent = '🎉 Ճիշտ նույնն է';
+        setTimeout(() => { if (!alive) return; const s = el('div', 'bgsum', `<div class="big">${'⭐'.repeat(stars)}</div><h2>${M.n}՝ պատրաստ է</h2>`); const row = el('div'); row.style.cssText = 'display:flex;gap:14px;flex-wrap:wrap;justify-content:center';
+          const a1 = el('button', 'bgbtn', i + 1 < MODELS.length ? 'Հաջորդը ➡' : 'Բոլորը պատրաստ են 🏆'), a2 = el('button', 'bgbtn alt', 'Նախագծեր'); a1.onclick = () => i + 1 < MODELS.length ? plan3Level(i + 1) : plan3(); a2.onclick = plan3; row.append(a1, a2); s.appendChild(row); body.innerHTML = ''; body.appendChild(s); }, 1500); } };
+    attachBuild(cv, iso, st, upd);
+    const side = toolPanel(iso, st, null, upd);
+    const chk = el('button', 'bgbtn', '🔍 Ստուգել'); chk.onclick = () => { checks++;
+      const have = iso.get(); if (same3(have, M.c)) return upd();
+      const cols = c => M.c.filter(q => q[3] === c).length, hc = c => have.filter(q => q[3] === c).length, diff = C3.filter(c => cols(c) !== hc(c));
+      sNo(); msg.textContent = have.length !== M.c.length ? `Խորանարդների քանակը տարբեր է՝ պետք է ${M.c.length}` : diff.length ? 'Գույներից մեկի քանակը չի համընկնում' : 'Քանակը ճիշտ է, բայց ձևը մի փոքր տարբեր է։ Պտտի՛ր նախագիծը ու համեմատի՛ր'; };
+    const tw = el('div', 'tgtwrap'), trot = el('button', 'tb3', '⟳<small>Պտտել</small>'); trot.onclick = () => { ti.S.rot = (ti.S.rot + 1) % 4; ti.draw(); }; tw.append(el('div', 'bgmsg', 'Նախագիծ'), tc, trot);
+    side.prepend(tw); side.append(info, chk, msg);
+    const play = el('div', 'bgplay p3'); play.append(cv, side); body.appendChild(play);
+    requestAnimationFrame(() => { iso.fit(); iso.draw(); ti.fit(); ti.draw(); upd(); }); const ro = new ResizeObserver(() => { iso.fit(); iso.draw(); ti.fit(); ti.draw(); }); ro.observe(cv);
+    stop = () => { alive = false; ro.disconnect(); };
+  }
+
+  /* ---- 🔍 how many cubes? (turn the view; nothing is ever fully hidden) ---- */
+  function genCount(L){
+    const n = L <= 2 ? 3 : L <= 4 ? 4 : 5, hmax = L === 1 ? 2 : L <= 3 ? 3 : 4, cv = document.createElement('canvas'); cv.style.cssText = 'position:fixed;left:-2000px;width:420px;height:380px'; document.body.appendChild(cv);
+    const iso = Iso(cv, n, hmax + 1); let out = null;
+    for (let t = 0; t < 200 && !out; t++){
+      const hm = Array.from({length: n * n}, () => rnd(hmax + 1)); const cubes = [], col = pick(C3.slice(0, 6));
+      hm.forEach((h, i) => { for (let z = 0; z < h; z++) cubes.push([i % n, i / n | 0, z, col]); }); if (cubes.length < n) continue;
+      iso.set(cubes); iso.fit(); const ok = hm.every((h, i) => { const x = i % n, y = i / n | 0; for (let r = 0; r < 4; r++){ iso.S.rot = r; iso.draw(); if (h ? iso.topVisible(x, y, h - 1) : iso.groundVisible(x, y)) return true; } return false; });
+      if (ok) out = {cubes, n, H: hmax + 1, a: cubes.length};
+    }
+    cv.remove(); return out;
+  }
+  function count3(){
+    const g = G('count3'), L = g.level, N = 6, body = frame('🔍 Քանի՞ խորանարդ', hub); let i = 0, right = 0, tries = 0, alive = true, E, ans, P, iso, cv, ro;
+    const meta = el('div', 'bgmeta'), dd = dots(N), msg = el('div', 'bgmsg'), wrap = el('div', 'cntwrap'), left = el('div', 'bgside'), side = el('div', 'bgside'), play = el('div', 'bgplay');
+    const rotRow = el('div', 'row3'), rl = el('button', 'tb3', '⟲<small>Պտտել</small>'), rr = el('button', 'tb3', '⟳<small>Պտտել</small>'); rotRow.append(rl, rr);
+    rl.onclick = () => { iso.S.rot = (iso.S.rot + 3) % 4; iso.draw(); }; rr.onclick = () => { iso.S.rot = (iso.S.rot + 1) % 4; iso.draw(); };
+    const q = el('div', 'bgq'); q.style.fontSize = '36px';
+    left.append(meta, dd, wrap, rotRow); play.append(left, side); body.appendChild(play);
+    function next(){
+      if (!alive) return; if (i >= N) return finish(body, 'count3', right, N, {max: 5, up: 5, down: 2});
+      [...dd.children].forEach((d, j) => d.classList.toggle('cur', j === i)); meta.innerHTML = `<span>Մակարդակ ${L}</span><span>✔ ${right}</span>`;
+      P = genCount(L); tries = 0; wrap.innerHTML = ''; ({cv, iso} = isoPanel(P.n, P.H, 'iso cnt')); iso.set(P.cubes); iso.S.rot = rnd(4); wrap.appendChild(cv);
+      requestAnimationFrame(() => { iso.fit(); iso.draw(); });
+      side.innerHTML = ''; q.innerHTML = '<span style="font-size:24px">Քանի՞ խորանարդ կա</span>'; ans = el('span', 'bgans'); q.appendChild(ans); E = entry(ans, 3, check);
+      msg.textContent = 'Պտտի՛ր, որ տեսնես բոլոր կողմերից։ Վերևի խորանարդները կանգնած են ներքևիների վրա'; side.append(q, pad(k => E && E.key(k)), msg);
+    }
+    function check(v){
+      if (v === P.a){ ans.classList.add('ok'); sOk(); if (!tries){ right++; dd.children[i].classList.add('ok'); } msg.textContent = '✔ Ճիշտ է'; E = {key(){}}; i++; setTimeout(next, 1300); }
+      else { tries++; sNo(); shake(ans); dd.children[i].classList.add('no');
+        if (tries >= 3){ msg.textContent = `Պատասխանը՝ ${P.a}`; E = {key(){}}; i++; setTimeout(next, 2600); }
+        else { msg.textContent = tries === 2 ? '💡 Հաշվի՛ր ամեն սյունը առանձին՝ քանի խորանարդ կա իրար վրա' : 'Նորից հաշվի՛ր'; setTimeout(() => E.clear && E.clear(), 400); } }
     }
     next(); stop = () => { alive = false; };
   }
@@ -5769,7 +5976,7 @@ const BIG = (() => {
   return {
     get on(){ return B.on; },
     open(){ shh(); B.on = true; root.hidden = false; hub(); },
-    _levels: LEVELS, _gen: genCalc, _scale: genScale, _word: WORD, _ch: CH, _seq: genSeq, _pyr: genPyr, _magic: genMagic, _sdk: sudokuGen
+    _levels: LEVELS, _gen: genCalc, _scale: genScale, _word: WORD, _ch: CH, _seq: genSeq, _pyr: genPyr, _magic: genMagic, _sdk: sudokuGen, _same3: same3, _models: MODELS, _count: genCount
   };
 })();
 /* ---------- end big world ---------- */
