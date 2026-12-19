@@ -588,6 +588,14 @@ body.kreal .cboard{background:url(kitchen/sm_board.webp) center/100% 100% no-rep
 .pbtns{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:26px;flex-wrap:wrap}
 #start{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:linear-gradient(180deg,var(--sky1),var(--sky2));text-align:center;padding:20px}
 #start h1{margin:0;font-size:54px;font-weight:900;text-wrap:balance}
+.pcards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;max-width:900px}
+.pcard{position:relative;width:150px;padding:14px 10px;border-radius:28px;background:#fff;box-shadow:0 8px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;gap:4px;font-family:inherit}
+.pcard .pav{font-size:56px;line-height:1.1}.pcard b{font-size:24px}.pcard small{font-size:15px;opacity:.7}
+.pcard.cur{box-shadow:0 0 0 5px var(--berry),0 8px 0 rgba(0,0,0,.12)}.pcard.padd{background:rgba(255,255,255,.6)}
+.pdel{position:absolute;right:8px;top:6px;width:30px;height:30px;border-radius:50%;background:#f1f1f1;font-size:16px;line-height:30px}
+.psheet{display:flex;flex-direction:column;gap:10px;align-items:center}
+.pname{font-size:26px;padding:12px 16px;border-radius:16px;border:3px solid #ddd;width:min(360px,80vw);font-family:inherit;text-align:center}
+.prow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.prow .tool.on{box-shadow:0 0 0 4px var(--berry)}
 #start .sun{width:200px;height:200px}
 /* garden */
 .garden{width:100%;max-width:min(1000px, calc((100vh - 330px) * 1.613));max-width:min(1000px, calc((100dvh - 330px) * 1.613));aspect-ratio:1000/620;touch-action:none;border-radius:30px;overflow:hidden;box-shadow:0 10px 0 rgba(43,35,80,.18),0 20px 34px rgba(43,35,80,.2)}
@@ -762,14 +770,16 @@ body[data-sec="kitchen"] .cloud,body[data-sec="create"] .cloud{display:none}
     <div class="pgrid" id="pLetters"></div>
     <h3>Գույներ և թվեր</h3>
     <div class="pgrid" id="pOther"></div>
+    <h3>Առաջընթացը մեկ այլ սարք տեղափոխել</h3>
+    <p class="pnote">Արտահանված ֆայլում կլինի այս սարքի բոլոր երեխաների առաջընթացը։ Մյուս սարքում բացե՛ք նույն էջը ու ներմուծե՛ք ֆայլը։</p>
+    <div class="pbtns"><button class="tool" id="pExport">⬇️ Արտահանել</button><button class="tool" id="pImport">⬆️ Ներմուծել</button></div>
     <div class="pbtns"><button class="big-go" id="parentClose">Փակել</button><button class="tool" id="parentReset">Ջնջել պատմությունը (պահիր)</button></div>
   </div>
 </div>
 <div id="start">
   <div class="sun" id="sunStart"></div>
   <h1>Արևիկի խաղեր</h1>
-  <button class="big-go" id="goBtn">▶ Լուսե</button>
-  <button class="big-go" id="bigBtn" style="background:#1f9d4d;box-shadow:0 10px 0 #136a32;font-size:30px;padding:16px 40px">⚽ Դավիթ</button>
+  <div class="pcards" id="profiles"></div>
 </div>
 
 <script>
@@ -780,11 +790,40 @@ const pick = a => a[rnd(a.length)];
 const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];} return a; };
 const el = (tag, cls, html) => { const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; };
 
+/* ---------- children's profiles: each new child keeps its own progress under its own key prefix ---------- */
+// Լուսե and Դավիթ were here before profiles: they share the old keys (their games never use the same keys), new children get 'p…_'
+const PROF = (() => {
+  const raw = k => { try{ return JSON.parse(localStorage.getItem('arevik__' + k)); }catch(e){ return null; } };
+  let list = raw('profiles');
+  if (!Array.isArray(list) || !list.length){ list = [{id: 'luse', name: 'Լուսե', age: 4, ic: '🌸', pfx: ''}, {id: 'david', name: 'Դավիթ', age: 8, ic: '⚽', pfx: ''}]; try{ localStorage.setItem('arevik__profiles', JSON.stringify(list)); }catch(e){} }
+  const want = new URLSearchParams(location.search).get('p') || raw('cur');
+  const cur = list.find(p => p.id === want) || list[0];
+  return {list, cur, save(){ try{ localStorage.setItem('arevik__profiles', JSON.stringify(this.list)); }catch(e){} }, setCur(p){ this.cur = p; try{ localStorage.setItem('arevik__cur', JSON.stringify(p.id)); }catch(e){} }};
+})();
+const genOf = n => /[աոեէիօ]$/.test(n) ? n + 'յի' : n + 'ի';   // Դավիթ → Դավիթի, Աննա → Աննայի
 /* ---------- storage ---------- */
 const store = {
-  get(k, d){ try{ const v=localStorage.getItem('arevik_'+k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
-  set(k, v){ try{ localStorage.setItem('arevik_'+k, JSON.stringify(v)); }catch(e){} }
+  get(k, d){ try{ const v=localStorage.getItem('arevik_'+PROF.cur.pfx+k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k, v){ try{ localStorage.setItem('arevik_'+PROF.cur.pfx+k, JSON.stringify(v)); }catch(e){} }
 };
+/* ---------- move all progress to another device: a small file, no account ---------- */
+function exportProgress(){
+  const data = {}; for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k && k.startsWith('arevik_')) data[k] = localStorage.getItem(k); }
+  const blob = new Blob([JSON.stringify({app: 'arevik', v: 1, t: new Date().toISOString(), data})], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'arevik-progress-' + today() + '.json';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function importProgress(){
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+  inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return;
+    f.text().then(t => { let o; try{ o = JSON.parse(t); }catch(e){ alert('Ֆայլը չհաջողվեց կարդալ։'); return; }
+      if (!o || o.app !== 'arevik' || !o.data || typeof o.data !== 'object'){ alert('Սա Արևիկի խաղերի առաջընթացի ֆայլ չէ։'); return; }
+      if (!confirm('Այս սարքի բոլոր երեխաների առաջընթացը կփոխարինվի ֆայլի տվյալներով։ Շարունակե՞լ։')) return;
+      Object.keys(localStorage).filter(k => k.startsWith('arevik_')).forEach(k => localStorage.removeItem(k));
+      Object.entries(o.data).forEach(([k, v]) => { if (k.startsWith('arevik_') && typeof v === 'string') try{ localStorage.setItem(k, v); }catch(e){} });
+      location.href = location.pathname; }); };
+  inp.click();
+}
 let stars = store.get('stars', 0);
 const levels = store.get('levels', {});
 
@@ -5127,13 +5166,13 @@ const BIG = (() => {
   }
   function hub(){
     leave();
-    const body = frame('⚽ Դավիթի ակադեմիա', () => { B.on = false; root.hidden = true; $('#start').hidden = false; }, '👤');
+    const body = frame(`⚽ ${genOf(PROF.cur.name)} ակադեմիա`, () => { B.on = false; root.hidden = true; buildStart(); $('#start').hidden = false; }, '👤');
     const k = rankOf(B.stars), nx = RANKS[k + 1];
     const rk = el('div', 'bgrank', `<span class="ic">${RANKS[k][2]}</span><div style="flex:1"><b>${RANKS[k][1]}</b><small>${nx ? `Մինչև «${nx[1]}» կոչումը՝ ${nx[0] - B.stars} ⭐` : 'Ամենաբարձր կոչումն է'}</small>
       <div class="bgbarx"><i style="width:${nx ? Math.round((B.stars - RANKS[k][0]) / (nx[0] - RANKS[k][0]) * 100) : 100}%"></i></div></div>`);
     const par = el('button', 'bgback', '👪'); par.setAttribute('aria-label', 'Ծնողի համար'); par.onclick = gate; rk.appendChild(par);
     const m = B.stats.mission && B.stats.mission.day === today() ? B.stats.mission : {n: 0, done: false};
-    const mis = el('div', 'bgmis', m.done ? '🎯 Օրվա մարզումը կատարված է։ Կեցցե՛ս, Դավի՛թ։' : `🎯 Օրվա մարզում՝ անցի՛ր 3 փուլ (${m.n}/3) ու ստացի՛ր +3 ⭐`);
+    const mis = el('div', 'bgmis', m.done ? `🎯 Օրվա մարզումը կատարված է։ Կեցցե՛ս, ${PROF.cur.name}։` : `🎯 Օրվա մարզում՝ անցի՛ր 3 փուլ (${m.n}/3) ու ստացի՛ր +3 ⭐`);
     // today's suggestion: the game he has not played for the longest time
     const sug = GAMES.slice().sort((a, b) => (G(a.id).last || 0) - (G(b.id).last || 0))[0].id;
     const grid = el('div', 'bggrid');
@@ -6168,6 +6207,9 @@ const BIG = (() => {
       <h3>✖️ Դժվար օրինակներ</h3><p>${S.mult_weak.length ? S.mult_weak.join(', ') : 'Չկան'}</p>
       <h3>Ամփոփում՝ խաղը զարգացնելու համար</h3><p>Պատճենե՛ք ու ուղարկե՛ք Claude-ին. ըստ սրա կավելացվեն նոր խաղեր ու մակարդակներ։</p>`;
     const ta = el('textarea'); ta.readOnly = true; ta.value = 'AREVIK 8+ REPORT ' + today() + '\n' + JSON.stringify(S); wrap.appendChild(ta);
+    const io = el('div', 'row3'); const ex = el('button', 'bgbtn alt', '⬇️ Արտահանել առաջընթացը'), im = el('button', 'bgbtn alt', '⬆️ Ներմուծել');
+    ex.onclick = exportProgress; im.onclick = importProgress; io.append(ex, im);
+    wrap.appendChild(el('h3', '', 'Առաջընթացը մեկ այլ սարք տեղափոխել')); wrap.appendChild(el('p', '', 'Արտահանված ֆայլում կլինի այս սարքի բոլոր երեխաների առաջընթացը։ Մյուս սարքում բացե՛ք նույն էջը ու ներմուծե՛ք ֆայլը։')); wrap.appendChild(io);
     const cp = el('button', 'bgbtn alt', '📋 Պատճենել'); cp.onclick = () => { try{ navigator.clipboard.writeText(ta.value).then(() => toast('Պատճենված է')); }catch(e){ ta.select(); } }; wrap.appendChild(cp);
     body.appendChild(wrap);
   }
@@ -6185,13 +6227,47 @@ if ('serviceWorker' in navigator && location.protocol === 'https:'){
   navigator.serviceWorker.addEventListener('controllerchange', () => { navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('fill')); });
 }
 try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
-$('#goBtn').onclick = () => {
+$('#pExport').onclick = exportProgress; $('#pImport').onclick = importProgress;
+function startSmall(){
   $('#start').hidden = true;
   // unlock audio on iOS within the tap
   initAudio(); wake(); playStart = Date.now();
   findVoice(); say('welcome');
-};
-$('#bigBtn').onclick = () => { $('#start').hidden = true; initAudio(); wake(); BIG.open(); };
+}
+function startBig(){ $('#start').hidden = true; initAudio(); wake(); BIG.open(); }
+/* ---- who is playing: one card per child; 7 and older go to the academy ---- */
+function buildStart(){
+  const box = $('#profiles'); box.innerHTML = '';
+  PROF.list.forEach(p => { const b = el('button', 'pcard' + (p.id === PROF.cur.id ? ' cur' : ''), `<span class="pav">${p.ic}</span><b>${p.name}</b><small>${p.age} տարեկան</small>`);
+    b.onclick = () => enterProfile(p);
+    if (p.pfx){ const x = el('span', 'pdel', '✕'); x.setAttribute('aria-label', 'Ջնջել'); x.onclick = e => { e.stopPropagation(); delProfile(p); }; b.appendChild(x); }
+    box.appendChild(b); });
+  const add = el('button', 'pcard padd', '<span class="pav">➕</span><b>Ավելացնել</b><small>նոր երեխա</small>'); add.onclick = addProfile; box.appendChild(add);
+}
+function enterProfile(p){
+  if (p.pfx !== PROF.cur.pfx){ PROF.setCur(p); location.href = location.pathname + '?p=' + encodeURIComponent(p.id); return; }   // another child's saved data: reload with it
+  PROF.setCur(p); if (p.age >= 7) startBig(); else startSmall();
+}
+function delProfile(p){
+  if (!confirm(`Ջնջե՞լ ${genOf(p.name)} պրոֆիլն ու ամբողջ առաջընթացը։ Սա հնարավոր չէ ետ բերել։`)) return;
+  Object.keys(localStorage).filter(k => k.startsWith('arevik_' + p.pfx)).forEach(k => localStorage.removeItem(k));
+  PROF.list = PROF.list.filter(q => q.id !== p.id); PROF.save();
+  if (PROF.cur.id === p.id){ PROF.setCur(PROF.list[0]); location.href = location.pathname; return; } buildStart();
+}
+function addProfile(){
+  const m = el('div', 'modal'), sh = el('div', 'sheet psheet'); let age = 6, ic = '🦁';
+  sh.innerHTML = '<h2>Նոր երեխա</h2>';
+  const nm = el('input', 'pname'); nm.placeholder = 'Անունը'; nm.maxLength = 16;
+  const ages = el('div', 'prow'); for (let a = 3; a <= 12; a++){ const b = el('button', 'tool' + (a === age ? ' on' : ''), String(a)); b.onclick = () => { age = a; ages.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }; ages.appendChild(b); }
+  const ics = el('div', 'prow'); ['🦁', '🐼', '🦊', '🐯', '🦄', '🐬', '🚀', '⚽', '🌸', '🎨'].forEach(e => { const b = el('button', 'tool' + (e === ic ? ' on' : ''), e); b.onclick = () => { ic = e; ics.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }; ics.appendChild(b); });
+  const note = el('p', 'pnote', 'Մինչև 6 տարեկանները կխաղան Արևիկի խաղերը, 7 և ավելի՝ ակադեմիայում։');
+  const ok = el('button', 'big-go', 'Պահել'), no = el('button', 'tool', 'Չեղարկել');
+  ok.onclick = () => { const n = nm.value.trim(); if (!n){ nm.focus(); return; } const id = 'p' + Date.now().toString(36); PROF.list.push({id, name: n, age, ic, pfx: id + '_'}); PROF.save(); m.remove(); buildStart(); };
+  no.onclick = () => m.remove();
+  sh.append(nm, el('p', 'pnote', 'Տարիքը'), ages, el('p', 'pnote', 'Նկարը'), ics, note, el('div', 'pbtns'));
+  sh.lastChild.append(ok, no); m.appendChild(sh); document.body.appendChild(m); setTimeout(() => nm.focus(), 100);
+}
+buildStart();
 // keep screen awake while playing (optional)
 function wake(){ try{ navigator.wakeLock && navigator.wakeLock.request('screen').catch(()=>{}); }catch(e){} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
