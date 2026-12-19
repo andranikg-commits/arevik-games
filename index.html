@@ -761,6 +761,7 @@ body[data-sec="kitchen"] .cloud,body[data-sec="create"] .cloud{display:none}
   <div class="sun" id="sunStart"></div>
   <h1>Արևիկի խաղեր</h1>
   <button class="big-go" id="goBtn">▶ Սկսել</button>
+  <button class="big-go" id="bigBtn" style="background:#3f4fd6;box-shadow:0 10px 0 #232f8f;font-size:30px;padding:16px 40px">🚀 8+ տարեկանների համար</button>
 </div>
 
 <script>
@@ -802,7 +803,7 @@ function talking(on){ document.querySelectorAll('.sun').forEach(s=>s.classList.t
 function bubble(text){ const b = $('#game').hidden ? $('#homeBubble') : $('#gBubble'); b.textContent = text; }
 let lastSay = null;
 // Web Audio: every clip is decoded once after the first tap, so rapid taps (pop-it, counting) play instantly.
-const AH = {"welcome":"d422c1de","p_color":"7d8112fe","p_animal":"19422b4b","p_shape":"7848dd87","p_letter":"8d80c649","p_count":"c9a81d4c","p_memory":"6c7bcd53","p_pop":"705955bd","p_blocks":"c2f714c4","p_paint":"e5b65dbb","p_draw":"81146a11","p_doll":"80dfe9eb","ok1":"61d24e83","ok2":"aa4ccc48","ok3":"15f05ae2","ok4":"3ffe4f05","ok5":"12e65a57","no1":"1dec3ffb","no2":"dc8b2916","hint":"c6f58223","star":"58468ddf","levelup":"c62a3254","pop_done":"028cfa8e","row":"a20e7107","paint_done":"65375a3b","doll_done":"9e22bbc8","c_red":"e0eab902","c_blue":"51b38bc8","c_yellow":"c8ad1f5e","c_green":"bea31fa8","c_orange":"c882e080","c_purple":"834e85b5","c_pink":"7165341e","c_black":"8ead03a4","c_brown":"2ae64bc7","c_white":"7256951c","n1":"cf545a7c","n2":"14ed607c","n3":"78909c92","n4":"f3edb272","n5":"81ebe1b4","n6":"9e607468","n7":"feba063e","n8":"37981825","n9":"3c5ea96a","n10":"ef6f4780","n11":"e07b63c3","n12":"6faa03bd","n13":"7cc0bf5d","n14":"cd1bff8a","n15":"f2dd1db1","n16":"1ea24a0e","n17":"dc2562ba","n18":"172c8920","n19":"e6dbb907","n20":"91c4642a","a_cat":"80d1445d","a_dog":"64c613c0","a_cow":"36f0d93b","a_horse":"38df1b25","a_sheep":"94783c9e","a_pig":"828c7f27","a_hen":"f023708a","a_rabbit":"dca90d8a","a_bear":"f6ca5daa","a_lion":"cdecad5c","a_elephant":"9ca95554","a_fish":"6446e597","a_bird":"316ad896","a_monkey":"9d745f58","a_frog":"b6ad334d","s_circle":"3b54aea6","s_square":"6b9d6880","s_triangle":"5b5346cb","s_star":"7936960e","s_heart":"10fe2957","s_rect":"60683812","L1":"9e1e234e","L2":"55a44ab4","L3":"72aa94d7","L4":"1b43e6e9","L5":"d7adf0a5","L6":"507997c8","L7":"b0658583","L8":"df95e60d","L9":"f8756afe","L10":"79538472","L11":"ce81e7d3","L12":"0eeba78a","L13":"c8f49378","L14":"81d1b609","L15":"038f7bfa","L16":"ce02ffff","L17":"f5feeb56","L18":"509c0635","L19":"45fd8158","L20":"00ec60c2","L21":"95782a3e","L22":"a4b64022","L23":"85e6d913","L24":"cb1e4982","L25":"06753704","L26":"caf84e12","L27":"e293ee44","L28":"52ea12c0","L29":"5c809eb1","L30":"1b05b014","L31":"0c939bcf","L32":"eec59207","L33":"eefbf38b","L34":"4e2fb554","L35":"aa274267","L36":"7a724543","L37":"c28aed4b","L38":"11c62e02","L39":"fd2e7294","restart":"0872a130","total":"d88a09d0","count_q":"a1c56351","p_pattern":"b16d6652","break":"9ffc3e4b","break_end":"51455a19","W1":"d5a36066","fs1":"b46da26e","W2":"585c98e2","fs2":"8d3d37b4","W3":"08026d7a","fs3":"cc78612d","W4":"00deb5bf","fs4":"09c08183","W5":"78cfa5b8","fs5":"a2708a9d","W6":"1717c91c","fs6":"f8bc6a10","W7":"8ab073f2","fs7":"247d8f6e","W8":"0336e540","fs8":"95e807c2","W9":"5739ea4e","fs9":"952872fd","W10":"e0d98106","fs10":"94a62a7a","W11":"7ae436d9","fs11":"8fb023bf","W12":"0f1b1dca","fs12":"4058cf09","W13":"89e15080","fs13":"b0b7affa","W14":"888ecbfc","fs14":"58d36635","W15":"67a33d3d","fs15":"52eb5699","W16":"8ec032fa","fs16":"e5beaca5","W17":"b9e103a9","fs17":"6d640f99","W18":"ea05183e","fs18":"8b73ed79","W19":"69af1a11","fs19":"567c95d9","W20":"138f24a2","fs20":"ad995919","W21":"523b0f7d","fs21":"d60098c8","W22":"3e4b5839","fs22":"611cdf2a","W23":"8230d6d9","fs23":"f90f38b7","W24":"9c9b49fc","fs24":"4db97a47","W25":"e99df55a","fs25":"c573acbb","W26":"4d81917f","fs26":"5deea0a1","W27":"9bbf1ccb","fs27":"0b924139","W28":"c6b20f0a","fs28":"369c0155","W29":"fb88edc1","fs29":"db52d7cd","W30":"b14001f8","fs30":"1e185161","W31":"a960c108","fs31":"dc8d5da2","W32":"a06fd9ff","W33":"e5135f6a","fs33":"da900a19","W34":"0900ce3d","fs34":"abfeec81","W35":"f66c8ca7","fs35":"d67bcc02","W36":"2aa746fe","fs36":"070e8291","W37":"a7c63ccd","W38":"6656b571","fs38":"ae34e2f8","W39":"cd8bef89","fs39":"f8362e0c","p_trace":"3cbb20a8","op_big":"5cc29c7a","op_small":"4e94520c","op_many":"8ea221f1","op_few":"00725da8","op_biggest":"881745af","op_smallest":"44e30918","p_sort":"02b476aa","t_lip":"de22e4c6","t_shadow":"8d773a4d","t_blush":"3648d5e3","t_cut":"4fd85626","t_grow":"575a5f5e","t_dye":"8956d8e6","t_dress":"02496761","t_acc":"526c4962","t_wipe":"4ab06e4c","here":"093e75b8","home_back":"06bcb0f9","t_nails":"42c918fd","t_mascara":"fb8bea4d","t_face":"5db491cb","t_style":"fc4582fb","t_wash":"6f48b331","t_scene":"6c62c72b","t_photo":"400ce620","t_pickdoll":"2a61e85e","d_wow1":"32d1b57e","d_wow2":"f74ff2f1","d_wow3":"e1a39e4f","d_clean":"bb63b4d8","k_pick":"1977f6a4","k_recipe":"df2600df","k_flour":"8199bf24","k_egg":"71454dda","k_milk":"647d9e13","k_sugar":"88ac0d0f","k_butter":"bb917db5","k_choc":"d5279a71","k_need_eggs":"ef78b990","k_wrong":"56d1aca7","k_enough":"161c520f","k_mix":"4fc9324d","k_pour":"d09a8a06","k_roll":"e978bf30","k_cut":"106a0279","k_bake":"bcd44307","k_wait":"6b3c7a85","k_ready":"299b7ddb","k_cream":"cde9d902","k_top":"24af8894","k_eat":"cf538fdb","k_yum":"77203db9","k_again":"5091635d","s_circle_k":"13e56f3a","k_hot":"a4a715b4","pz_start":"e9a2e71e","pz_sauce":"658bd565","pz_cheese":"881661a0","pz_top":"2f48acca","pz_order":"be45f783","pz_and":"53dbf93f","pz_need":"45a066f8","pz_cut":"8ffc78e7","pz_eat":"468cec48","tp_pep":"56db8a42","tp_mush":"f37cbd82","tp_olive":"541c1c3a","tp_pepper":"ff24663c","tp_tom":"a2f0c89c","tp_basil":"7e39fb00","tp_corn":"db6152c8","ic_want":"aadde742","ic_scoop":"5566a6b7","ic_serve":"b405a142","ic_thanks":"622394c4","ic_wrong":"51e23b0f","ic_next":"74a45987","sm_start":"c7b1a21c","sm_order":"5e515c75","sm_board":"f03324b7","sm_cut":"da033cf7","sm_blend":"765ee145","sm_color":"2b5a73c9","sm_pour":"fc2cced2","sm_deco":"8550648e","fr_straw":"0ee7a0fd","fr_banana":"66ac4b99","fr_blue":"e4efb58b","fr_kiwi":"317855e0","fr_orange":"dfc5f4b3","fr_melon":"4efee643","sw_start":"937e4b50","sw_hide":"b7397449","sw_order":"010dca08","sw_wrong":"bd9c885a","ing_bread":"fd85ed7f","ing_cheese":"d19a7a67","ing_cucumber":"c18a770f","ing_lettuce":"a40bb717","snd_q":"6800129e","snd_cat":"49791d33","snd_dog":"17d46abb","snd_cow":"07726864","snd_sheep":"c1fc202f","snd_hen":"b046a764","snd_frog":"e555285c","snd_lion":"067f99af","snd_pig":"9188c1be","snd_horse":"3b4b9ff9","snd_bird":"e12943fb","add_q":"26cf79f1","lc_q":"177f53bd","sh_obj":"733a1432","mix_ry":"dee290b6","mix_by":"c6347d14","mix_rb":"82dac315","mix_rw":"04391ae6","pzl_pick":"7214718e","pzl_start":"5487daf8","pzl_done":"8c186ab8","pzl_try":"41d38925","pz_remove":"adf07105","pz_toomany":"a86c08fe","arm_pick":"71877c3a","lv_knead":"e6fd2313","lv_roll":"5403564c","lv_tonir":"db52525a","lv_take":"f2f77a5c","lv_more":"269be1a4","lv_wrap":"a9e57a0d","gt_need":"48ac2a90","gt_khoriz":"3bc08d2b","gt_fold":"07b2a3a1","gt_stamp":"aa0ade5b","gt_yolk":"273658db","gt_cut":"9f6d9b85","gt_coin":"fcf7a52b","gt_nocoin":"bb0f5e6a","k_greens":"206118de","gd_start":"99a7c7ba","gd_plant":"0f2e4131","gd_water":"26f7d079","gd_sun":"959a08d0","gd_need":"a54909e0","gd_grow":"edadeb58","gd_bloom":"3af37b6f","gd_ripe":"14c0adbf","gd_harvest":"bb4f8a36","gd_bug":"117989fa","gd_overnight":"89f6df40","gd_tomorrow":"9552f737","pl_tulip":"4cf7897a","pl_sunflower":"ab808824","pl_pumpkin":"23097da1","pl_carrot":"083a07e4","g_colors":"7026d75b","g_animals":"77b4e96f","g_shapes":"63debd2f","g_letters":"e8536840","g_count":"b54cec2b","g_pattern":"3f350139","g_firstsound":"1090b05b","g_trace":"78bd4534","g_opposites":"f9fc5285","g_sort":"608a8c36","g_memory":"8ec8e719","g_popit":"6e8f349a","g_blocks":"dac92ffa","g_puzzle":"e1acf20a","g_garden":"293df956","g_kitchen":"dfb8392d","g_pizza":"a59108f1","g_icecream":"e45451c2","g_smoothie":"850f1541","g_sandwich":"162615ab","g_armenian":"b468aa85","g_paint":"8191d9d9","g_draw":"330fc93b","g_doll":"aaabddea","sec_learn":"63f0729d","sec_play":"7408731f","sec_kitchen":"bf7c9323","sec_create":"c02be576","g_pet":"f9e79989","pet_hi":"f0b5a0a3","pet_hungry":"58830383","pet_dirty":"2d6253a6","pet_sleepy":"34a642b3","pet_bored":"b0ceebd1","pet_yum":"51cb40f9","pet_purr":"9867d034","pet_grow":"a39278d3","pet_soap":"146ab2bc","pet_rinse":"604f0599","pet_clean":"6a67eb1f","pet_night":"8cc85f7e","pet_morning":"b94b00f9","pet_play":"2cc3281c","pet_full":"ceeb22bc","pet_pantry":"4778d830","pet_happy":"954193c0","meow":"43dec1e3","pet_come":"4055b387","g_toypuzzle":"c5a900fa","tz_start":"6b0e6c06","tz_done":"b299f3bf","tz_t_farm":"82b0c3fd","tz_t_zoo":"04edcec0","tz_t_sea":"d6487e12","tz_t_fruit":"4f581ef1","tz_t_cars":"3eb6d871","tz_t_toys":"3d914b03","tz_cow":"569bdad0","tz_pig":"997a7f03","tz_sheep":"392fd150","tz_rooster":"d6ec5068","tz_horse":"3a84206a","tz_goat":"e1a706d4","tz_duck":"f0efef9b","tz_rabbit":"25df3200","tz_elephant":"f2e81909","tz_giraffe":"e42758cd","tz_zebra":"41b7aacb","tz_croc":"b24af5b2","tz_monkey":"15564b66","tz_camel":"3c65c433","tz_kangaroo":"10bb0673","tz_hedgehog":"017cb737","tz_fish":"cbaabef6","tz_octopus":"a3e10739","tz_turtle":"cdaf88cd","tz_dolphin":"efedce04","tz_crab":"47250dbe","tz_whale":"be361702","tz_shark":"6d3c4a56","tz_shell":"acd4faeb","tz_pear":"d8a4cab7","tz_grapes":"2aa8179d","tz_cherry":"b3c1500b","tz_peach":"c708e158","tz_car":"b0d350f8","tz_bus":"d849ff83","tz_train":"237b789d","tz_heli":"143e62f5","tz_bike":"8e86c2c9","tz_boat":"071debe5","tz_fire":"6b40f410","tz_teddy":"e66977b3","tz_ball":"a2070a13","tz_kite":"a30c21be","tz_balloon":"abfee47f","tz_drum":"ece74541","tz_yoyo":"4ff9810c","tz_trumpet":"03d95083","tz_doll":"dd9f8846","t_dry":"b3ce8d83","d_wet":"b5ec84b2","d_dry":"d11e4547","g_poems":"27f23eb8","p_poems":"097ebe17","g_tales":"b69fef19","p_tales":"0a43fff0","g_clay":"fe47bf92","p_clay":"7d7bfd90","clay_pick":"2f2ba258","clay_roll":"2b217273","clay_snake":"e28e8d2c","clay_flat":"6b77f0e5","clay_eyes":"7bcceb8a","clay_done":"138cfa27","clay_free":"afc3f884","clay_m_snowman":"4ae2d3d9","clay_m_caterpillar":"0ade3231","clay_m_flower":"23d82074","clay_m_snail":"b4d6c5e6","clay_m_ladybug":"6208cf59","clay_m_bear":"bdf859a3","clay_m_apple":"5e371766","c_sky":"38c642ca","c_skin":"fbb0a451","clay_m_princess":"4ed144e3","clay_m_deer":"9bef8616","g_tracepic":"e8fa50c0","p_tracepic":"b713a098","tp_next":"ad1024b2","tp_done":"f596cfd2","tp_princess":"ff39cf5e","tp_snowman":"8d7fa0aa","tp_deer":"8f378f6b","tp_castle":"e985d853","tp_flake":"a101ac54","ht_end":"9ed84a89","ht_ulik_t":"c504bc40","ht_ulik_1":"7d0d9bb8","ht_ulik_2":"568b166d","ht_ulik_3":"766d959d","ht_ulik_4":"be88619f","ht_ulik_5":"c1163c66","ht_ulik_6":"102924a3","ht_ulik_7":"29a2b2ba","ht_ulik_8":"3c9edc29","ht_ulik_9":"c4d9669f","ht_ulik_10":"ca4bd5ff","ht_ulik_11":"3dc5da97","ht_ulik_12":"07f235f5","ht_ulik_13":"8f706f2e","ht_ulik_14":"a6d72177","ht_ulik_15":"ad2d13ff","ht_ulik_16":"acc698ec","ht_ulik_17":"5163a25b","ht_ulik_18":"7c095ed5","ht_ulik_19":"5fa53322","ht_ulik_20":"c44d6a8e","ht_ulik_21":"e91d06ae","ht_ulik_22":"2d92c1a2","ht_ulik_23":"ffc50c44","ht_ulik_24":"86033e9c","ht_ulik_25":"0d042ef2","ht_ulik_26":"93f5155b","ht_ulik_27":"98a372d0","ht_ulik_28":"a7f9db62","ht_ulik_29":"1a019ea7","ht_ulik_30":"e7ee25cf","ht_ulik_31":"c26b2dfc","ht_ulik_32":"9cdc72d3","ht_ulik_33":"4a57eb44","ht_ulik_34":"9a78ce59","ht_ulik_35":"da2a1192","ht_ulik_36":"4f8640aa","ht_ulik_37":"97cf03aa","ht_ulik_38":"69817197","ht_ulik_39":"385a625b","ht_aqlori-hravere_t":"3089b502","ht_aqlori-hravere_1":"3a09e1bd","ht_aqlori-hravere_2":"e0c3c3d1","ht_aqlori-hravere_3":"f667000e","ht_aqlori-hravere_4":"76056209","ht_aqlori-hravere_5":"4f9dd513","ht_aqlori-hravere_6":"f26f3b9a","ht_aqlori-hravere_7":"5b376df6","ht_aqlori-hravere_8":"acb0d5ba","ht_aqlori-hravere_9":"dfd87270","ht_tsit_t":"39f62acf","ht_tsit_1":"602fdbe9","ht_tsit_2":"27364b5d","ht_tsit_3":"9c2355d6","ht_tsit_4":"d0454e49","ht_tsit_5":"625e6e06","ht_tsit_6":"9a4da435","ht_tsit_7":"00e8178b","ht_tsit_8":"86cb9d31","ht_tsit_9":"a36d73f1","ht_tsit_10":"f95884f6","ht_tsit_11":"873e9d14","ht_tsit_12":"f6759c80","ht_tsit_13":"b01f59f4","ht_tsit_14":"46a93f9b","ht_tsit_15":"a1150a07","ht_tsit_16":"343a7fc0","ht_tsit_17":"d09087b8","ht_tsit_18":"a081de12","ht_tsit_19":"021e26da","ht_tsit_20":"e70f72c2","ht_tsit_21":"215315c2","ht_tsit_22":"8c30e109","ht_tsit_23":"c4a71330","ht_tsit_24":"df28c2e7","ht_tsit_25":"7ea0573e","ht_tsit_26":"5385f10e","ht_tsit_27":"6e3c31aa","ht_tsit_28":"59cc65aa","ht_tsit_29":"7d4de0ec","ht_tsit_30":"f48e9287","ht_tsit_31":"74864cdd","ht_tsit_32":"8e99c81f","ht_tsit_33":"41248d47","ht_tsit_34":"5860d3a2","ht_tsit_35":"5359f43f","ht_tsit_36":"f21d99e0","ht_tsit_37":"dd0d57c1","ht_tsit_38":"5fd240e2","ht_tsit_39":"fa4e17ba","ht_tsit_40":"c3a65162","ht_tsit_41":"af26c7da","ht_tsit_42":"7ba79c87","ht_tsit_43":"c2bec169","ht_tsit_44":"a275cab5","ht_tsit_45":"3679d367","ht_tsit_46":"b03d6c27","ht_tsit_47":"7e6e7a24","ht_champordnere_t":"c4bccb88","ht_champordnere_1":"9fde86ad","ht_champordnere_2":"b37a76c4","ht_champordnere_3":"4726a19f","ht_champordnere_4":"c0dc2027","ht_champordnere_5":"8cd1cae8","ht_champordnere_6":"32990572","ht_champordnere_7":"3b997607","ht_champordnere_8":"db4c8bd0","ht_champordnere_9":"10065b72","ht_champordnere_10":"e85d4fd4","ht_champordnere_11":"5f8704fd","ht_champordnere_12":"39d3b19c","ht_champordnere_13":"93754fca","ht_champordnere_14":"93c6b7a1","ht_champordnere_15":"06f46adf","ht_champordnere_16":"1557b4fc","ht_champordnere_17":"b5400fac","ht_champordnere_18":"1102ba69","ht_champordnere_19":"0cccca73","ht_champordnere_20":"93a3fb84","ht_champordnere_21":"9c392414","ht_champordnere_22":"bab88805","ht_champordnere_23":"88563788","ht_champordnere_24":"5c148f52","ht_champordnere_25":"03ff6894","ht_champordnere_26":"27207254","ht_sutasane_t":"4693eebb","ht_sutasane_1":"3e8e2b19","ht_sutasane_2":"58d9ed04","ht_sutasane_3":"a87814b4","ht_sutasane_4":"d53be858","ht_sutasane_5":"817d6378","ht_sutasane_6":"dd0c2a4e","ht_sutasane_7":"e58c9aa1","ht_sutasane_8":"417c0bf6","ht_sutasane_9":"b38d3c4b","ht_sutasane_10":"b4a09d25","ht_sutasane_11":"5afa2724","ht_sutasane_12":"cb2608a8","ht_sutasane_13":"bcc6bc06","ht_sutasane_14":"3d0912fc","ht_sutasane_15":"348b9c51","ht_sutasane_16":"3f63e0c6","ht_sutasane_17":"1536f256","ht_sutasane_18":"eca43f08","ht_sutasane_19":"a4945c1d","ht_sutasane_20":"bfb55202","ht_sutasane_21":"4f09339b","ht_sutasane_22":"a6403418","ht_sutasane_23":"f38d710f","ht_shaghgam_t":"352aaa10","ht_shaghgam_1":"2c3a7dc3","ht_shaghgam_2":"f7d5249c","ht_shaghgam_3":"4f646e76","ht_shaghgam_4":"ab0c4817","ht_shaghgam_5":"371584db","ht_shaghgam_6":"0dc552c1","ht_shaghgam_7":"fd0ca6ed","ht_shaghgam_8":"c6b4fb48","ht_shaghgam_9":"32f8c94d","ht_shaghgam_10":"91c5cb39","ht_shaghgam_11":"f3d21d00","ht_shaghgam_12":"80270146","ht_shaghgam_13":"5791f54c","ht_shaghgam_14":"45ecd93a","ht_shaghgam_15":"d0161042","ht_shaghgam_16":"9bf43e82","ht_shaghgam_17":"01b57930","ht_shaghgam_18":"2fba0450","ht_shaghgam_19":"9525a49a","ht_shaghgam_20":"ebe4c96b","ht_blitik_t":"9c161aa2","ht_blitik_1":"f8b2c3bb","ht_blitik_2":"1bd240c7","ht_blitik_3":"cdc74155","ht_blitik_4":"fb47bed9","ht_blitik_5":"00196fb9","ht_blitik_6":"e4fbbb29","ht_blitik_7":"3e78352d","ht_blitik_8":"707e8845","ht_blitik_9":"4987dabf","ht_blitik_10":"9fe7551a","ht_blitik_11":"2799663d","ht_blitik_12":"577a9e77","ht_blitik_13":"581377a1","ht_blitik_14":"bbbcfa47","ht_blitik_15":"9e0f1bd8","ht_blitik_16":"95fc0a3a","ht_blitik_17":"233d8e6f","ht_blitik_18":"50c0f067","ht_blitik_19":"6e8ff159","ht_blitik_20":"0fbf7772","ht_blitik_21":"85f10790","ht_blitik_22":"71a4906b","ht_blitik_23":"b8b62967","ht_blitik_24":"d0b006f9","ht_blitik_25":"3ab0def8","ht_blitik_26":"40ec856a","ht_blitik_27":"37900fb9","ht_blitik_28":"d3ec851d","ht_blitik_29":"d3b10c66","ht_blitik_30":"1b89ccfa","ht_blitik_31":"0be04035","ht_blitik_32":"c8a787bd","ht_blitik_33":"d2dc3272","ht_blitik_34":"98326dc2","ht_blitik_35":"e7325c70","ht_blitik_36":"2bb5b3c8","ht_blitik_37":"9196be9e","ht_blitik_38":"1a152d74","ht_ereq-xochkor_t":"377baeb8","ht_ereq-xochkor_1":"eb14fd7a","ht_ereq-xochkor_2":"13d9a34d","ht_ereq-xochkor_3":"bc37fe68","ht_ereq-xochkor_4":"3d75f9a4","ht_ereq-xochkor_5":"7db96ebc","ht_ereq-xochkor_6":"83bda439","ht_ereq-xochkor_7":"27398862","ht_ereq-xochkor_8":"841ccd57","ht_ereq-xochkor_9":"29789c6d","ht_ereq-xochkor_10":"104fc117","ht_ereq-xochkor_11":"f0f28899","ht_ereq-xochkor_12":"213e4d00","ht_ereq-xochkor_13":"249ff11c","ht_ereq-xochkor_14":"ea9b11ec","ht_ereq-xochkor_15":"0a390c59","ht_ereq-xochkor_16":"f9037ed9","ht_voske-dzu_t":"1d8b8eab","ht_voske-dzu_1":"41fa2e22","ht_voske-dzu_2":"413336c3","ht_voske-dzu_3":"956703ff","ht_voske-dzu_4":"bd8af228","ht_voske-dzu_5":"c79af567","ht_voske-dzu_6":"bc1a810b","ht_voske-dzu_7":"3affe35c","ht_voske-dzu_8":"d231f47e","ht_voske-dzu_9":"61e3f308","ht_voske-dzu_10":"05f1a33e","ht_voske-dzu_11":"64577587","ht_voske-dzu_12":"0f2c60a0","ht_karmir-glxark_t":"00fb0dea","ht_karmir-glxark_1":"339bbfce","ht_karmir-glxark_2":"de762c95","ht_karmir-glxark_3":"6f132ad5","ht_karmir-glxark_4":"641a82ee","ht_karmir-glxark_5":"30ccefc1","ht_karmir-glxark_6":"0f883d0e","ht_karmir-glxark_7":"bf4550a4","ht_karmir-glxark_8":"9e2be9ce","ht_karmir-glxark_9":"ac31f105","ht_karmir-glxark_10":"d3b5e6e1","ht_karmir-glxark_11":"a8b93d46","ht_karmir-glxark_12":"76a47125","ht_karmir-glxark_13":"3778bb7a","ht_karmir-glxark_14":"db1fe915","ht_karmir-glxark_15":"6fcac293","ht_karmir-glxark_16":"0340ff2e","ht_karmir-glxark_17":"1348d814","ht_karmir-glxark_18":"01540ee9","ht_karmir-glxark_19":"d96f9b44","ht_karmir-glxark_20":"abf335a4","ht_karmir-glxark_21":"7ed3f20f","ht_karmir-glxark_22":"6b8c7c05","ht_karmir-glxark_23":"2dd7be83","ht_karmir-glxark_24":"c842c35d","ht_karmir-glxark_25":"2ec6575a","ht_karmir-glxark_26":"21f0a94f","ht_tnake_t":"a453b7e5","ht_tnake_1":"4010b77f","ht_tnake_2":"96fefd8b","ht_tnake_3":"153ab36b","ht_tnake_4":"cc49fd6f","ht_tnake_5":"95679483","ht_tnake_6":"41d9ce58","ht_tnake_7":"b65c626f","ht_tnake_8":"ed18d111","ht_tnake_9":"3ddce838","ht_tnake_10":"6a8b36ae","ht_tnake_11":"ac3e1019","ht_tnake_12":"ba2f292e","ht_tnake_13":"d9d6fe99","ht_tnake_14":"c2bb0e2d","ht_tnake_15":"ae9c07ed","ht_tnake_16":"5466170e","ht_tnake_17":"62c89cce","ht_tnake_18":"a0862ab4","ht_tnake_19":"00d34d58","ht_tnake_20":"806287f7","ht_tnake_21":"4b6d90e8","ht_tnake_22":"20a929a5","ht_tnake_23":"ad746bdc","ht_tnake_24":"6fdae89c","ht_tnake_25":"f8c1e92d","ht_tnake_26":"5e05c2f7","ht_tnake_27":"358fe178","ht_tnake_28":"1c4b68ad","ht_tnake_29":"87896837","clay_tapeye":"ddd7cf5f","clay_this":"cb74393f","vr_together":"2d57586c","vr_bravo":"29e90f2d","vr_learned":"1932402e","vr_krunkner_t":"b3a651d2","vr_krunkner_1":"f301473e","vr_krunkner_2":"0003d9c7","vr_krunkner_3":"6d199644","vr_krunkner_4":"fb70c607","vr_hurin-tsit_t":"fe62e448","vr_hurin-tsit_1":"dd5d42cf","vr_hurin-tsit_2":"a0408326","vr_hurin-tsit_3":"e109089f","vr_hurin-tsit_4":"edd1c790","vr_hurin-tsit_5":"0aa74404","vr_hurin-tsit_6":"d6beb8ad","vr_amp-u-sar_t":"a157e4e0","vr_amp-u-sar_1":"256b801e","vr_amp-u-sar_2":"0fc5c3d0","vr_amp-u-sar_3":"4eb2f5ea","vr_amp-u-sar_4":"e68db54d","vr_amp-u-sar_5":"c3984162","vr_amp-u-sar_6":"82a4deeb","vr_amp-u-sar_7":"39b0ba62","vr_amp-u-sar_8":"af101d32","vr_amp-u-sar_9":"21a0f062","vr_amp-u-sar_10":"36b695ee","vr_tsitiki-ororq_t":"e4cd18df","vr_tsitiki-ororq_1":"ce7c325d","vr_tsitiki-ororq_2":"3ff4b6eb","vr_tsitiki-ororq_3":"cfc57418","vr_tsitiki-ororq_4":"2baf7ed7","vr_tsitiki-ororq_5":"107f7e6f","vr_tsitiki-ororq_6":"62ec2198","vr_tsitiki-ororq_7":"08640ad1","vr_tsitiki-ororq_8":"8d1e9433","vr_tsitiki-ororq_9":"ef752b5f","vr_tsitiki-ororq_10":"164365fa","vr_tsitiki-ororq_11":"8bd0c3fe","vr_tsitiki-ororq_12":"c3512314","vr_artutik_t":"983cd02d","vr_artutik_1":"1a81099e","vr_artutik_2":"88272818","vr_artutik_3":"cc917fc1","vr_artutik_4":"dc95f2f5","vr_artutik_5":"d2395363","vr_artutik_6":"c0a27a9e","vr_artutik_7":"17e65f42","vr_artutik_8":"2fcd8a71","vr_arajin-dzyun_t":"b71abef5","vr_arajin-dzyun_1":"d76efb98","vr_arajin-dzyun_2":"17af2f66","vr_arajin-dzyun_3":"4ea74fab","vr_arajin-dzyun_4":"6b68036c","vr_arajin-dzyun_5":"1b9d0fb5","vr_arajin-dzyun_6":"b1fb4442","vr_arajin-dzyun_7":"908e46c4","vr_arajin-dzyun_8":"4cd4b2ef","vr_arajin-dzyun_9":"3b2acb1a","vr_arajin-dzyun_10":"1ffcf787","vr_arajin-dzyun_11":"f69b799c","vr_arajin-dzyun_12":"f71638f9","vr_arajin-dzyun_13":"b1f7e4e5","vr_arajin-dzyun_14":"90da0f7a","vr_qamin_t":"0d1aea05","vr_qamin_1":"8662b195","vr_qamin_2":"b37f7302","vr_qamin_3":"0ca1f7ae","vr_qamin_4":"a6ec022c","vr_qamin_5":"8dab3d45","vr_qamin_6":"a3c0bf89","vr_qamin_7":"408cf4f0","vr_qamin_8":"259b63b3","vr_qamin_9":"260ef184","vr_qamin_10":"6695c751","vr_qamin_11":"4c536ac9","vr_qamin_12":"994550e1","vr_qamin_13":"7ccd552f","vr_shun-katu_t":"901551e7","vr_shun-katu_1":"49359b52","vr_shun-katu_2":"4fe82d50","vr_shun-katu_3":"b02a1227","vr_shun-katu_4":"be40d4a3","vr_shun-katu_5":"9726a38d","vr_shun-katu_6":"f0918fa7","vr_shun-katu_7":"2c459dfe","vr_shun-katu_8":"30e169f1","vr_shun-katu_9":"76ceb399","vr_shun-katu_10":"eba3e2bf","vr_shun-katu_11":"59cfb46d","vr_shun-katu_12":"b9b06802","vr_shun-katu_13":"9f627281","vr_shun-katu_14":"639dd919","vr_shun-katu_15":"2b035f8c","vr_shun-katu_16":"be2f2d76","vr_shun-katu_17":"a0747ea2","vr_shun-katu_18":"b30c656f","vr_shun-katu_19":"29d04b1e","vr_shun-katu_20":"e1528435","vr_shun-katu_21":"42e61597","vr_shun-katu_22":"d5fc9d31","vr_shun-katu_23":"e11882f6","vr_shun-katu_24":"9113e755","vr_shun-katu_25":"6098e88d","vr_shun-katu_26":"63fb0b46","vr_shun-katu_27":"f610c6c9","vr_shun-katu_28":"821ebdc2","vr_shun-katu_29":"f9d5311c","vr_shun-katu_30":"15d15c59","vr_shun-katu_31":"f45af112","vr_shun-katu_32":"31d021a1","vr_aregak_t":"29f81254","vr_aregak_1":"cd42fac0","vr_aregak_2":"1d341093","vr_aregak_3":"f3e26ad8","vr_aregak_4":"669ff0e7","vr_aregak_5":"b1435ad7","vr_aregak_6":"b3a59350","vr_aregak_7":"aa8abe90","vr_aregak_8":"8ad6770c","vr_aregak_9":"55caf9a1","vr_aregak_10":"f9ded722","vr_aregak_11":"ddca0096","vr_aregak_12":"7a0b0838","vr_aregak_13":"0d293a47","vr_aregak_14":"b85f6c39","vr_enkeraser-eghjerunere_t":"1fe5464c","vr_enkeraser-eghjerunere_1":"81d4f8c6","vr_enkeraser-eghjerunere_2":"121a05eb","vr_enkeraser-eghjerunere_3":"354899ed","vr_enkeraser-eghjerunere_4":"0458d8de","vr_enkeraser-eghjerunere_m":"0003f5a7","vr_erku-dzagik_t":"a19bc65d","vr_erku-dzagik_1":"902cf2df","vr_erku-dzagik_2":"5d3fc451","vr_erku-dzagik_3":"51bd7304","vr_erku-dzagik_4":"7dce9e78","vr_erku-dzagik_5":"6a54dd75","vr_erku-dzagik_m":"e43fe4b1","vr_erku-ayts_t":"89bd8968","vr_erku-ayts_1":"4535aafe","vr_erku-ayts_2":"b33f0b23","vr_erku-ayts_3":"14fa615f","vr_erku-ayts_4":"1cf49041","vr_erku-ayts_5":"389001ce","vr_erku-ayts_6":"5298e385","vr_erku-ayts_7":"829b8b2d","vr_erku-ayts_8":"d3070299","vr_erku-ayts_m":"84c4b956","vr_kria-napastak_t":"34ee1916","vr_kria-napastak_1":"18d133f1","vr_kria-napastak_2":"5ffacdcc","vr_kria-napastak_3":"b97a1e96","vr_kria-napastak_4":"cab7d155","vr_kria-napastak_5":"26dcfba5","vr_kria-napastak_6":"6ad5a439","vr_kria-napastak_m":"f65d3c5a","vr_aryuts-muk_t":"81272235","vr_aryuts-muk_1":"5f9364fa","vr_aryuts-muk_2":"ea47c169","vr_aryuts-muk_3":"2ce3fcc9","vr_aryuts-muk_4":"977bf20c","vr_aryuts-muk_5":"6d062851","vr_aryuts-muk_6":"1d8fa2d0","vr_aryuts-muk_7":"97168e4a","vr_aryuts-muk_m":"4fb1c875","vr_aghves-khaghogh_t":"8cba1ccf","vr_aghves-khaghogh_1":"cb0a3e06","vr_aghves-khaghogh_2":"a5444717","vr_aghves-khaghogh_3":"0cc6cc6f","vr_aghves-khaghogh_4":"163a0231","vr_aghves-khaghogh_5":"f11b7368","vr_aghves-khaghogh_m":"3ceba77f","vr_agrav-saphor_t":"135d7964","vr_agrav-saphor_1":"da91d265","vr_agrav-saphor_2":"593b8804","vr_agrav-saphor_3":"9a02ad17","vr_agrav-saphor_4":"2c328803","vr_agrav-saphor_5":"2b98ae4d","vr_agrav-saphor_6":"8c6048b4","vr_agrav-saphor_m":"30bcb9a5","vr_chpur-mrjyun-khnko_t":"309d31bd","vr_chpur-mrjyun-khnko_1":"a31b7e95","vr_chpur-mrjyun-khnko_2":"6c2acfc4","vr_chpur-mrjyun-khnko_3":"3b879069","vr_chpur-mrjyun-khnko_4":"c6ac5130","vr_chpur-mrjyun-khnko_5":"8830d25a","vr_chpur-mrjyun-khnko_6":"3c7e1004","vr_chpur-mrjyun-khnko_7":"91210890","vr_chpur-mrjyun-khnko_8":"84f764da","vr_chpur-mrjyun-khnko_9":"511d9d94","vr_chpur-mrjyun-khnko_10":"20ab4c2f","vr_chpur-mrjyun-khnko_11":"b5439a29","vr_chpur-mrjyun-khnko_12":"10abc063","vr_chpur-mrjyun-khnko_13":"8323c538","vr_chpur-mrjyun-khnko_14":"5da7638a","vr_chpur-mrjyun-khnko_15":"97c2c392","vr_chpur-mrjyun-khnko_16":"0764f27a","vr_chpur-mrjyun-khnko_17":"13de30a2","vr_chpur-mrjyun-khnko_18":"e6f212c3","vr_chpur-mrjyun-khnko_19":"19b28c3a","vr_chpur-mrjyun-khnko_m":"07aeb5dd","vr_mrjyun-chpur_t":"82d61299","vr_mrjyun-chpur_1":"9f652399","vr_mrjyun-chpur_2":"93f5a1fe","vr_mrjyun-chpur_3":"ca78d9c8","vr_mrjyun-chpur_4":"a3e75eb9","vr_mrjyun-chpur_5":"e05cc376","vr_mrjyun-chpur_6":"679e2a83","vr_mrjyun-chpur_m":"8ec8af97","g_beauty":"63267f04","p_beauty":"4c17d67b","mk_hi":"89a4e870","mk_wash":"89c1800a","mk_rinse":"69852ea8","mk_mask":"30ae3152","mk_wipe":"aced6028","mk_shadow":"097ff778","mk_more":"387388f4","mk_open":"164b735c","mk_lip":"f1751afd","mk_blush":"349aecd4","mk_other":"828a20e2","mk_sparkle":"26b3c960","mk_acc":"d48afbc6","mk_here_lip":"ea6429d5","mk_here_eye":"6c4b6ef6","mk_here_cheek":"28888d35","mk_here_face":"a2bfc846","mk_wow1":"b0edbb14","mk_wow2":"9d29ef28","mk_wow3":"58af3371","mk_next":"82e11b7b","mk_mirror":"11b61356","mk_click":"fc19270c","mk_great":"763831f0","mk_again":"1d89b40c","mk_tickle":"9ede6de1","mk_nails":"33dcd087","mk_here_nail":"8d73eae5","mk_hair":"9510f25e","mk_style":"c2401af2","mk_here_hair":"d0fa9c9a","mk_dress":"4dd0c82c","mk_here_dress":"9ada6db5","mk_shoes":"931a5b61","mk_here_shoes":"d755268e"}; // content hash per clip (filled by build), so the iPad never plays an old cached clip
+const AH = {"welcome":"d422c1de","p_color":"7d8112fe","p_animal":"19422b4b","p_shape":"7848dd87","p_letter":"8d80c649","p_count":"c9a81d4c","p_memory":"6c7bcd53","p_pop":"705955bd","p_blocks":"c2f714c4","p_paint":"e5b65dbb","p_draw":"81146a11","p_doll":"80dfe9eb","ok1":"61d24e83","ok2":"aa4ccc48","ok3":"15f05ae2","ok4":"3ffe4f05","ok5":"12e65a57","no1":"1dec3ffb","no2":"dc8b2916","hint":"c6f58223","star":"58468ddf","levelup":"c62a3254","pop_done":"028cfa8e","row":"a20e7107","paint_done":"65375a3b","doll_done":"9e22bbc8","c_red":"e0eab902","c_blue":"51b38bc8","c_yellow":"c8ad1f5e","c_green":"bea31fa8","c_orange":"c882e080","c_purple":"834e85b5","c_pink":"7165341e","c_black":"8ead03a4","c_brown":"2ae64bc7","c_white":"7256951c","n1":"cf545a7c","n2":"14ed607c","n3":"78909c92","n4":"f3edb272","n5":"81ebe1b4","n6":"9e607468","n7":"feba063e","n8":"37981825","n9":"3c5ea96a","n10":"ef6f4780","n11":"e07b63c3","n12":"6faa03bd","n13":"7cc0bf5d","n14":"cd1bff8a","n15":"f2dd1db1","n16":"1ea24a0e","n17":"dc2562ba","n18":"172c8920","n19":"e6dbb907","n20":"91c4642a","a_cat":"80d1445d","a_dog":"64c613c0","a_cow":"36f0d93b","a_horse":"38df1b25","a_sheep":"94783c9e","a_pig":"828c7f27","a_hen":"f023708a","a_rabbit":"dca90d8a","a_bear":"f6ca5daa","a_lion":"cdecad5c","a_elephant":"9ca95554","a_fish":"6446e597","a_bird":"316ad896","a_monkey":"9d745f58","a_frog":"b6ad334d","s_circle":"3b54aea6","s_square":"6b9d6880","s_triangle":"5b5346cb","s_star":"7936960e","s_heart":"10fe2957","s_rect":"60683812","L1":"9e1e234e","L2":"55a44ab4","L3":"72aa94d7","L4":"1b43e6e9","L5":"d7adf0a5","L6":"507997c8","L7":"b0658583","L8":"df95e60d","L9":"f8756afe","L10":"79538472","L11":"ce81e7d3","L12":"0eeba78a","L13":"c8f49378","L14":"81d1b609","L15":"038f7bfa","L16":"ce02ffff","L17":"f5feeb56","L18":"509c0635","L19":"45fd8158","L20":"00ec60c2","L21":"95782a3e","L22":"a4b64022","L23":"85e6d913","L24":"cb1e4982","L25":"06753704","L26":"caf84e12","L27":"e293ee44","L28":"52ea12c0","L29":"5c809eb1","L30":"1b05b014","L31":"0c939bcf","L32":"eec59207","L33":"eefbf38b","L34":"4e2fb554","L35":"aa274267","L36":"7a724543","L37":"c28aed4b","L38":"11c62e02","L39":"fd2e7294","restart":"0872a130","total":"d88a09d0","count_q":"a1c56351","p_pattern":"b16d6652","break":"9ffc3e4b","break_end":"51455a19","W1":"d5a36066","fs1":"b46da26e","W2":"585c98e2","fs2":"8d3d37b4","W3":"08026d7a","fs3":"cc78612d","W4":"00deb5bf","fs4":"09c08183","W5":"78cfa5b8","fs5":"a2708a9d","W6":"1717c91c","fs6":"f8bc6a10","W7":"8ab073f2","fs7":"247d8f6e","W8":"0336e540","fs8":"95e807c2","W9":"5739ea4e","fs9":"952872fd","W10":"e0d98106","fs10":"94a62a7a","W11":"7ae436d9","fs11":"8fb023bf","W12":"0f1b1dca","fs12":"4058cf09","W13":"89e15080","fs13":"b0b7affa","W14":"888ecbfc","fs14":"58d36635","W15":"67a33d3d","fs15":"52eb5699","W16":"8ec032fa","fs16":"e5beaca5","W17":"b9e103a9","fs17":"6d640f99","W18":"ea05183e","fs18":"8b73ed79","W19":"69af1a11","fs19":"567c95d9","W20":"138f24a2","fs20":"ad995919","W21":"523b0f7d","fs21":"d60098c8","W22":"3e4b5839","fs22":"611cdf2a","W23":"8230d6d9","fs23":"f90f38b7","W24":"9c9b49fc","fs24":"4db97a47","W25":"e99df55a","fs25":"c573acbb","W26":"4d81917f","fs26":"5deea0a1","W27":"9bbf1ccb","fs27":"0b924139","W28":"c6b20f0a","fs28":"369c0155","W29":"fb88edc1","fs29":"db52d7cd","W30":"b14001f8","fs30":"1e185161","W31":"a960c108","fs31":"dc8d5da2","W32":"a06fd9ff","W33":"e5135f6a","fs33":"da900a19","W34":"0900ce3d","fs34":"abfeec81","W35":"f66c8ca7","fs35":"d67bcc02","W36":"2aa746fe","fs36":"070e8291","W37":"a7c63ccd","W38":"6656b571","fs38":"ae34e2f8","W39":"cd8bef89","fs39":"f8362e0c","p_trace":"3cbb20a8","op_big":"5cc29c7a","op_small":"4e94520c","op_many":"8ea221f1","op_few":"00725da8","op_biggest":"881745af","op_smallest":"44e30918","p_sort":"02b476aa","t_lip":"de22e4c6","t_shadow":"8d773a4d","t_blush":"3648d5e3","t_cut":"4fd85626","t_grow":"575a5f5e","t_dye":"8956d8e6","t_dress":"02496761","t_acc":"526c4962","t_wipe":"4ab06e4c","here":"093e75b8","home_back":"06bcb0f9","t_nails":"42c918fd","t_mascara":"fb8bea4d","t_face":"5db491cb","t_style":"fc4582fb","t_wash":"6f48b331","t_scene":"6c62c72b","t_photo":"400ce620","t_pickdoll":"2a61e85e","d_wow1":"32d1b57e","d_wow2":"f74ff2f1","d_wow3":"e1a39e4f","d_clean":"bb63b4d8","k_pick":"1977f6a4","k_recipe":"df2600df","k_flour":"8199bf24","k_egg":"71454dda","k_milk":"647d9e13","k_sugar":"88ac0d0f","k_butter":"bb917db5","k_choc":"d5279a71","k_need_eggs":"ef78b990","k_wrong":"56d1aca7","k_enough":"161c520f","k_mix":"4fc9324d","k_pour":"d09a8a06","k_roll":"e978bf30","k_cut":"106a0279","k_bake":"bcd44307","k_wait":"6b3c7a85","k_ready":"299b7ddb","k_cream":"cde9d902","k_top":"24af8894","k_eat":"cf538fdb","k_yum":"77203db9","k_again":"5091635d","s_circle_k":"13e56f3a","k_hot":"a4a715b4","pz_start":"e9a2e71e","pz_sauce":"658bd565","pz_cheese":"881661a0","pz_top":"2f48acca","pz_order":"be45f783","pz_and":"53dbf93f","pz_need":"45a066f8","pz_cut":"8ffc78e7","pz_eat":"468cec48","tp_pep":"56db8a42","tp_mush":"f37cbd82","tp_olive":"541c1c3a","tp_pepper":"ff24663c","tp_tom":"a2f0c89c","tp_basil":"7e39fb00","tp_corn":"db6152c8","ic_want":"aadde742","ic_scoop":"5566a6b7","ic_serve":"b405a142","ic_thanks":"622394c4","ic_wrong":"51e23b0f","ic_next":"74a45987","sm_start":"c7b1a21c","sm_order":"5e515c75","sm_board":"f03324b7","sm_cut":"da033cf7","sm_blend":"765ee145","sm_color":"2b5a73c9","sm_pour":"fc2cced2","sm_deco":"8550648e","fr_straw":"0ee7a0fd","fr_banana":"66ac4b99","fr_blue":"e4efb58b","fr_kiwi":"317855e0","fr_orange":"dfc5f4b3","fr_melon":"4efee643","sw_start":"937e4b50","sw_hide":"b7397449","sw_order":"010dca08","sw_wrong":"bd9c885a","ing_bread":"fd85ed7f","ing_cheese":"d19a7a67","ing_cucumber":"c18a770f","ing_lettuce":"a40bb717","snd_q":"6800129e","snd_cat":"49791d33","snd_dog":"17d46abb","snd_cow":"07726864","snd_sheep":"c1fc202f","snd_hen":"b046a764","snd_frog":"e555285c","snd_lion":"067f99af","snd_pig":"9188c1be","snd_horse":"3b4b9ff9","snd_bird":"e12943fb","add_q":"26cf79f1","lc_q":"177f53bd","sh_obj":"733a1432","mix_ry":"dee290b6","mix_by":"c6347d14","mix_rb":"82dac315","mix_rw":"04391ae6","pzl_pick":"7214718e","pzl_start":"5487daf8","pzl_done":"8c186ab8","pzl_try":"41d38925","pz_remove":"adf07105","pz_toomany":"a86c08fe","arm_pick":"71877c3a","lv_knead":"e6fd2313","lv_roll":"5403564c","lv_tonir":"db52525a","lv_take":"f2f77a5c","lv_more":"269be1a4","lv_wrap":"a9e57a0d","gt_need":"48ac2a90","gt_khoriz":"3bc08d2b","gt_fold":"07b2a3a1","gt_stamp":"aa0ade5b","gt_yolk":"273658db","gt_cut":"9f6d9b85","gt_coin":"fcf7a52b","gt_nocoin":"bb0f5e6a","k_greens":"206118de","gd_start":"99a7c7ba","gd_plant":"0f2e4131","gd_water":"26f7d079","gd_sun":"959a08d0","gd_need":"a54909e0","gd_grow":"edadeb58","gd_bloom":"3af37b6f","gd_ripe":"14c0adbf","gd_harvest":"bb4f8a36","gd_bug":"117989fa","gd_overnight":"89f6df40","gd_tomorrow":"9552f737","pl_tulip":"4cf7897a","pl_sunflower":"ab808824","pl_pumpkin":"23097da1","pl_carrot":"083a07e4","g_colors":"7026d75b","g_animals":"77b4e96f","g_shapes":"63debd2f","g_letters":"e8536840","g_count":"b54cec2b","g_pattern":"3f350139","g_firstsound":"1090b05b","g_trace":"78bd4534","g_opposites":"f9fc5285","g_sort":"608a8c36","g_memory":"8ec8e719","g_popit":"6e8f349a","g_blocks":"dac92ffa","g_puzzle":"e1acf20a","g_garden":"293df956","g_kitchen":"dfb8392d","g_pizza":"a59108f1","g_icecream":"e45451c2","g_smoothie":"850f1541","g_sandwich":"162615ab","g_armenian":"b468aa85","g_paint":"8191d9d9","g_draw":"330fc93b","g_doll":"aaabddea","sec_learn":"63f0729d","sec_play":"7408731f","sec_kitchen":"bf7c9323","sec_create":"c02be576","g_pet":"f9e79989","pet_hi":"f0b5a0a3","pet_hungry":"58830383","pet_dirty":"2d6253a6","pet_sleepy":"34a642b3","pet_bored":"b0ceebd1","pet_yum":"51cb40f9","pet_purr":"9867d034","pet_grow":"a39278d3","pet_soap":"146ab2bc","pet_rinse":"604f0599","pet_clean":"6a67eb1f","pet_night":"8cc85f7e","pet_morning":"b94b00f9","pet_play":"2cc3281c","pet_full":"ceeb22bc","pet_pantry":"4778d830","pet_happy":"954193c0","meow":"43dec1e3","pet_come":"4055b387","g_toypuzzle":"c5a900fa","tz_start":"6b0e6c06","tz_done":"b299f3bf","tz_t_farm":"82b0c3fd","tz_t_zoo":"04edcec0","tz_t_sea":"d6487e12","tz_t_fruit":"4f581ef1","tz_t_cars":"3eb6d871","tz_t_toys":"3d914b03","tz_cow":"569bdad0","tz_pig":"997a7f03","tz_sheep":"392fd150","tz_rooster":"d6ec5068","tz_horse":"3a84206a","tz_goat":"e1a706d4","tz_duck":"f0efef9b","tz_rabbit":"25df3200","tz_elephant":"f2e81909","tz_giraffe":"e42758cd","tz_zebra":"41b7aacb","tz_croc":"b24af5b2","tz_monkey":"15564b66","tz_camel":"3c65c433","tz_kangaroo":"10bb0673","tz_hedgehog":"017cb737","tz_fish":"cbaabef6","tz_octopus":"a3e10739","tz_turtle":"cdaf88cd","tz_dolphin":"efedce04","tz_crab":"47250dbe","tz_whale":"be361702","tz_shark":"6d3c4a56","tz_shell":"acd4faeb","tz_pear":"d8a4cab7","tz_grapes":"2aa8179d","tz_cherry":"b3c1500b","tz_peach":"c708e158","tz_car":"b0d350f8","tz_bus":"d849ff83","tz_train":"237b789d","tz_heli":"143e62f5","tz_bike":"8e86c2c9","tz_boat":"071debe5","tz_fire":"6b40f410","tz_teddy":"e66977b3","tz_ball":"a2070a13","tz_kite":"a30c21be","tz_balloon":"abfee47f","tz_drum":"ece74541","tz_yoyo":"4ff9810c","tz_trumpet":"03d95083","tz_doll":"dd9f8846","t_dry":"b3ce8d83","d_wet":"b5ec84b2","d_dry":"d11e4547","g_poems":"27f23eb8","p_poems":"097ebe17","g_tales":"b69fef19","p_tales":"0a43fff0","g_clay":"fe47bf92","p_clay":"7d7bfd90","clay_pick":"2f2ba258","clay_roll":"2b217273","clay_snake":"e28e8d2c","clay_flat":"6b77f0e5","clay_eyes":"7bcceb8a","clay_done":"138cfa27","clay_free":"afc3f884","clay_m_snowman":"4ae2d3d9","clay_m_caterpillar":"0ade3231","clay_m_flower":"23d82074","clay_m_snail":"b4d6c5e6","clay_m_ladybug":"6208cf59","clay_m_bear":"bdf859a3","clay_m_apple":"5e371766","c_sky":"38c642ca","c_skin":"fbb0a451","clay_m_princess":"4ed144e3","clay_m_deer":"9bef8616","g_tracepic":"e8fa50c0","p_tracepic":"b713a098","tp_next":"ad1024b2","tp_done":"f596cfd2","tp_princess":"ff39cf5e","tp_snowman":"8d7fa0aa","tp_deer":"8f378f6b","tp_castle":"e985d853","tp_flake":"a101ac54","ht_end":"9ed84a89","ht_ulik_t":"c504bc40","ht_ulik_1":"7d0d9bb8","ht_ulik_2":"568b166d","ht_ulik_3":"766d959d","ht_ulik_4":"be88619f","ht_ulik_5":"c1163c66","ht_ulik_6":"102924a3","ht_ulik_7":"29a2b2ba","ht_ulik_8":"3c9edc29","ht_ulik_9":"c4d9669f","ht_ulik_10":"ca4bd5ff","ht_ulik_11":"3dc5da97","ht_ulik_12":"07f235f5","ht_ulik_13":"8f706f2e","ht_ulik_14":"a6d72177","ht_ulik_15":"ad2d13ff","ht_ulik_16":"acc698ec","ht_ulik_17":"5163a25b","ht_ulik_18":"7c095ed5","ht_ulik_19":"5fa53322","ht_ulik_20":"c44d6a8e","ht_ulik_21":"e91d06ae","ht_ulik_22":"2d92c1a2","ht_ulik_23":"ffc50c44","ht_ulik_24":"86033e9c","ht_ulik_25":"0d042ef2","ht_ulik_26":"93f5155b","ht_ulik_27":"98a372d0","ht_ulik_28":"a7f9db62","ht_ulik_29":"1a019ea7","ht_ulik_30":"e7ee25cf","ht_ulik_31":"c26b2dfc","ht_ulik_32":"9cdc72d3","ht_ulik_33":"4a57eb44","ht_ulik_34":"9a78ce59","ht_ulik_35":"da2a1192","ht_ulik_36":"4f8640aa","ht_ulik_37":"97cf03aa","ht_ulik_38":"69817197","ht_ulik_39":"385a625b","ht_aqlori-hravere_t":"3089b502","ht_aqlori-hravere_1":"3a09e1bd","ht_aqlori-hravere_2":"e0c3c3d1","ht_aqlori-hravere_3":"f667000e","ht_aqlori-hravere_4":"76056209","ht_aqlori-hravere_5":"4f9dd513","ht_aqlori-hravere_6":"f26f3b9a","ht_aqlori-hravere_7":"5b376df6","ht_aqlori-hravere_8":"acb0d5ba","ht_aqlori-hravere_9":"dfd87270","ht_tsit_t":"39f62acf","ht_tsit_1":"602fdbe9","ht_tsit_2":"27364b5d","ht_tsit_3":"9c2355d6","ht_tsit_4":"d0454e49","ht_tsit_5":"625e6e06","ht_tsit_6":"9a4da435","ht_tsit_7":"00e8178b","ht_tsit_8":"86cb9d31","ht_tsit_9":"a36d73f1","ht_tsit_10":"f95884f6","ht_tsit_11":"873e9d14","ht_tsit_12":"f6759c80","ht_tsit_13":"b01f59f4","ht_tsit_14":"46a93f9b","ht_tsit_15":"a1150a07","ht_tsit_16":"343a7fc0","ht_tsit_17":"d09087b8","ht_tsit_18":"a081de12","ht_tsit_19":"021e26da","ht_tsit_20":"e70f72c2","ht_tsit_21":"215315c2","ht_tsit_22":"8c30e109","ht_tsit_23":"c4a71330","ht_tsit_24":"df28c2e7","ht_tsit_25":"7ea0573e","ht_tsit_26":"5385f10e","ht_tsit_27":"6e3c31aa","ht_tsit_28":"59cc65aa","ht_tsit_29":"7d4de0ec","ht_tsit_30":"f48e9287","ht_tsit_31":"74864cdd","ht_tsit_32":"8e99c81f","ht_tsit_33":"41248d47","ht_tsit_34":"5860d3a2","ht_tsit_35":"5359f43f","ht_tsit_36":"f21d99e0","ht_tsit_37":"dd0d57c1","ht_tsit_38":"5fd240e2","ht_tsit_39":"fa4e17ba","ht_tsit_40":"c3a65162","ht_tsit_41":"af26c7da","ht_tsit_42":"7ba79c87","ht_tsit_43":"c2bec169","ht_tsit_44":"a275cab5","ht_tsit_45":"3679d367","ht_tsit_46":"b03d6c27","ht_tsit_47":"7e6e7a24","ht_champordnere_t":"c4bccb88","ht_champordnere_1":"9fde86ad","ht_champordnere_2":"b37a76c4","ht_champordnere_3":"4726a19f","ht_champordnere_4":"c0dc2027","ht_champordnere_5":"8cd1cae8","ht_champordnere_6":"32990572","ht_champordnere_7":"3b997607","ht_champordnere_8":"db4c8bd0","ht_champordnere_9":"10065b72","ht_champordnere_10":"e85d4fd4","ht_champordnere_11":"5f8704fd","ht_champordnere_12":"39d3b19c","ht_champordnere_13":"93754fca","ht_champordnere_14":"93c6b7a1","ht_champordnere_15":"06f46adf","ht_champordnere_16":"1557b4fc","ht_champordnere_17":"b5400fac","ht_champordnere_18":"1102ba69","ht_champordnere_19":"0cccca73","ht_champordnere_20":"93a3fb84","ht_champordnere_21":"9c392414","ht_champordnere_22":"bab88805","ht_champordnere_23":"88563788","ht_champordnere_24":"5c148f52","ht_champordnere_25":"03ff6894","ht_champordnere_26":"27207254","ht_sutasane_t":"4693eebb","ht_sutasane_1":"3e8e2b19","ht_sutasane_2":"58d9ed04","ht_sutasane_3":"a87814b4","ht_sutasane_4":"d53be858","ht_sutasane_5":"817d6378","ht_sutasane_6":"dd0c2a4e","ht_sutasane_7":"e58c9aa1","ht_sutasane_8":"417c0bf6","ht_sutasane_9":"b38d3c4b","ht_sutasane_10":"b4a09d25","ht_sutasane_11":"5afa2724","ht_sutasane_12":"cb2608a8","ht_sutasane_13":"bcc6bc06","ht_sutasane_14":"3d0912fc","ht_sutasane_15":"348b9c51","ht_sutasane_16":"3f63e0c6","ht_sutasane_17":"1536f256","ht_sutasane_18":"eca43f08","ht_sutasane_19":"a4945c1d","ht_sutasane_20":"bfb55202","ht_sutasane_21":"4f09339b","ht_sutasane_22":"a6403418","ht_sutasane_23":"f38d710f","ht_shaghgam_t":"352aaa10","ht_shaghgam_1":"2c3a7dc3","ht_shaghgam_2":"f7d5249c","ht_shaghgam_3":"4f646e76","ht_shaghgam_4":"ab0c4817","ht_shaghgam_5":"371584db","ht_shaghgam_6":"0dc552c1","ht_shaghgam_7":"fd0ca6ed","ht_shaghgam_8":"c6b4fb48","ht_shaghgam_9":"32f8c94d","ht_shaghgam_10":"91c5cb39","ht_shaghgam_11":"f3d21d00","ht_shaghgam_12":"80270146","ht_shaghgam_13":"5791f54c","ht_shaghgam_14":"45ecd93a","ht_shaghgam_15":"d0161042","ht_shaghgam_16":"9bf43e82","ht_shaghgam_17":"01b57930","ht_shaghgam_18":"2fba0450","ht_shaghgam_19":"9525a49a","ht_shaghgam_20":"ebe4c96b","ht_blitik_t":"9c161aa2","ht_blitik_1":"f8b2c3bb","ht_blitik_2":"1bd240c7","ht_blitik_3":"cdc74155","ht_blitik_4":"fb47bed9","ht_blitik_5":"00196fb9","ht_blitik_6":"e4fbbb29","ht_blitik_7":"3e78352d","ht_blitik_8":"707e8845","ht_blitik_9":"4987dabf","ht_blitik_10":"9fe7551a","ht_blitik_11":"2799663d","ht_blitik_12":"577a9e77","ht_blitik_13":"581377a1","ht_blitik_14":"bbbcfa47","ht_blitik_15":"9e0f1bd8","ht_blitik_16":"95fc0a3a","ht_blitik_17":"233d8e6f","ht_blitik_18":"50c0f067","ht_blitik_19":"6e8ff159","ht_blitik_20":"0fbf7772","ht_blitik_21":"85f10790","ht_blitik_22":"71a4906b","ht_blitik_23":"b8b62967","ht_blitik_24":"d0b006f9","ht_blitik_25":"3ab0def8","ht_blitik_26":"40ec856a","ht_blitik_27":"37900fb9","ht_blitik_28":"d3ec851d","ht_blitik_29":"d3b10c66","ht_blitik_30":"1b89ccfa","ht_blitik_31":"0be04035","ht_blitik_32":"c8a787bd","ht_blitik_33":"d2dc3272","ht_blitik_34":"98326dc2","ht_blitik_35":"e7325c70","ht_blitik_36":"2bb5b3c8","ht_blitik_37":"9196be9e","ht_blitik_38":"1a152d74","ht_ereq-xochkor_t":"377baeb8","ht_ereq-xochkor_1":"eb14fd7a","ht_ereq-xochkor_2":"13d9a34d","ht_ereq-xochkor_3":"bc37fe68","ht_ereq-xochkor_4":"3d75f9a4","ht_ereq-xochkor_5":"7db96ebc","ht_ereq-xochkor_6":"83bda439","ht_ereq-xochkor_7":"27398862","ht_ereq-xochkor_8":"841ccd57","ht_ereq-xochkor_9":"29789c6d","ht_ereq-xochkor_10":"104fc117","ht_ereq-xochkor_11":"f0f28899","ht_ereq-xochkor_12":"213e4d00","ht_ereq-xochkor_13":"249ff11c","ht_ereq-xochkor_14":"ea9b11ec","ht_ereq-xochkor_15":"0a390c59","ht_ereq-xochkor_16":"f9037ed9","ht_voske-dzu_t":"1d8b8eab","ht_voske-dzu_1":"41fa2e22","ht_voske-dzu_2":"413336c3","ht_voske-dzu_3":"956703ff","ht_voske-dzu_4":"bd8af228","ht_voske-dzu_5":"c79af567","ht_voske-dzu_6":"bc1a810b","ht_voske-dzu_7":"3affe35c","ht_voske-dzu_8":"d231f47e","ht_voske-dzu_9":"61e3f308","ht_voske-dzu_10":"05f1a33e","ht_voske-dzu_11":"64577587","ht_voske-dzu_12":"0f2c60a0","ht_karmir-glxark_t":"00fb0dea","ht_karmir-glxark_1":"339bbfce","ht_karmir-glxark_2":"de762c95","ht_karmir-glxark_3":"6f132ad5","ht_karmir-glxark_4":"641a82ee","ht_karmir-glxark_5":"30ccefc1","ht_karmir-glxark_6":"0f883d0e","ht_karmir-glxark_7":"bf4550a4","ht_karmir-glxark_8":"9e2be9ce","ht_karmir-glxark_9":"ac31f105","ht_karmir-glxark_10":"d3b5e6e1","ht_karmir-glxark_11":"a8b93d46","ht_karmir-glxark_12":"76a47125","ht_karmir-glxark_13":"3778bb7a","ht_karmir-glxark_14":"db1fe915","ht_karmir-glxark_15":"6fcac293","ht_karmir-glxark_16":"0340ff2e","ht_karmir-glxark_17":"1348d814","ht_karmir-glxark_18":"01540ee9","ht_karmir-glxark_19":"d96f9b44","ht_karmir-glxark_20":"abf335a4","ht_karmir-glxark_21":"7ed3f20f","ht_karmir-glxark_22":"6b8c7c05","ht_karmir-glxark_23":"2dd7be83","ht_karmir-glxark_24":"c842c35d","ht_karmir-glxark_25":"2ec6575a","ht_karmir-glxark_26":"21f0a94f","ht_tnake_t":"a453b7e5","ht_tnake_1":"4010b77f","ht_tnake_2":"96fefd8b","ht_tnake_3":"153ab36b","ht_tnake_4":"cc49fd6f","ht_tnake_5":"95679483","ht_tnake_6":"41d9ce58","ht_tnake_7":"b65c626f","ht_tnake_8":"ed18d111","ht_tnake_9":"3ddce838","ht_tnake_10":"6a8b36ae","ht_tnake_11":"ac3e1019","ht_tnake_12":"ba2f292e","ht_tnake_13":"d9d6fe99","ht_tnake_14":"c2bb0e2d","ht_tnake_15":"ae9c07ed","ht_tnake_16":"5466170e","ht_tnake_17":"62c89cce","ht_tnake_18":"a0862ab4","ht_tnake_19":"00d34d58","ht_tnake_20":"806287f7","ht_tnake_21":"4b6d90e8","ht_tnake_22":"20a929a5","ht_tnake_23":"ad746bdc","ht_tnake_24":"6fdae89c","ht_tnake_25":"f8c1e92d","ht_tnake_26":"5e05c2f7","ht_tnake_27":"358fe178","ht_tnake_28":"1c4b68ad","ht_tnake_29":"87896837","clay_tapeye":"ddd7cf5f","clay_this":"cb74393f","vr_together":"2d57586c","vr_bravo":"29e90f2d","vr_learned":"1932402e","vr_krunkner_t":"b3a651d2","vr_krunkner_1":"f301473e","vr_krunkner_2":"0003d9c7","vr_krunkner_3":"6d199644","vr_krunkner_4":"fb70c607","vr_hurin-tsit_t":"fe62e448","vr_hurin-tsit_1":"dd5d42cf","vr_hurin-tsit_2":"a0408326","vr_hurin-tsit_3":"e109089f","vr_hurin-tsit_4":"edd1c790","vr_hurin-tsit_5":"0aa74404","vr_hurin-tsit_6":"d6beb8ad","vr_amp-u-sar_t":"a157e4e0","vr_amp-u-sar_1":"256b801e","vr_amp-u-sar_2":"0fc5c3d0","vr_amp-u-sar_3":"4eb2f5ea","vr_amp-u-sar_4":"e68db54d","vr_amp-u-sar_5":"c3984162","vr_amp-u-sar_6":"82a4deeb","vr_amp-u-sar_7":"39b0ba62","vr_amp-u-sar_8":"af101d32","vr_amp-u-sar_9":"21a0f062","vr_amp-u-sar_10":"36b695ee","vr_tsitiki-ororq_t":"e4cd18df","vr_tsitiki-ororq_1":"ce7c325d","vr_tsitiki-ororq_2":"3ff4b6eb","vr_tsitiki-ororq_3":"cfc57418","vr_tsitiki-ororq_4":"2baf7ed7","vr_tsitiki-ororq_5":"107f7e6f","vr_tsitiki-ororq_6":"62ec2198","vr_tsitiki-ororq_7":"08640ad1","vr_tsitiki-ororq_8":"8d1e9433","vr_tsitiki-ororq_9":"ef752b5f","vr_tsitiki-ororq_10":"164365fa","vr_tsitiki-ororq_11":"8bd0c3fe","vr_tsitiki-ororq_12":"c3512314","vr_artutik_t":"983cd02d","vr_artutik_1":"1a81099e","vr_artutik_2":"88272818","vr_artutik_3":"cc917fc1","vr_artutik_4":"dc95f2f5","vr_artutik_5":"d2395363","vr_artutik_6":"c0a27a9e","vr_artutik_7":"17e65f42","vr_artutik_8":"2fcd8a71","vr_arajin-dzyun_t":"b71abef5","vr_arajin-dzyun_1":"d76efb98","vr_arajin-dzyun_2":"17af2f66","vr_arajin-dzyun_3":"4ea74fab","vr_arajin-dzyun_4":"6b68036c","vr_arajin-dzyun_5":"1b9d0fb5","vr_arajin-dzyun_6":"b1fb4442","vr_arajin-dzyun_7":"908e46c4","vr_arajin-dzyun_8":"4cd4b2ef","vr_arajin-dzyun_9":"3b2acb1a","vr_arajin-dzyun_10":"1ffcf787","vr_arajin-dzyun_11":"f69b799c","vr_arajin-dzyun_12":"f71638f9","vr_arajin-dzyun_13":"b1f7e4e5","vr_arajin-dzyun_14":"90da0f7a","vr_qamin_t":"0d1aea05","vr_qamin_1":"8662b195","vr_qamin_2":"b37f7302","vr_qamin_3":"0ca1f7ae","vr_qamin_4":"a6ec022c","vr_qamin_5":"8dab3d45","vr_qamin_6":"a3c0bf89","vr_qamin_7":"408cf4f0","vr_qamin_8":"259b63b3","vr_qamin_9":"260ef184","vr_qamin_10":"6695c751","vr_qamin_11":"4c536ac9","vr_qamin_12":"994550e1","vr_qamin_13":"7ccd552f","vr_shun-katu_t":"901551e7","vr_shun-katu_1":"49359b52","vr_shun-katu_2":"4fe82d50","vr_shun-katu_3":"b02a1227","vr_shun-katu_4":"be40d4a3","vr_shun-katu_5":"9726a38d","vr_shun-katu_6":"f0918fa7","vr_shun-katu_7":"2c459dfe","vr_shun-katu_8":"30e169f1","vr_shun-katu_9":"76ceb399","vr_shun-katu_10":"eba3e2bf","vr_shun-katu_11":"59cfb46d","vr_shun-katu_12":"b9b06802","vr_shun-katu_13":"9f627281","vr_shun-katu_14":"639dd919","vr_shun-katu_15":"2b035f8c","vr_shun-katu_16":"be2f2d76","vr_shun-katu_17":"a0747ea2","vr_shun-katu_18":"b30c656f","vr_shun-katu_19":"29d04b1e","vr_shun-katu_20":"e1528435","vr_shun-katu_21":"42e61597","vr_shun-katu_22":"d5fc9d31","vr_shun-katu_23":"e11882f6","vr_shun-katu_24":"9113e755","vr_shun-katu_25":"6098e88d","vr_shun-katu_26":"63fb0b46","vr_shun-katu_27":"f610c6c9","vr_shun-katu_28":"821ebdc2","vr_shun-katu_29":"f9d5311c","vr_shun-katu_30":"15d15c59","vr_shun-katu_31":"f45af112","vr_shun-katu_32":"31d021a1","vr_aregak_t":"29f81254","vr_aregak_1":"cd42fac0","vr_aregak_2":"1d341093","vr_aregak_3":"f3e26ad8","vr_aregak_4":"669ff0e7","vr_aregak_5":"b1435ad7","vr_aregak_6":"b3a59350","vr_aregak_7":"aa8abe90","vr_aregak_8":"8ad6770c","vr_aregak_9":"55caf9a1","vr_aregak_10":"f9ded722","vr_aregak_11":"ddca0096","vr_aregak_12":"7a0b0838","vr_aregak_13":"0d293a47","vr_aregak_14":"b85f6c39","vr_enkeraser-eghjerunere_t":"1fe5464c","vr_enkeraser-eghjerunere_1":"81d4f8c6","vr_enkeraser-eghjerunere_2":"121a05eb","vr_enkeraser-eghjerunere_3":"354899ed","vr_enkeraser-eghjerunere_4":"0458d8de","vr_enkeraser-eghjerunere_m":"0003f5a7","vr_erku-dzagik_t":"a19bc65d","vr_erku-dzagik_1":"902cf2df","vr_erku-dzagik_2":"5d3fc451","vr_erku-dzagik_3":"51bd7304","vr_erku-dzagik_4":"7dce9e78","vr_erku-dzagik_5":"6a54dd75","vr_erku-dzagik_m":"e43fe4b1","vr_erku-ayts_t":"89bd8968","vr_erku-ayts_1":"4535aafe","vr_erku-ayts_2":"b33f0b23","vr_erku-ayts_3":"14fa615f","vr_erku-ayts_4":"1cf49041","vr_erku-ayts_5":"389001ce","vr_erku-ayts_6":"5298e385","vr_erku-ayts_7":"829b8b2d","vr_erku-ayts_8":"d3070299","vr_erku-ayts_m":"84c4b956","vr_kria-napastak_t":"34ee1916","vr_kria-napastak_1":"18d133f1","vr_kria-napastak_2":"5ffacdcc","vr_kria-napastak_3":"b97a1e96","vr_kria-napastak_4":"cab7d155","vr_kria-napastak_5":"26dcfba5","vr_kria-napastak_6":"6ad5a439","vr_kria-napastak_m":"f65d3c5a","vr_aryuts-muk_t":"81272235","vr_aryuts-muk_1":"5f9364fa","vr_aryuts-muk_2":"ea47c169","vr_aryuts-muk_3":"2ce3fcc9","vr_aryuts-muk_4":"977bf20c","vr_aryuts-muk_5":"6d062851","vr_aryuts-muk_6":"1d8fa2d0","vr_aryuts-muk_7":"97168e4a","vr_aryuts-muk_m":"4fb1c875","vr_aghves-khaghogh_t":"8cba1ccf","vr_aghves-khaghogh_1":"cb0a3e06","vr_aghves-khaghogh_2":"a5444717","vr_aghves-khaghogh_3":"0cc6cc6f","vr_aghves-khaghogh_4":"163a0231","vr_aghves-khaghogh_5":"f11b7368","vr_aghves-khaghogh_m":"3ceba77f","vr_agrav-saphor_t":"135d7964","vr_agrav-saphor_1":"da91d265","vr_agrav-saphor_2":"593b8804","vr_agrav-saphor_3":"9a02ad17","vr_agrav-saphor_4":"2c328803","vr_agrav-saphor_5":"2b98ae4d","vr_agrav-saphor_6":"8c6048b4","vr_agrav-saphor_m":"30bcb9a5","vr_chpur-mrjyun-khnko_t":"309d31bd","vr_chpur-mrjyun-khnko_1":"a31b7e95","vr_chpur-mrjyun-khnko_2":"6c2acfc4","vr_chpur-mrjyun-khnko_3":"3b879069","vr_chpur-mrjyun-khnko_4":"c6ac5130","vr_chpur-mrjyun-khnko_5":"8830d25a","vr_chpur-mrjyun-khnko_6":"3c7e1004","vr_chpur-mrjyun-khnko_7":"91210890","vr_chpur-mrjyun-khnko_8":"84f764da","vr_chpur-mrjyun-khnko_9":"511d9d94","vr_chpur-mrjyun-khnko_10":"20ab4c2f","vr_chpur-mrjyun-khnko_11":"b5439a29","vr_chpur-mrjyun-khnko_12":"10abc063","vr_chpur-mrjyun-khnko_13":"8323c538","vr_chpur-mrjyun-khnko_14":"5da7638a","vr_chpur-mrjyun-khnko_15":"97c2c392","vr_chpur-mrjyun-khnko_16":"0764f27a","vr_chpur-mrjyun-khnko_17":"13de30a2","vr_chpur-mrjyun-khnko_18":"e6f212c3","vr_chpur-mrjyun-khnko_19":"19b28c3a","vr_chpur-mrjyun-khnko_m":"07aeb5dd","vr_mrjyun-chpur_t":"82d61299","vr_mrjyun-chpur_1":"9f652399","vr_mrjyun-chpur_2":"93f5a1fe","vr_mrjyun-chpur_3":"ca78d9c8","vr_mrjyun-chpur_4":"a3e75eb9","vr_mrjyun-chpur_5":"e05cc376","vr_mrjyun-chpur_6":"679e2a83","vr_mrjyun-chpur_m":"8ec8af97","g_beauty":"63267f04","p_beauty":"4c17d67b","mk_hi":"89a4e870","mk_wash":"89c1800a","mk_rinse":"69852ea8","mk_mask":"30ae3152","mk_wipe":"aced6028","mk_shadow":"097ff778","mk_more":"387388f4","mk_open":"164b735c","mk_lip":"f1751afd","mk_blush":"349aecd4","mk_other":"828a20e2","mk_sparkle":"26b3c960","mk_acc":"d48afbc6","mk_here_lip":"ea6429d5","mk_here_eye":"6c4b6ef6","mk_here_cheek":"28888d35","mk_here_face":"a2bfc846","mk_wow1":"b0edbb14","mk_wow2":"9d29ef28","mk_wow3":"58af3371","mk_next":"82e11b7b","mk_mirror":"11b61356","mk_click":"fc19270c","mk_great":"763831f0","mk_again":"1d89b40c","mk_tickle":"9ede6de1","mk_nails":"33dcd087","mk_here_nail":"8d73eae5","mk_hair":"9510f25e","mk_style":"c2401af2","mk_here_hair":"d0fa9c9a","mk_dress":"4dd0c82c","mk_here_dress":"9ada6db5","mk_shoes":"931a5b61","mk_here_shoes":"2978ad10"}; // content hash per clip (filled by build), so the iPad never plays an old cached clip
 const clipSrc = k => 'audio/' + k + '.m4a?v=' + (AH[k] || '0');
 let actx = null, curSrc = null; let buffers = {}; const raw = {}; let audioStale = false, audioOn = false;
 // iPad Safari suspends or "interrupts" Web Audio after screen lock, app switch, Siri, a call or a notification,
@@ -4861,12 +4862,481 @@ function startBreak(){
     $('#breakTime').textContent = m + ':' + String(sec).padStart(2,'0'); if (!left) endBreak(); };
   tick(); clearInterval(breakTimer); breakTimer = setInterval(tick, 1000);
 }
-setInterval(() => { if (!playStart || !$('#breakScreen').hidden || document.hidden || sayBusy) return;
+setInterval(() => { if (!playStart || !$('#breakScreen').hidden || document.hidden || sayBusy || BIG.on) return;
   const t = Date.now() - playStart, reading = (current === 'poems' || current === 'tales') && [...document.querySelectorAll('.pbtn')].some(b => b.textContent.startsWith('⏸'));
   if (t > PLAY_MS && (!reading || t > PLAY_MS + STORY_GRACE)) startBreak(); }, 5000);   // never mid-sentence, nor mid-story   // never mid-sentence
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (playStart && Date.now() - playStart > PLAY_MS + 30*60*1000) playStart = Date.now(); });
 holdBtn($('#parentLock'), endBreak, 3000);
 
+/* ---------- big world (8+): a logic & maths academy in space — its own screen, stars and history (keys big_*) ---------- */
+const BIG = (() => {
+  const css = `
+#big{position:fixed;inset:0;z-index:55;color:#eef1ff;font-family:inherit;display:flex;flex-direction:column;overflow:hidden;
+  background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 72% 12%,rgba(255,255,255,.8) 0 1px,transparent 2px),
+  radial-gradient(circle at 40% 70%,rgba(255,255,255,.7) 0 1px,transparent 2px),radial-gradient(circle at 88% 64%,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px),
+  radial-gradient(circle at 25% 90%,rgba(255,255,255,.6) 0 1px,transparent 2px),radial-gradient(circle at 58% 34%,rgba(255,255,255,.6) 0 1px,transparent 2px),
+  radial-gradient(ellipse at 80% 110%,#5b2a86 0,transparent 55%),radial-gradient(ellipse at 0% 0%,#1f4fa8 0,transparent 50%),#0b1030}
+#big[hidden]{display:none}
+#big button{font-family:inherit;cursor:pointer;border:0;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bgbar{display:flex;align-items:center;gap:12px;padding:12px 16px 6px}
+.bgback{width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.12);font-size:28px;flex:none}
+.bgtitle{flex:1;font-size:26px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgpill{background:rgba(255,255,255,.12);border-radius:999px;padding:8px 16px;font-size:20px;font-weight:800;white-space:nowrap}
+.bgbody{flex:1;overflow:auto;padding:10px 18px 24px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.bgrank{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border-radius:22px;padding:12px 18px;width:min(900px,100%)}
+.bgrank .ic{font-size:44px}.bgrank b{font-size:22px}.bgrank small{display:block;opacity:.75;font-size:15px}
+.bgbarx{height:10px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:6px}.bgbarx i{display:block;height:100%;background:linear-gradient(90deg,#ffd84a,#ff8a3d);border-radius:9px}
+.bgmis{width:min(900px,100%);background:linear-gradient(90deg,rgba(63,160,255,.25),rgba(176,76,255,.25));border-radius:18px;padding:10px 16px;font-size:17px;font-weight:700}
+.bggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;width:min(900px,100%)}
+.bgcard{position:relative;text-align:left;border-radius:26px;padding:18px 18px 16px;min-height:150px;background:linear-gradient(160deg,var(--c),rgba(0,0,0,.25));box-shadow:0 8px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;gap:6px}
+.bgcard .ic{font-size:46px}.bgcard b{font-size:22px}.bgcard small{font-size:15px;opacity:.9}
+.bgcard .bglv{position:absolute;right:14px;top:14px;background:rgba(0,0,0,.25);border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
+.bgcard.soon{background:rgba(255,255,255,.07);box-shadow:none;opacity:.6;min-height:96px;cursor:default}
+.bgcard.today::after{content:'🎯 այսօր';position:absolute;right:14px;bottom:12px;font-size:14px;font-weight:800;background:#ffd84a;color:#3a2500;border-radius:999px;padding:3px 10px}
+.bgq{font-size:58px;font-weight:900;letter-spacing:1px;text-align:center;min-height:76px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.bgans{min-width:150px;padding:4px 18px;border-radius:18px;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.35);text-align:center}
+.bgans.ok{background:#1f9d63;border-color:#4fe09a}.bgans.no{background:#b3263f;border-color:#ff7a8c;animation:bgshake .35s}
+@keyframes bgshake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.bgpad{display:grid;grid-template-columns:repeat(3,84px);gap:10px}
+.bgk{height:70px;border-radius:18px;background:rgba(255,255,255,.14);font-size:32px;font-weight:900;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.bgk:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.bgk.ok{background:#1f9d63}.bgk.del{background:rgba(255,120,140,.3)}
+.bgplay{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
+.bgplay>.bgside:first-child{flex:1 1 380px;max-width:640px}.bgplay>.bgside:last-child{flex:none}
+.bgside{display:flex;flex-direction:column;align-items:center;gap:12px}
+.bgmeta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:18px;font-weight:800}
+.bgmeta span{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px}
+.bgdots{display:flex;gap:6px}.bgdots i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.15)}.bgdots i.ok{background:#3ddc84}.bgdots i.no{background:#ff5d73}.bgdots i.cur{outline:3px solid #ffd84a}
+.bgmsg{font-size:22px;font-weight:800;min-height:32px;text-align:center}
+.bgbtn{background:linear-gradient(#ffb547,#ff8a1f);color:#3a2000!important;font-size:24px;font-weight:900;border-radius:999px;padding:14px 34px;box-shadow:0 6px 0 #b85a00}
+.bgbtn.alt{background:rgba(255,255,255,.14);color:#fff!important;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.bgsum{background:rgba(255,255,255,.08);border-radius:26px;padding:24px 30px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;max-width:620px}
+.bgsum .big{font-size:64px}.bgsum h2{margin:0;font-size:32px}
+.bgtab{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:min(520px,94vw,60vh)}
+.bgsum .bgtab{width:min(420px,90vw,46vh)}
+.bgtab div{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;background:rgba(255,255,255,.08)}
+.bgtab .h{background:none;font-size:18px;color:#ffd84a}
+.bgtab .b0{background:#c0394f}.bgtab .b1{background:#e36b2e}.bgtab .b2{background:#d6a41f}.bgtab .b3{background:#8bbd2e}.bgtab .b4{background:#2fae64}.bgtab .b5{background:#1d8f8a}
+.bgtab .pulse{animation:bgpulse .9s 2}
+@keyframes bgpulse{50%{transform:scale(1.25)}}
+.bglegend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:14px}.bglegend span{display:flex;align-items:center;gap:5px}.bglegend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.bglevels{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px;width:min(700px,100%)}
+.bglevels button{height:86px;border-radius:20px;background:rgba(255,255,255,.12);font-size:30px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bglevels button small{font-size:14px;letter-spacing:1px}.bglevels button.lock{opacity:.35}
+.rbwrap{display:flex;gap:22px;align-items:flex-start;justify-content:center;flex-wrap:wrap;width:100%}
+.rbboard{display:grid;gap:4px;padding:10px;border-radius:20px;background:rgba(255,255,255,.06)}
+.rbcell{border-radius:10px;position:relative;display:flex;align-items:center;justify-content:center}
+.rbcell.f{background:rgba(120,160,255,.22);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.rbcell .st{font-size:70%}
+.rbbot{position:absolute;transition:transform .32s ease,left .32s ease,top .32s ease;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+.rbbot .face{font-size:100%}.rbbot .dir{position:absolute;font-size:46%;color:#ffd84a;text-shadow:0 0 4px #000}
+.rbbot.bump{animation:bgshake .3s 2}
+.rbpanel{display:flex;flex-direction:column;gap:12px;min-width:320px;max-width:460px}
+.rbrow{display:flex;align-items:center;gap:8px;padding:8px;border-radius:16px;background:rgba(255,255,255,.06);border:3px solid transparent;flex-wrap:wrap}
+.rbrow.on{border-color:#ffd84a}
+.rbrow .lab{font-weight:900;font-size:17px;width:78px;flex:none}
+.rbslot{width:46px;height:46px;border-radius:12px;border:2px dashed rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
+.rbslot.full{border:0;background:#3a63d6;box-shadow:0 3px 0 rgba(0,0,0,.3)}.rbslot.full.P{background:#8a3fd6}.rbslot.full.L,.rbslot.full.R{background:#d6713a}
+.rbslot.run{outline:4px solid #ffd84a}
+.rbpal{display:flex;gap:10px;flex-wrap:wrap}
+.rbpal button{width:76px;height:64px;border-radius:16px;font-size:30px;font-weight:900;background:#3a63d6;box-shadow:0 5px 0 rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.rbpal button small{font-size:11px;font-weight:700;margin-top:3px}
+.rbpal .L,.rbpal .R{background:#d6713a}.rbpal .P{background:#8a3fd6}
+.rbacts{display:flex;gap:10px;flex-wrap:wrap}
+.scwrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;max-width:640px}
+.scwrap svg{width:min(460px,88vw);height:auto;overflow:visible}
+.scwrap.n2 svg,.scwrap.n3 svg{width:min(300px,44vw)}
+.bgpar{width:min(900px,100%);display:flex;flex-direction:column;gap:12px}
+.bgpar table,.bgpar td,.bgpar th{color:#eef1ff!important;background:none!important}
+.bgpar table{width:100%;border-collapse:collapse;font-size:16px}.bgpar td,.bgpar th{border-bottom:1px solid rgba(255,255,255,.15);padding:6px 8px;text-align:left}
+.bgpar textarea{width:100%;height:120px;border-radius:12px;background:rgba(0,0,0,.3);color:#cfe;font-size:12px;border:1px solid rgba(255,255,255,.2)}
+.bgtoast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:70;background:linear-gradient(#ffe27a,#ffb547);color:#3a2000;font-size:26px;font-weight:900;border-radius:24px;padding:16px 28px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:bgtoast 2.6s forwards;text-align:center}
+@keyframes bgtoast{0%{opacity:0;transform:translate(-50%,-20px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.bggate{position:fixed;inset:0;z-index:72;background:rgba(0,0,20,.7);display:flex;align-items:center;justify-content:center}
+.bggate>div{background:#1b2250;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px;align-items:center;font-size:22px}
+.bggate .row{display:flex;gap:10px}
+@media (max-height:760px){.bgq{font-size:46px;min-height:60px}.bgk{height:58px}.bgpad{grid-template-columns:repeat(3,74px)}}
+`;
+  const sty = document.createElement('style'); sty.textContent = css; document.head.appendChild(sty);
+  const root = el('div'); root.id = 'big'; root.hidden = true; document.body.appendChild(root);
+  const B = {on: false, stars: store.get('big_stars', 0), stats: store.get('big_stats', null) || {games: {}, days: {}, facts: {}, robot: {}, calc: {}, since: Date.now()}};
+  const save = () => { store.set('big_stars', B.stars); store.set('big_stats', B.stats); };
+  const G = id => B.stats.games[id] || (B.stats.games[id] = {level: 1, rounds: 0, right: 0, total: 0, sec: 0, last: 0});
+  const r = (a, b) => a + rnd(b - a + 1);
+  let cur = null, stop = null, keyFn = null;
+
+  /* ---- sounds (no voice here: he reads) ---- */
+  function beep(fs, type, vol, dur){ try{ if (!actx) return; const t = actx.currentTime; fs.forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = type || 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(vol || .08, t + i * .08); g.gain.exponentialRampToValueAtTime(.001, t + i * .08 + (dur || .25)); o.connect(g); g.connect(actx.destination); o.start(t + i * .08); o.stop(t + i * .08 + (dur || .25) + .05); }); }catch(e){} }
+  const sOk = () => beep([660, 990], 'triangle', .08, .18), sNo = () => beep([240, 180], 'sawtooth', .04, .22), sWin = () => beep([523, 659, 784, 1047], 'sine', .1, .5), sTap = () => beep([760], 'sine', .03, .05);
+
+  /* ---- stars, ranks, daily mission ---- */
+  const RANKS = [[0, 'Կադետ', '🧑‍🚀'], [15, 'Օդաչու', '✈️'], [40, 'Նավապետ', '🛸'], [80, 'Կապիտան', '🚀'], [140, 'Հրամանատար', '🌟'], [220, 'Ծովակալ', '🪐'], [320, 'Գալակտիկայի հերոս', '🌌']];
+  const rankOf = s => { let k = 0; RANKS.forEach((x, i) => { if (s >= x[0]) k = i; }); return k; };
+  function toast(t){ const d = el('div', 'bgtoast', t); document.body.appendChild(d); setTimeout(() => d.remove(), 2700); }
+  function addStars(n){ if (!n) return; const before = rankOf(B.stars); B.stars += n; save();
+    const after = rankOf(B.stars); if (after > before) setTimeout(() => { toast(`${RANKS[after][2]} Նոր կոչում՝ ${RANKS[after][1]}`); sWin(); burst(innerWidth / 2, innerHeight / 3, ['⭐', '🌟', '🚀', '🪐']); }, 900); }
+  function roundDone(id, right, total){
+    const g = G(id); g.rounds++; g.right += right; g.total += total; g.last = Date.now();
+    const d = today(), m = B.stats.mission && B.stats.mission.day === d ? B.stats.mission : (B.stats.mission = {day: d, n: 0, done: false});
+    m.n++; save();
+    if (!m.done && m.n >= 3){ m.done = true; save(); setTimeout(() => { toast('🎯 Օրվա առաքելությունը կատարված է։ +3 ⭐'); addStars(3); }, 1400); }
+  }
+  setInterval(() => { if (!B.on || document.hidden) return; const d = today(); B.stats.days[d] = (B.stats.days[d] || 0) + 15; if (cur) G(cur).sec += 15; save(); }, 15000);
+
+  /* ---- frame ---- */
+  function frame(title, back, backIc){
+    root.innerHTML = ''; keyFn = null;
+    const bar = el('div', 'bgbar'), bk = el('button', 'bgback', backIc || '←'); bk.onclick = () => { sTap(); back(); };
+    bar.append(bk, el('div', 'bgtitle', title), el('div', 'bgpill', `⭐ ${B.stars}`)); const body = el('div', 'bgbody'); root.append(bar, body); return body;
+  }
+  function leave(){ if (stop) stop(); stop = null; cur = null; keyFn = null; }
+  document.addEventListener('keydown', e => { if (!B.on || !keyFn) return; if (/^[0-9]$/.test(e.key)) keyFn(e.key); else if (e.key === 'Backspace') keyFn('⌫'); else if (e.key === 'Enter') keyFn('✓'); else return; e.preventDefault(); });
+  function pad(onKey){ const p = el('div', 'bgpad');
+    ['7', '8', '9', '4', '5', '6', '1', '2', '3', '⌫', '0', '✓'].forEach(k => { const b = el('button', 'bgk' + (k === '✓' ? ' ok' : k === '⌫' ? ' del' : ''), k); b.onpointerdown = e => { e.preventDefault(); onKey(k); }; p.appendChild(b); });
+    keyFn = onKey; return p; }
+  function entry(box, maxLen, onSubmit){ let v = ''; const show = () => { box.textContent = v || '\u00a0'; }; show();
+    return {key(k){ if (k === '✓'){ if (v !== '') onSubmit(+v); return; } if (k === '⌫') v = v.slice(0, -1); else if (v.length < maxLen) v += k; sTap(); show(); }, clear(){ v = ''; box.classList.remove('no'); show(); }}; }
+  function dots(n){ const d = el('div', 'bgdots'); for (let i = 0; i < n; i++) d.appendChild(el('i')); return d; }
+
+  /* ---- hub ---- */
+  const GAMES = [
+    {id: 'calc', ic: '⚡', name: 'Արագ հաշիվ', sub: 'Գումարում, հանում, բազմապատկում ու բաժանում', c: '#ff8a3d'},
+    {id: 'mult', ic: '✖️', name: 'Բազմապատկման աղյուսակ', sub: 'Սովորի՛ր ամբողջ աղյուսակը', c: '#3f7bff'},
+    {id: 'robot', ic: '🤖', name: 'Ռոբոտ-ծրագրավորող', sub: 'Գրի՛ր ծրագիր, որ ռոբոտը հավաքի աստղերը', c: '#14a37f'},
+    {id: 'scale', ic: '⚖️', name: 'Կախարդական կշեռք', sub: 'Գտի՛ր, թե ինչքան է կշռում ամեն պատկերը', c: '#9b4cff'}];
+  const SOON = [['🔢', 'Սուդոկու'], ['♟️', 'Շախմատային խնդիրներ'], ['📜', 'Տեքստային խնդիրներ'], ['🛒', 'Խանութ ու դրամ']];
+  function badge(id){
+    if (id === 'calc') return `Մակ. ${G('calc').level}/10`;
+    if (id === 'mult') return `${FACTS.filter(k => (B.stats.facts[k] || [0])[0] >= 4).length}/${FACTS.length}`;
+    if (id === 'robot') return `${Object.keys(B.stats.robot).length}/${LEVELS.length}`;
+    if (id === 'scale') return `Մակ. ${G('scale').level}/6`;
+  }
+  function hub(){
+    leave();
+    const body = frame('🚀 Տիեզերական ակադեմիա', () => { B.on = false; root.hidden = true; $('#start').hidden = false; }, '👤');
+    const k = rankOf(B.stars), nx = RANKS[k + 1];
+    const rk = el('div', 'bgrank', `<span class="ic">${RANKS[k][2]}</span><div style="flex:1"><b>${RANKS[k][1]}</b><small>${nx ? `Մինչև «${nx[1]}» կոչումը՝ ${nx[0] - B.stars} ⭐` : 'Ամենաբարձր կոչումն է'}</small>
+      <div class="bgbarx"><i style="width:${nx ? Math.round((B.stars - RANKS[k][0]) / (nx[0] - RANKS[k][0]) * 100) : 100}%"></i></div></div>`);
+    const par = el('button', 'bgback', '👪'); par.setAttribute('aria-label', 'Ծնողի համար'); par.onclick = gate; rk.appendChild(par);
+    const m = B.stats.mission && B.stats.mission.day === today() ? B.stats.mission : {n: 0, done: false};
+    const mis = el('div', 'bgmis', m.done ? '🎯 Օրվա առաքելությունը կատարված է։ Կեցցե՛ս։' : `🎯 Օրվա առաքելություն՝ անցի՛ր 3 փուլ (${m.n}/3) ու ստացի՛ր +3 ⭐`);
+    // today's suggestion: the game he has not played for the longest time
+    const sug = GAMES.slice().sort((a, b) => (G(a.id).last || 0) - (G(b.id).last || 0))[0].id;
+    const grid = el('div', 'bggrid');
+    GAMES.forEach(g => { const c = el('button', 'bgcard' + (g.id === sug ? ' today' : ''), `<span class="ic">${g.ic}</span><b>${g.name}</b><small>${g.sub}</small><span class="bglv">${badge(g.id)}</span>`);
+      c.style.setProperty('--c', g.c); c.onclick = () => { sTap(); open(g.id); }; grid.appendChild(c); });
+    SOON.forEach(([ic, n]) => grid.appendChild(el('div', 'bgcard soon', `<span class="ic" style="font-size:34px">${ic}</span><b>${n}</b><small>Շուտով</small>`)));
+    body.append(rk, mis, grid);
+  }
+  function open(id){ leave(); cur = id; ({calc, mult, robot, scale})[id](); }
+
+  /* ================= ⚡ quick maths ================= */
+  function genCalc(L){
+    let q, a, miss = false;
+    const add = (x, y) => [`${x} + ${y}`, x + y], sub = (x, y) => [`${x} − ${y}`, x - y];
+    switch (L){
+      case 1: [q, a] = rnd(2) ? (x => add(x, r(2, 20 - x)))(r(2, 15)) : (x => sub(x, r(1, x - 1)))(r(8, 20)); break;
+      case 2: if (rnd(2)){ const o = r(2, 9); [q, a] = add(r(1, 8) * 10 + o, r(10 - o, 9)); } else { const o = r(0, 7); [q, a] = sub(r(2, 9) * 10 + o, r(o + 1, 9)); } break;
+      case 3: if (rnd(2)){ const t1 = r(1, 7), o1 = r(0, 8); [q, a] = add(t1 * 10 + o1, r(1, 8 - t1) * 10 + r(0, 9 - o1)); } else { const t1 = r(3, 9), o1 = r(2, 9); [q, a] = sub(t1 * 10 + o1, r(1, t1 - 1) * 10 + r(0, o1)); } break;
+      case 4: if (rnd(2)){ const o1 = r(2, 9), t1 = r(1, 6); [q, a] = add(t1 * 10 + o1, r(1, 8 - t1) * 10 + r(10 - o1, 9)); } else { const t1 = r(3, 9), o1 = r(0, 8); [q, a] = sub(t1 * 10 + o1, r(1, t1 - 1) * 10 + r(o1 + 1, 9)); } break;
+      case 5: case 6: { const x = L === 5 ? pick([2, 3, 4, 5, 10]) : r(2, 10), y = r(2, 10);
+        if (rnd(3)) { [q, a] = rnd(2) ? [`${x} × ${y}`, x * y] : [`${y} × ${x}`, x * y]; } else [q, a] = [`${x * y} : ${x}`, y]; break; }
+      case 7: if (rnd(2)){ const x = r(11, 60); [q, a] = add(x * 10, r(11, 99 - x) * 10); } else { const x = r(30, 99); [q, a] = sub(x * 10, r(11, x - 1) * 10); } break;
+      case 8: { miss = true; const t = rnd(4);
+        if (t === 0){ const x = r(11, 60), y = r(11, 39); [q, a] = [`□ + ${y} = ${x + y}`, x]; }
+        else if (t === 1){ const x = r(40, 99), y = r(11, x - 5); [q, a] = [`${x} − □ = ${x - y}`, y]; }
+        else if (t === 2){ const x = r(2, 10), y = r(2, 10); [q, a] = [`${x} × □ = ${x * y}`, y]; }
+        else { const x = r(2, 10), y = r(2, 10); [q, a] = [`□ : ${x} = ${y}`, x * y]; } break; }
+      case 9: { const t = rnd(4);
+        if (t === 0){ const x = r(2, 30), y = r(2, 9), z = r(2, 9); [q, a] = [`${x} + ${y} × ${z}`, x + y * z]; }
+        else if (t === 1){ const x = r(6, 20), y = r(1, x - 2), z = r(2, 5); [q, a] = [`(${x} − ${y}) × ${z}`, (x - y) * z]; }
+        else if (t === 2){ const x = r(2, 9), y = r(2, 9), z = r(1, x * y - 1); [q, a] = [`${x} × ${y} − ${z}`, x * y - z]; }
+        else { const x = r(2, 9), y = r(2, 9), z = r(2, 20); [q, a] = [`${x * y} : ${x} + ${z}`, y + z]; } break; }
+      default: { const t = rnd(4);
+        if (t === 0){ const x = r(12, 49), y = r(2, 9); [q, a] = [`${x} × ${y}`, x * y]; }
+        else if (t === 1){ const x = r(120, 599); [q, a] = add(x, r(120, 999 - x)); }
+        else if (t === 2){ const x = r(300, 999); [q, a] = sub(x, r(101, x - 50)); }
+        else { const y = r(11, 25), x = r(2, 6); [q, a] = [`${x * y} : ${x}`, y]; } }
+    }
+    return {q, a, miss};
+  }
+  function calc(){
+    const g = G('calc'); if (!g.started){ g.started = 1; g.level = 2; save(); }
+    const body = frame('⚡ Արագ հաշիվ', hub);
+    const L = g.level, N = 10, qs = []; let i = 0, right = 0, streak = 0, best = 0, t0 = Date.now(), tq = 0, tries = 0, alive = true;
+    const meta = el('div', 'bgmeta'), dd = dots(N), qEl = el('div', 'bgq'), msg = el('div', 'bgmsg');
+    const side = el('div', 'bgside'); const play = el('div', 'bgplay'); const left = el('div', 'bgside'); left.append(meta, dd, qEl, msg); play.append(left, side); body.append(play);
+    let E, ans, cq;
+    function drawMeta(){ meta.innerHTML = `<span>Մակարդակ ${L}</span><span>🔥 ${streak}</span><span>✔ ${right}</span>`; }
+    function next(){
+      if (!alive) return;
+      if (i >= N) return done();
+      [...dd.children].forEach((d, j) => d.classList.toggle('cur', j === i));
+      let c; do { c = genCalc(L); } while (qs.some(x => x.q === c.q)); cq = c; qs.push(c); tries = 0; tq = Date.now();
+      qEl.innerHTML = ''; ans = el('span', 'bgans');
+      if (c.miss){ const [l, rr] = c.q.split('□'); qEl.append(document.createTextNode(l), ans, document.createTextNode(rr)); }
+      else { qEl.append(document.createTextNode(c.q + ' ='), ans); }
+      E = entry(ans, 4, check); msg.textContent = ''; drawMeta();
+    }
+    function check(v){
+      const st = B.stats.calc[L] || (B.stats.calc[L] = [0, 0, 0]);
+      if (v === cq.a){ ans.classList.add('ok'); sOk(); if (tries === 0){ right++; streak++; best = Math.max(best, streak); dd.children[i].classList.add('ok'); st[0]++; } st[1]++; st[2] += Date.now() - tq; save();
+        if (streak && streak % 5 === 0) burstAt(qEl, ['🔥', '⭐', '⚡']); i++; drawMeta(); setTimeout(next, 550); }
+      else { tries++; streak = 0; sNo(); ans.classList.remove('no'); void ans.offsetWidth; ans.classList.add('no'); dd.children[i].classList.add('no'); drawMeta();
+        if (tries >= 2){ st[1]++; save(); msg.textContent = `Ճիշտ պատասխանը՝ ${cq.a}`; E = {key(){}}; setTimeout(() => { i++; next(); }, 1800); }
+        else { msg.textContent = 'Մի՛ շտապիր, նորից փորձիր'; setTimeout(() => E.clear(), 400); } }
+    }
+    function done(){
+      keyFn = null; const sec = Math.round((Date.now() - t0) / 1000), stars = right >= 9 ? 3 : right >= 7 ? 2 : right >= 5 ? 1 : 0;
+      let note = '';
+      if (right >= 9 && L < 10){ g.level = L + 1; note = `🚀 Նոր մակարդակ՝ ${L + 1}`; }
+      else if (right <= 4 && L > 1){ g.level = L - 1; note = 'Մի քիչ ավելի հեշտ փորձենք'; }
+      roundDone('calc', right, N); addStars(stars); if (stars === 3) sWin();
+      body.innerHTML = '';
+      const s = el('div', 'bgsum', `<div class="big">${'⭐'.repeat(stars) || '💪'}</div><h2>${right} / ${N} ճիշտ</h2><div class="bgmeta"><span>⏱ ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}</span><span>🔥 լավագույն շարք՝ ${best}</span></div><div class="bgmsg">${note}</div>`);
+      const row = el('div', 'bgacts'); row.style.cssText = 'display:flex;gap:14px'; const a1 = el('button', 'bgbtn', 'Նորից'), a2 = el('button', 'bgbtn alt', 'Ակադեմիա');
+      a1.onclick = () => open('calc'); a2.onclick = hub; row.append(a1, a2); s.appendChild(row); body.appendChild(s);
+      if (stars) burst(innerWidth / 2, innerHeight / 3, ['⭐', '🌟', '⚡']);
+    }
+    side.appendChild(pad(k => E && E.key(k)));
+    next(); stop = () => { alive = false; };
+  }
+
+  /* ================= ✖️ times tables (spaced repetition: each fact has a box 0..5) ================= */
+  const FACTS = []; for (let a = 2; a <= 10; a++) for (let b = a; b <= 10; b++) FACTS.push(a + 'x' + b);
+  const TORD = [2, 10, 5, 3, 4, 9, 6, 7, 8];   // tables from easy to hard
+  const fRank = k => { const [a, b] = k.split('x').map(Number); return Math.max(TORD.indexOf(a), TORD.indexOf(b)) * 10 + Math.min(TORD.indexOf(a), TORD.indexOf(b)); };
+  function table(changed){
+    const t = el('div', 'bgtab'); t.appendChild(el('div', 'h', '×'));
+    for (let c = 2; c <= 10; c++) t.appendChild(el('div', 'h', c));
+    for (let rr = 2; rr <= 10; rr++){ t.appendChild(el('div', 'h', rr));
+      for (let c = 2; c <= 10; c++){ const k = Math.min(rr, c) + 'x' + Math.max(rr, c), f = B.stats.facts[k];
+        const d = el('div', f ? 'b' + f[0] : '', f && f[0] >= 4 ? rr * c : ''); if (changed && changed.has(k)) d.classList.add('pulse'); t.appendChild(d); } }
+    return t;
+  }
+  const legend = () => el('div', 'bglegend', [['#c0394f', 'սխալ'], ['#e36b2e', '1'], ['#d6a41f', '2'], ['#8bbd2e', '3'], ['#2fae64', 'սովորած'], ['#1d8f8a', 'վարպետ']].map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('') + '<span><i style="background:rgba(255,255,255,.08)"></i>դեռ չի եղել</span>');
+  function mult(){
+    const body = frame('✖️ Բազմապատկման աղյուսակ', hub);
+    const learned = FACTS.filter(k => (B.stats.facts[k] || [0])[0] >= 4).length;
+    const go = el('button', 'bgbtn', '▶ Սկսել (12 հարց)'); go.onclick = () => multRound();
+    body.append(el('div', 'bgmsg', `Սովորած է ${learned} / ${FACTS.length} օրինակ։ Կանաչեցրո՛ւ ամբողջ աղյուսակը։`), table(), legend(), go);
+  }
+  function pickFacts(){
+    const seen = FACTS.filter(k => B.stats.facts[k]), unseen = FACTS.filter(k => !B.stats.facts[k]).sort((a, b) => fRank(a) - fRank(b));
+    const weak = seen.filter(k => B.stats.facts[k][0] < 4).length;
+    const list = unseen.slice(0, weak < 8 ? 3 : weak < 14 ? 1 : 0);
+    const pool = seen.slice();
+    while (list.length < 12 && pool.length){ const w = pool.map(k => Math.pow(6 - B.stats.facts[k][0], 2)), tot = w.reduce((a, b) => a + b, 0); let x = Math.random() * tot, j = 0; while (x > w[j]){ x -= w[j]; j++; } list.push(pool.splice(j, 1)[0]); }
+    for (const k of unseen) { if (list.length >= 12) break; if (!list.includes(k)) list.push(k); }
+    return shuffle(list);
+  }
+  function multRound(){
+    const body = frame('✖️ Բազմապատկման աղյուսակ', hub);
+    const qs = pickFacts().map(k => ({k, again: false})); const N = qs.length, changed = new Set(); let i = 0, right = 0, tries = 0, tq = 0, alive = true, E, ans, cq, a, b;
+    const dd = dots(N), qEl = el('div', 'bgq'), msg = el('div', 'bgmsg'), left = el('div', 'bgside'), side = el('div', 'bgside'), play = el('div', 'bgplay');
+    left.append(dd, qEl, msg); play.append(left, side); body.append(play);
+    function next(){
+      if (!alive) return; if (i >= qs.length) return done();
+      [...dd.children].forEach((d, j) => d.classList.toggle('cur', j === Math.min(i, N - 1)));
+      cq = qs[i]; [a, b] = cq.k.split('x').map(Number); if (rnd(2)) [a, b] = [b, a]; tries = 0; tq = Date.now();
+      qEl.innerHTML = ''; ans = el('span', 'bgans'); qEl.append(document.createTextNode(`${a} × ${b} =`), ans); E = entry(ans, 3, check); msg.textContent = '';
+    }
+    function check(v){
+      const f = B.stats.facts[cq.k] || (B.stats.facts[cq.k] = [0, 0, 0, 0]); changed.add(cq.k);
+      if (v === a * b){ ans.classList.add('ok'); sOk(); const t = Date.now() - tq;
+        if (tries === 0){ f[1]++; if (!cq.again){ right++; if (i < N) dd.children[i].classList.add('ok'); } f[0] = t < 5000 ? Math.min(5, f[0] + 1) : Math.max(1, f[0]); }
+        f[2]++; f[3] += t; save(); i++; setTimeout(next, 500); }
+      else { tries++; sNo(); ans.classList.remove('no'); void ans.offsetWidth; ans.classList.add('no'); if (i < N) dd.children[i].classList.add('no');
+        if (tries === 1){ f[0] = 0; f[2]++; save(); if (!cq.again) qs.push({k: cq.k, again: true}); }
+        msg.textContent = tries >= 2 ? `${a} × ${b} = ${a * b}։ Գրի՛ր այն։` : 'Ոչինչ, նորից փորձիր'; setTimeout(() => E.clear(), 400); }
+    }
+    function done(){
+      keyFn = null; const stars = right >= N - 1 ? 3 : right >= N * .7 ? 2 : right >= N / 2 ? 1 : 0; roundDone('mult', right, N); addStars(stars); if (stars === 3) sWin();
+      body.innerHTML = ''; const s = el('div', 'bgsum', `<div class="big">${'⭐'.repeat(stars) || '💪'}</div><h2>${right} / ${N} առաջին փորձից</h2>`);
+      s.append(table(changed), legend()); const row = el('div'); row.style.cssText = 'display:flex;gap:14px'; const a1 = el('button', 'bgbtn', 'Նորից'), a2 = el('button', 'bgbtn alt', 'Ակադեմիա');
+      a1.onclick = () => multRound(); a2.onclick = hub; row.append(a1, a2); s.appendChild(row); body.appendChild(s);
+    }
+    side.appendChild(pad(k => E && E.key(k))); next(); stop = () => { alive = false; };
+  }
+
+  /* ================= 🤖 robot programmer: forward / turn left / turn right, and a function Ֆ on later levels ================= */
+  // grid: '#' empty space, '.' floor, '*' star, E/S/W/N the robot and where it looks. par = blocks in the shortest program we know.
+  const LEVELS = [
+    {g: ['E...*'], main: 6, par: 4},
+    {g: ['E..#', '##.#', '##.*'], main: 8, par: 7},
+    {g: ['E.*..', '####.', '*....'], main: 12, par: 12},
+    {g: ['#*###', '#.###', 'E...*', '#.###', '#*###'], main: 18, par: 18},
+    {g: ['#....*', '#.####', '#....#', '####.#', 'E....#'], main: 20, par: 19},
+    {g: ['E*####', '#.*###', '##.*##', '###.*#', '####.*'], main: 6, fn: 4, par: 9},
+    {g: ['E..*', '.##.', '.##.', '*..*'], main: 4, fn: 4, par: 7},
+    {g: ['E....*', '.####.', '*....*'], main: 3, fn: 9, par: 11},
+    {g: ['E.*####', '##.####', '##..*##', '####.##', '####..*'], main: 4, fn: 6, par: 10},
+    {g: ['#*###', '#.###', 'E...*', '#.###', '#*###'], main: 12, fn: 4, par: 16}];
+  const DIRS = {E: [1, 0], S: [0, 1], W: [-1, 0], N: [0, -1]}, DK = ['E', 'S', 'W', 'N'];
+  function robot(){
+    const body = frame('🤖 Ռոբոտ-ծրագրավորող', hub);
+    body.append(el('div', 'bgmsg', 'Ընտրի՛ր մակարդակը։ Ծրագիր գրիր՝ ⬆ առաջ, ↰ թեքվիր ձախ, ↱ թեքվիր աջ։'));
+    const lv = el('div', 'bglevels'); const doneN = LEVELS.findIndex((_, i) => !B.stats.robot[i]);
+    LEVELS.forEach((L, i) => { const s = B.stats.robot[i] || 0, lock = i > (doneN < 0 ? LEVELS.length : doneN);
+      const b = el('button', lock ? 'lock' : '', `${i + 1}<small>${lock ? '🔒' : s ? '⭐'.repeat(s) : (L.fn ? 'Ֆ' : '')}</small>`);
+      b.onclick = () => { if (!lock){ sTap(); robotLevel(i); } }; lv.appendChild(b); });
+    body.appendChild(lv);
+  }
+  function robotLevel(li){
+    const L = LEVELS[li], body = frame(`🤖 Մակարդակ ${li + 1}`, robot);
+    const H = L.g.length, W = Math.max(...L.g.map(s => s.length));
+    const cs = Math.floor(Math.min(84, 440 / Math.max(W, H), (innerHeight - 200) / H));
+    let sx, sy, sd; const starsAt = [];
+    L.g.forEach((row, y) => [...row].forEach((ch, x) => { if (DIRS[ch]){ sx = x; sy = y; sd = DK.indexOf(ch); } if (ch === '*') starsAt.push(x + ',' + y); }));
+    const floor = (x, y) => y >= 0 && y < H && x >= 0 && x < (L.g[y] || '').length && L.g[y][x] !== '#';
+    const wrap = el('div', 'rbwrap'), board = el('div', 'rbboard'); board.style.gridTemplateColumns = `repeat(${W},${cs}px)`; board.style.position = 'relative';
+    const starEl = {};
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){ const c = el('div', 'rbcell' + (floor(x, y) ? ' f' : '')); c.style.width = c.style.height = cs + 'px'; c.style.fontSize = cs + 'px';
+      if (starsAt.includes(x + ',' + y)){ const s = el('span', 'st', '⭐'); c.appendChild(s); starEl[x + ',' + y] = s; } board.appendChild(c); }
+    const bot = el('div', 'rbbot', `<span class="face">🤖</span><span class="dir">▶</span>`); bot.style.width = bot.style.height = cs + 'px'; bot.style.fontSize = cs * .72 + 'px'; board.appendChild(bot);
+    let bx, by, bd, got;
+    function place(){ bot.style.left = 10 + bx * (cs + 4) + 'px'; bot.style.top = 10 + by * (cs + 4) + 'px'; const dr = bot.querySelector('.dir'); dr.style.transform = `rotate(${bd * 90}deg) translateX(${cs * .42}px)`; }
+    function reset(){ bx = sx; by = sy; bd = sd; got = new Set(); Object.values(starEl).forEach(s => s.style.visibility = ''); place(); }
+    reset();
+    // program
+    const prog = {M: [], P: []}; let row = 'M', running = false;
+    const panel = el('div', 'rbpanel'), rows = {};
+    const msg = el('div', 'bgmsg', L.fn ? 'Ֆ-ն փոքր ծրագիր է։ Գրիր այն մեկ անգամ ու կանչիր քանի անգամ ուզես։' : 'Հավաքի՛ր բոլոր աստղերը');
+    const ICON = {F: '⬆', L: '↰', R: '↱', P: 'Ֆ'};
+    function drawRows(){ for (const k of Object.keys(rows)){ const rw = rows[k], max = k === 'M' ? L.main : L.fn; rw.classList.toggle('on', row === k); rw.querySelectorAll('.rbslot').forEach(s => s.remove());
+      for (let j = 0; j < max; j++){ const c = prog[k][j], s = el('button', 'rbslot' + (c ? ' full ' + c : ''), c ? ICON[c] : ''); s.dataset.i = j;
+        s.onclick = e => { e.stopPropagation(); if (running) return; row = k; if (c){ prog[k].splice(j, 1); sTap(); } drawRows(); }; rw.appendChild(s); } } }
+    const mkRow = (k, lab) => { const rw = el('div', 'rbrow'); rw.appendChild(el('div', 'lab', lab)); rw.onclick = () => { if (!running){ row = k; drawRows(); } }; rows[k] = rw; panel.appendChild(rw); };
+    mkRow('M', 'Ծրագիր'); if (L.fn) mkRow('P', 'Ֆ =');
+    const pal = el('div', 'rbpal');
+    [['F', '⬆', 'առաջ'], ['L', '↰', 'ձախ'], ['R', '↱', 'աջ']].concat(L.fn ? [['P', 'Ֆ', 'կանչել']] : []).forEach(([k, ic, n]) => { const b = el('button', k, `${ic}<small>${n}</small>`);
+      b.onclick = () => { if (running) return; const max = row === 'M' ? L.main : L.fn; if (prog[row].length >= max){ msg.textContent = 'Տեղ չկա։ Կարճացրու ծրագիրը' + (L.fn ? ' կամ օգտագործիր Ֆ-ն' : ''); sNo(); return; } prog[row].push(k); sTap(); drawRows(); };
+      pal.appendChild(b); });
+    const acts = el('div', 'rbacts'), run = el('button', 'bgbtn', '▶ Աշխատեցնել'), clr = el('button', 'bgbtn alt', '🗑 Ջնջել');
+    clr.onclick = () => { if (running) return; prog.M = []; prog.P = []; row = 'M'; reset(); drawRows(); };
+    acts.append(run, clr); panel.append(pal, acts, msg); wrap.append(board, panel); body.appendChild(wrap); drawRows();
+    let alive = true; stop = () => { alive = false; };
+    function steps(){ const out = [], st = [['M', 0]]; let guard = 0;
+      while (st.length && guard++ < 400){ const top = st[st.length - 1], list = prog[top[0]]; if (top[1] >= list.length){ st.pop(); continue; }
+        const c = list[top[1]], at = [top[0], top[1]]; top[1]++;
+        if (c === 'P'){ if (st.length > 12) return out; st.push(['P', 0]); out.push({c, at}); } else out.push({c, at}); }
+      return out; }
+    run.onclick = () => {
+      if (running) return; if (!prog.M.length){ msg.textContent = 'Նախ գրիր ծրագիրը՝ սեղմելով կոճակները'; return; }
+      reset(); running = true; const ss = steps(); let j = 0; msg.textContent = '';
+      const mark = at => { board.parentNode.querySelectorAll('.rbslot.run').forEach(s => s.classList.remove('run')); if (at){ const s = rows[at[0]].querySelectorAll('.rbslot')[at[1]]; if (s) s.classList.add('run'); } };
+      const fin = (ok, text) => { running = false; mark(null); msg.textContent = text;
+        if (ok){ const used = prog.M.length + prog.P.length, stars = used <= L.par ? 3 : 2, was = B.stats.robot[li] || 0;
+          if (stars > was){ B.stats.robot[li] = stars; addStars(stars - was); } G('robot').rounds++; G('robot').last = Date.now(); roundDone('robot', 1, 1); save(); sWin();
+          burstAt(board, ['⭐', '🤖', '✨', '🎉']);
+          setTimeout(() => { if (!alive) return; body.innerHTML = ''; const s = el('div', 'bgsum', `<div class="big">${'⭐'.repeat(stars)}</div><h2>Ռոբոտը հավաքեց բոլոր աստղերը</h2><div class="bgmsg">${stars < 3 ? `Կարող ես ավելի կարճ ծրագիր գրել՝ ${L.par} կոճակով։` : 'Ամենակարճ ծրագիրն է։'}</div>`);
+            const rw = el('div'); rw.style.cssText = 'display:flex;gap:14px;flex-wrap:wrap;justify-content:center';
+            const a1 = el('button', 'bgbtn', li + 1 < LEVELS.length ? 'Հաջորդը ➡' : 'Բոլորն անցար 🏆'), a2 = el('button', 'bgbtn alt', 'Նորից'), a3 = el('button', 'bgbtn alt', 'Մակարդակներ');
+            a1.onclick = () => li + 1 < LEVELS.length ? robotLevel(li + 1) : robot(); a2.onclick = () => robotLevel(li); a3.onclick = robot; rw.append(a1, a2, a3); s.appendChild(rw); body.appendChild(s); }, 1300); }
+        else { G('robot').fails = (G('robot').fails || 0) + 1; save(); sNo(); } };
+      const tick = () => {
+        if (!alive) return;
+        if (j >= ss.length) return fin(got.size === starsAt.length, got.size === starsAt.length ? '' : `Ծրագիրն ավարտվեց, բայց ${starsAt.length - got.size} աստղ մնաց։ Ավելացրու կոճակներ։`);
+        const {c, at} = ss[j++]; mark(at);
+        if (c === 'L') bd = (bd + 3) % 4; else if (c === 'R') bd = (bd + 1) % 4;
+        else if (c === 'F'){ const [dx, dy] = DIRS[DK[bd]], nx = bx + dx, ny = by + dy;
+          if (!floor(nx, ny)){ bot.classList.remove('bump'); void bot.offsetWidth; bot.classList.add('bump'); return setTimeout(() => fin(false, 'Ուպս, այնտեղ ճանապարհ չկա։ Ուղղի՛ր ծրագիրը։'), 600); }
+          bx = nx; by = ny; const key = bx + ',' + by; if (starEl[key] && !got.has(key)){ got.add(key); starEl[key].style.visibility = 'hidden'; sOk(); if (got.size === starsAt.length){ place(); return setTimeout(() => fin(true, '🎉 Ստացվեց'), 400); } } }
+        place(); setTimeout(tick, c === 'P' ? 160 : 380); };
+      tick();
+    };
+  }
+
+  /* ================= ⚖️ balance puzzles: find the weight of a shape ================= */
+  const SH = {c: '#ff5d73', t: '#3fa0ff', s: '#2fd39a'};
+  function genScale(L){
+    const t = r(2, 9), c = r(2, 9), a = r(1, 9);
+    switch (L){
+      case 1: return {eqs: [[['t', a], [t + a]]], ask: 't', v: {t}};
+      case 2: { const n = r(2, 3), k = rnd(2) ? 0 : a; return {eqs: [[Array(n).fill('t').concat(k ? [k] : []), [n * t + k]]], ask: 't', v: {t}}; }
+      case 3: { const tt = r(2, 8); return {eqs: [[['t', 't'], ['s']], [['s', a], [2 * tt + a]]], ask: 't', v: {t: tt, s: 2 * tt}}; }
+      case 4: return {eqs: [[['c'], ['t', 't']], [['c', 't'], [3 * t]]], ask: 't', v: {t, c: 2 * t}};
+      case 5: return {eqs: [[['c', 'c', 't'], [2 * c + t]], [['c', 't'], [c + t]]], ask: 'c', v: {c, t}};
+      default: { const s = r(2, 9); return {eqs: [[['c', 't'], [c + t]], [['t', 's'], [t + s]], [['c', 's'], [c + s]]], ask: pick(['c', 't', 's']), v: {c, t, s}}; }
+    }
+  }
+  const HINT = {1: 'Երկու կողմից էլ հանի՛ր նույն քաշը', 2: 'Մի քանի նույն պատկեր կա։ Բաժանի՛ր', 3: 'Նախ գտի՛ր կանաչ քառակուսին', 4: 'Կարմիրի փոխարեն դի՛ր երկու կապույտ', 5: 'Համեմատի՛ր երկու կշեռքը. ինչո՞վ են տարբեր', 6: 'Գումարի՛ր բոլոր կշեռքները'};
+  function shapeSvg(k, x, y, s, val){
+    const lab = val != null ? `<text x="${x}" y="${y + s * .18}" font-size="${s * .5}" font-weight="900" text-anchor="middle" fill="#fff">${val}</text>` : '';
+    if (k === 'c') return `<circle cx="${x}" cy="${y}" r="${s / 2}" fill="${SH.c}" stroke="#fff" stroke-width="3"/>${lab}`;
+    if (k === 't') return `<polygon points="${x},${y - s / 2} ${x + s / 2},${y + s / 2} ${x - s / 2},${y + s / 2}" fill="${SH.t}" stroke="#fff" stroke-width="3"/>${val != null ? `<text x="${x}" y="${y + s * .36}" font-size="${s * .42}" font-weight="900" text-anchor="middle" fill="#fff">${val}</text>` : ''}`;
+    if (k === 's') return `<rect x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" rx="6" fill="${SH.s}" stroke="#fff" stroke-width="3"/>${lab}`;
+    return `<path d="M${x - s * .42} ${y + s / 2} L${x - s * .3} ${y - s / 2} L${x + s * .3} ${y - s / 2} L${x + s * .42} ${y + s / 2} Z" fill="#9aa3b8" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y + s * .22}" font-size="${s * .5}" font-weight="900" text-anchor="middle" fill="#1b2250">${k}</text>`;
+  }
+  function scaleSvg(eq, v){
+    const pan = (items, cx) => { const s = Math.min(52, 200 / items.length); let out = ''; items.forEach((it, i) => { const x = cx - (items.length - 1) * (s + 4) / 2 + i * (s + 4); out += shapeSvg(typeof it === 'number' ? String(it) : it, x, 127 - s / 2, s, v && typeof it !== 'number' ? v[it] : null); }); return out; };
+    return `<svg viewBox="0 40 470 165"><polygon points="235,60 205,200 265,200" fill="#c9a24a"/><rect x="30" y="54" width="410" height="10" rx="5" fill="#e7c46a"/><circle cx="235" cy="59" r="10" fill="#fff3c4"/>
+      <path d="M115 64 L60 120 M115 64 L170 120 M355 64 L300 120 M355 64 L410 120" stroke="#e7c46a" stroke-width="3"/>
+      <path d="M45 120 Q115 150 185 120 Z" fill="#e7c46a"/><path d="M285 120 Q355 150 425 120 Z" fill="#e7c46a"/>${pan(eq[0], 115)}${pan(eq[1], 355)}</svg>`;
+  }
+  function scale(){
+    const g = G('scale'), L = g.level, N = 6; let i = 0, right = 0, tries = 0, alive = true, E, ans, P;
+    const body = frame('⚖️ Կախարդական կշեռք', hub);
+    const meta = el('div', 'bgmeta'), dd = dots(N), wrapS = el('div', 'scwrap'), qEl = el('div', 'bgq'), msg = el('div', 'bgmsg'), left = el('div', 'bgside'), side = el('div', 'bgside'), play = el('div', 'bgplay');
+    left.append(meta, dd, wrapS, qEl, msg); play.append(left, side); body.append(play);
+    function next(){
+      if (!alive) return; if (i >= N) return done();
+      [...dd.children].forEach((d, j) => d.classList.toggle('cur', j === i)); meta.innerHTML = `<span>Մակարդակ ${L}</span><span>✔ ${right}</span>`;
+      P = genScale(L); tries = 0; wrapS.className = 'scwrap n' + P.eqs.length; wrapS.innerHTML = P.eqs.map(e => scaleSvg(e)).join('');
+      qEl.innerHTML = `<svg viewBox="0 0 60 60" width="64" height="64">${shapeSvg(P.ask, 30, 30, 50)}</svg><span>=</span>`; ans = el('span', 'bgans'); qEl.appendChild(ans);
+      E = entry(ans, 3, check); msg.textContent = 'Կշեռքները հավասարակշռված են։ Ինչքա՞ն է կշռում այս պատկերը';
+    }
+    function check(v){
+      if (v === P.v[P.ask]){ ans.classList.add('ok'); sOk(); if (!tries){ right++; dd.children[i].classList.add('ok'); } wrapS.innerHTML = P.eqs.map(e => scaleSvg(e, P.v)).join(''); msg.textContent = '✔ Ճիշտ է'; E = {key(){}}; i++; setTimeout(next, 1700); }
+      else { tries++; sNo(); ans.classList.remove('no'); void ans.offsetWidth; ans.classList.add('no'); dd.children[i].classList.add('no');
+        if (tries >= 3){ msg.textContent = `Պատասխանը՝ ${P.v[P.ask]}`; wrapS.innerHTML = P.eqs.map(e => scaleSvg(e, P.v)).join(''); E = {key(){}}; i++; setTimeout(next, 2600); }
+        else { msg.textContent = tries === 2 ? '💡 ' + HINT[L] : 'Մտածի՛ր ու նորից փորձիր'; setTimeout(() => E.clear(), 400); } }
+    }
+    function done(){
+      keyFn = null; const stars = right >= 6 ? 3 : right >= 4 ? 2 : right >= 3 ? 1 : 0; let note = '';
+      if (right >= 5 && L < 6){ g.level = L + 1; note = `🚀 Նոր մակարդակ՝ ${L + 1}`; } else if (right <= 2 && L > 1){ g.level = L - 1; note = 'Մի քիչ ավելի հեշտ փորձենք'; }
+      roundDone('scale', right, N); addStars(stars); if (stars === 3) sWin();
+      body.innerHTML = ''; const s = el('div', 'bgsum', `<div class="big">${'⭐'.repeat(stars) || '💪'}</div><h2>${right} / ${N} առաջին փորձից</h2><div class="bgmsg">${note}</div>`);
+      const row = el('div'); row.style.cssText = 'display:flex;gap:14px'; const a1 = el('button', 'bgbtn', 'Նորից'), a2 = el('button', 'bgbtn alt', 'Ակադեմիա'); a1.onclick = () => open('scale'); a2.onclick = hub; row.append(a1, a2); s.appendChild(row); body.appendChild(s);
+    }
+    side.appendChild(pad(k => E && E.key(k))); next(); stop = () => { alive = false; };
+  }
+
+  /* ================= 👪 for the parent: what is easy, what is hard (and a summary to send, to grow the game) ================= */
+  function gate(){
+    const a = r(12, 19), b = r(12, 19), ans = a * b; const m = el('div', 'bggate'), box = el('div', '', `<b>Ծնողի համար</b><div>Քանի՞ է ${a} × ${b}</div>`), row = el('div', 'row');
+    shuffle([ans, ans + 10, ans - 12, ans + 21]).forEach(v => { const x = el('button', 'bgbtn alt', String(v)); x.onclick = () => { m.remove(); if (v === ans) parent(); }; row.appendChild(x); });
+    const cl = el('button', 'bgbtn alt', '✕'); cl.onclick = () => m.remove(); box.append(row, cl); m.appendChild(box); root.appendChild(m);
+  }
+  function summary(){
+    const S = B.stats, gm = {}; for (const g of GAMES){ const x = G(g.id); gm[g.id] = {level: x.level, rounds: x.rounds, pct: x.total ? Math.round(x.right / x.total * 100) : null, min: Math.round(x.sec / 60), fails: x.fails || 0}; }
+    const calcL = {}; for (const k in S.calc){ const [rt, tot, ms] = S.calc[k]; calcL[k] = {pct: tot ? Math.round(rt / tot * 100) : null, n: tot, sec: rt ? +(ms / Math.max(1, rt) / 1000).toFixed(1) : null}; }
+    const weak = Object.entries(S.facts).filter(([, f]) => f[0] === 0).map(([k]) => k.replace('x', '×'));
+    const days = Object.entries(S.days).slice(-14).map(([d, s]) => d.slice(5) + ':' + Math.round(s / 60));
+    return {stars: B.stars, rank: RANKS[rankOf(B.stars)][1], games: gm, calc: calcL, mult_learned: FACTS.filter(k => (S.facts[k] || [0])[0] >= 4).length + '/' + FACTS.length, mult_weak: weak, robot: S.robot, days};
+  }
+  function parent(){
+    const body = frame('👪 Ծնողի համար', hub); const S = summary(), wrap = el('div', 'bgpar');
+    const rows = GAMES.map(g => { const x = S.games[g.id]; return `<tr><td>${g.ic} ${g.name}</td><td>${badge(g.id)}</td><td>${x.rounds}</td><td>${x.pct == null ? '—' : x.pct + '%'}</td><td>${x.min}</td></tr>`; }).join('');
+    const calcRows = Object.entries(S.calc).map(([k, v]) => `<tr><td>Մակարդակ ${k}</td><td>${v.pct}%</td><td>${v.n}</td><td>${v.sec == null ? '—' : v.sec + ' վ'}</td></tr>`).join('');
+    wrap.innerHTML = `<p>Պատմությունը պահվում է միայն այս սարքում։</p>
+      <table><tr><th>Խաղ</th><th>Ուր է հասել</th><th>Փուլեր</th><th>Ճիշտ</th><th>Րոպե</th></tr>${rows}</table>
+      <h3>⚡ Արագ հաշիվ ըստ մակարդակների</h3><table><tr><th></th><th>Ճիշտ</th><th>Հարց</th><th>Միջին ժամանակ</th></tr>${calcRows || '<tr><td colspan=4>Դեռ չի խաղացել</td></tr>'}</table>
+      <h3>✖️ Դժվար օրինակներ</h3><p>${S.mult_weak.length ? S.mult_weak.join(', ') : 'Չկան'}</p>
+      <h3>Ամփոփում՝ խաղը զարգացնելու համար</h3><p>Պատճենե՛ք ու ուղարկե՛ք Claude-ին. ըստ սրա կավելացվեն նոր խաղեր ու մակարդակներ։</p>`;
+    const ta = el('textarea'); ta.readOnly = true; ta.value = 'AREVIK 8+ REPORT ' + today() + '\n' + JSON.stringify(S); wrap.appendChild(ta);
+    const cp = el('button', 'bgbtn alt', '📋 Պատճենել'); cp.onclick = () => { try{ navigator.clipboard.writeText(ta.value).then(() => toast('Պատճենված է')); }catch(e){ ta.select(); } }; wrap.appendChild(cp);
+    body.appendChild(wrap);
+  }
+
+  return {
+    get on(){ return B.on; },
+    open(){ shh(); B.on = true; root.hidden = false; hub(); },
+    _levels: LEVELS, _gen: genCalc, _scale: genScale
+  };
+})();
+/* ---------- end big world ---------- */
 if ('serviceWorker' in navigator && location.protocol === 'https:'){
   // once the page is open, ask the worker to store every game voice for offline play
   navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => { if (r.active) r.active.postMessage('fill'); }).catch(()=>{});
@@ -4879,6 +5349,7 @@ $('#goBtn').onclick = () => {
   initAudio(); wake(); playStart = Date.now();
   findVoice(); say('welcome');
 };
+$('#bigBtn').onclick = () => { $('#start').hidden = true; initAudio(); wake(); BIG.open(); };
 // keep screen awake while playing (optional)
 function wake(){ try{ navigator.wakeLock && navigator.wakeLock.request('screen').catch(()=>{}); }catch(e){} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
