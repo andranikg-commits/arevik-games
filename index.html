@@ -4902,7 +4902,7 @@ const BIG = (() => {
 .bgk:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
 .bgk.ok{background:#1f9d63}.bgk.del{background:rgba(255,120,140,.3)}
 .bgplay{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
-.bgplay>.bgside:first-child{flex:1 1 380px;max-width:640px}.bgplay>.bgside:last-child{flex:none}
+.bgplay>.bgside:first-child{flex:1 1 380px;max-width:640px}.bgplay>.bgside:last-child{flex:none;max-width:380px}
 .bgside{display:flex;flex-direction:column;align-items:center;gap:12px}
 .bgmeta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:18px;font-weight:800}
 .bgmeta span{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px}
@@ -4955,6 +4955,37 @@ const BIG = (() => {
 .bggate{position:fixed;inset:0;z-index:72;background:rgba(0,0,20,.7);display:flex;align-items:center;justify-content:center}
 .bggate>div{background:#1b2250;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px;align-items:center;font-size:22px}
 .bggate .row{display:flex;gap:10px}
+.sdk{display:grid;gap:0;border:3px solid #ffd84a;border-radius:10px;overflow:hidden;background:#0d2a4a}
+.sdc{border:1px solid rgba(255,255,255,.18)!important;background:rgba(255,255,255,.06);font-weight:800;display:flex;align-items:center;justify-content:center;color:#9fe0ff!important;border-radius:0}
+.sdc.giv{color:#fff!important;font-weight:900;background:rgba(255,255,255,.13)}
+.sdc.near{background:rgba(255,216,74,.12)}.sdc.same{background:rgba(63,160,255,.35)}.sdc.sel{background:rgba(255,216,74,.45)}.sdc.bad{color:#ff6b80!important}
+.sdc.no{animation:bgshake .3s}
+.sdknums{display:grid;grid-template-columns:repeat(3,76px);gap:10px}
+.chb{display:grid;border:4px solid #ffd84a;border-radius:8px;overflow:hidden}
+.chs{display:flex;align-items:center;justify-content:center;border-radius:0;position:relative;padding:0;line-height:1}
+.chs.lt{background:#eeeed2}.chs.dk{background:#769656}
+.chs.sel{box-shadow:inset 0 0 0 4px #ffd84a}.chs.hi{box-shadow:inset 0 0 0 4px #ff6b80}
+.chs.tg::after{content:'';position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.28)}
+.chs .pw{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 3px #000}.chs .pb{color:#1b1b1b;text-shadow:0 0 2px #fff}
+.bgopts{display:grid;grid-template-columns:repeat(2,minmax(200px,1fr));gap:12px;width:min(640px,100%)}
+.bgopt{display:flex;align-items:center;gap:12px;justify-content:center;min-height:76px;border-radius:20px;background:rgba(255,255,255,.12);font-size:22px;font-weight:800;padding:10px 14px;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.bgopt .e{font-size:40px}.bgopt.ok{background:#1f9d63}.bgopt.no{background:#8a2a3a;opacity:.7}
+.lgarea{display:flex;flex-direction:column;align-items:center;gap:14px}
+.lgseq{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.lgseq span{font-size:34px;font-weight:900;background:rgba(255,255,255,.1);border-radius:14px;padding:8px 14px}
+.lgseq .bgans{font-size:34px;min-width:90px}
+.lgpyr{display:flex;flex-direction:column;align-items:center;gap:6px}.lgrow{display:flex;gap:6px}
+.lgrow span,.lgmag span{width:68px;height:54px;border-radius:10px;background:#b5732f;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
+.lgrow .bgans,.lgmag .bgans{min-width:0;padding:0;font-size:24px;border-width:3px}
+.lgmag{display:grid;grid-template-columns:repeat(3,76px);gap:6px}.lgmag span{width:76px;height:66px;background:#5a3fa8}
+.lgrow span.blank,.lgmag span.blank{background:rgba(255,255,255,.1)}
+.shArea{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:640px}
+.shCounter{min-height:96px;width:min(600px,100%);border-radius:18px;background:#8a5a33;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);display:flex;flex-wrap:wrap;gap:8px;padding:12px;align-items:center;justify-content:center}
+.shWallet{display:grid;grid-template-columns:repeat(3,auto);gap:12px;align-items:center;justify-items:center}
+.mcoin{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4f6f8,#aab3bd);color:#1b2250;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 0 0 4px rgba(255,255,255,.4);cursor:pointer;user-select:none}
+.mcoin.gold{background:radial-gradient(circle at 35% 30%,#fff2b0,#d9a72b)}
+.mnote{width:104px;height:56px;border-radius:8px;color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.35);cursor:pointer;user-select:none}
+.shCounter .mcoin{width:54px;height:54px;font-size:14px}.shCounter .mnote{width:84px;height:46px;font-size:15px}
 @media (max-height:760px){.bgq{font-size:46px;min-height:60px}.bgk{height:58px}.bgpad{grid-template-columns:repeat(3,74px)}}
 `;
   const sty = document.createElement('style'); sty.textContent = css; document.head.appendChild(sty);
@@ -5003,13 +5034,23 @@ const BIG = (() => {
   const GAMES = [
     {id: 'calc', ic: '⚡', name: 'Արագ հաշիվ', sub: 'Գումարում, հանում, բազմապատկում ու բաժանում', c: '#ff8a3d'},
     {id: 'word', ic: '🧠', name: 'Խնդիրներ', sub: 'Մաթեմատիկական ու տրամաբանական խնդիրներ', c: '#d6336c'},
+    {id: 'sudoku', ic: '🔢', name: 'Սուդոկու', sub: '4×4-ից մինչև 9×9', c: '#2f7bd6'},
+    {id: 'chess', ic: '♟️', name: 'Շախմատային խնդիրներ', sub: 'Մատ 1 և 2 քայլից', c: '#5b6b3a'},
+    {id: 'riddle', ic: '🤔', name: 'Հանելուկներ', sub: 'Հանելուկներ ու խորամանկ հարցեր', c: '#c2541f'},
+    {id: 'logic', ic: '🧩', name: 'Գլուխկոտրուկներ', sub: 'Թվային շարքեր, բուրգեր, կախարդական քառակուսիներ', c: '#7a3fd6'},
+    {id: 'shop', ic: '🛒', name: 'Խանութ ու դրամ', sub: 'Վճարի՛ր, հաշվի՛ր մանրը, գնի՛ր խելացի', c: '#1f8f7a'},
     {id: 'mult', ic: '✖️', name: 'Բազմապատկման աղյուսակ', sub: 'Սովորի՛ր ամբողջ աղյուսակը', c: '#3f7bff'},
     {id: 'robot', ic: '🤖', name: 'Ռոբոտ-ծրագրավորող', sub: 'Գրի՛ր ծրագիր, որ ռոբոտը հավաքի գնդակները', c: '#14a37f'},
     {id: 'scale', ic: '⚖️', name: 'Կախարդական կշեռք', sub: 'Գտի՛ր, թե ինչքան է կշռում ամեն պատկերը', c: '#9b4cff'}];
-  const SOON = [['🔢', 'Սուդոկու'], ['♟️', 'Շախմատային խնդիրներ'], ['🧩', 'Տրամաբանական գլուխկոտրուկներ'], ['🛒', 'Խանութ ու դրամ']];
+  const SOON = [];
   function badge(id){
     if (id === 'calc') return `Մակ. ${G('calc').level}/12`;
     if (id === 'word') return `Մակ. ${G('word').level}/6`;
+    if (id === 'sudoku') return `Մակ. ${G('sudoku').level}/7`;
+    if (id === 'chess') return `Մակ. ${G('chess').level}/4`;
+    if (id === 'riddle') return `${Object.keys(G('riddle').solved || {}).length}/${RID.length + RIDL.length}`;
+    if (id === 'logic') return `Մակ. ${G('logic').level}/6`;
+    if (id === 'shop') return `Մակ. ${G('shop').level}/4`;
     if (id === 'mult') return `${FACTS.filter(k => (B.stats.facts[k] || [0])[0] >= 4).length}/${FACTS.length}`;
     if (id === 'robot') return `${Object.keys(B.stats.robot).length}/${LEVELS.length}`;
     if (id === 'scale') return `Մակ. ${G('scale').level}/8`;
@@ -5031,7 +5072,7 @@ const BIG = (() => {
     SOON.forEach(([ic, n]) => grid.appendChild(el('div', 'bgcard soon', `<span class="ic" style="font-size:34px">${ic}</span><b>${n}</b><small>Շուտով</small>`)));
     body.append(rk, mis, grid);
   }
-  function open(id){ leave(); cur = id; ({calc, word, mult, robot, scale})[id](); }
+  function open(id){ leave(); cur = id; ({calc, word, mult, robot, scale, sudoku, chess, riddle: riddles, logic, shop})[id](); }
 
   /* ================= ⚡ quick maths ================= */
   function genCalc(L){
@@ -5399,6 +5440,304 @@ const BIG = (() => {
     side.appendChild(pad(k => E && E.key(k))); next(); stop = () => { alive = false; };
   }
 
+  /* ---- shared end-of-round card (levels go up / down by the score) ---- */
+  function finish(body, id, right, N, o){
+    keyFn = null; const g = G(id), L = g.level; let note = '';
+    const stars = o && o.stars != null ? o.stars : right >= N ? 3 : right >= Math.ceil(N * .7) ? 2 : right >= Math.ceil(N / 2) ? 1 : 0;
+    if (o && o.max){ if (right >= o.up && L < o.max){ g.level = L + 1; note = `🚀 Նոր մակարդակ՝ ${L + 1}`; } else if (right <= o.down && L > 1){ g.level = L - 1; note = 'Մի քիչ ավելի հեշտ փորձենք'; } }
+    roundDone(id, right, N); addStars(stars); if (stars === 3) sWin();
+    body.innerHTML = ''; const s = el('div', 'bgsum', `<div class="big">${'⭐'.repeat(stars) || '💪'}</div><h2>${right} / ${N} ${o && o.label || 'առաջին փորձից'}</h2><div class="bgmsg">${note}</div>`);
+    const row = el('div'); row.style.cssText = 'display:flex;gap:14px'; const a1 = el('button', 'bgbtn', 'Նորից'), a2 = el('button', 'bgbtn alt', 'Ակադեմիա');
+    a1.onclick = () => open(id); a2.onclick = hub; row.append(a1, a2); s.appendChild(row); body.appendChild(s);
+    if (stars) burst(innerWidth / 2, innerHeight / 3, ['⭐', '🌟', '⚽']);
+  }
+  const shake = n => { n.classList.remove('no'); void n.offsetWidth; n.classList.add('no'); };
+
+  /* ================= 🔢 sudoku: 4×4 → 6×6 → 9×9; every puzzle has exactly one solution ================= */
+  const SDK = [null, [4, 2, 2, 7], [4, 2, 2, 10], [6, 3, 2, 16], [6, 3, 2, 22], [9, 3, 3, 38], [9, 3, 3, 46], [9, 3, 3, 52]];   // size, box w, box h, empty cells
+  function sudokuGen(n, bw, bh, holes){
+    const okv = (g, i, v) => { const rr = i / n | 0, c = i % n; for (let k = 0; k < n; k++) if (g[rr * n + k] === v || g[k * n + c] === v) return false;
+      const br = rr - rr % bh, bc = c - c % bw; for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) if (g[(br + y) * n + bc + x] === v) return false; return true; };
+    const g = Array(n * n).fill(0);
+    const fill = i => { if (i === n * n) return true; for (const v of shuffle([...Array(n)].map((_, k) => k + 1))) if (okv(g, i, v)){ g[i] = v; if (fill(i + 1)) return true; g[i] = 0; } return false; };
+    fill(0); const sol = g.slice();
+    const count = (p, lim) => { let cnt = 0;
+      const rec = () => { let best = -1, bc = null; for (let i = 0; i < n * n; i++) if (!p[i]){ const cs = []; for (let v = 1; v <= n; v++) if (okv(p, i, v)) cs.push(v); if (!cs.length) return false; if (!bc || cs.length < bc.length){ best = i; bc = cs; if (cs.length === 1) break; } }
+        if (best < 0){ cnt++; return cnt >= lim; } for (const v of bc){ p[best] = v; if (rec()){ p[best] = 0; return true; } p[best] = 0; } return false; };
+      rec(); return cnt; };
+    const puz = sol.slice(); let removed = 0;
+    for (const i of shuffle([...Array(n * n).keys()])){ if (removed >= holes) break; const v = puz[i]; puz[i] = 0; if (count(puz.slice(), 2) !== 1) puz[i] = v; else removed++; }
+    return {sol, puz};
+  }
+  function sudoku(){
+    const g = G('sudoku'); if (!g.v){ g.v = 1; g.level = 3; save(); }   // 4×4 is too easy for him: start at 6×6
+    const L = g.level, [n, bw, bh, holes] = SDK[L], body = frame('🔢 Սուդոկու', hub);
+    const {sol, puz} = sudokuGen(n, bw, bh, holes), cur = puz.slice(); let sel = cur.indexOf(0), mistakes = 0, done = false, alive = true;
+    const meta = el('div', 'bgmeta'), grid = el('div', 'sdk'), msg = el('div', 'bgmsg', `Լրացրո՛ւ, որ ամեն տողում, սյունում և ${bw}×${bh} քառակուսում 1-ից ${n} թվերը լինեն մեկական անգամ`);
+    const cs = Math.floor(Math.min(n === 9 ? 58 : 76, (innerHeight - 230) / n)); grid.style.gridTemplateColumns = `repeat(${n},${cs}px)`;
+    const cells = [];
+    for (let i = 0; i < n * n; i++){ const rr = i / n | 0, c = i % n, d = el('button', 'sdc' + (puz[i] ? ' giv' : '')); d.style.width = d.style.height = cs + 'px'; d.style.fontSize = cs * .55 + 'px';
+      if (c % bw === 0 && c) d.style.borderLeft = '3px solid #ffd84a'; if (rr % bh === 0 && rr) d.style.borderTop = '3px solid #ffd84a';
+      d.onclick = () => { if (!puz[i] && !done){ sel = i; sTap(); draw(); } }; cells.push(d); grid.appendChild(d); }
+    function draw(){ meta.innerHTML = `<span>Մակարդակ ${L}</span><span>❌ ${mistakes}</span>`;
+      const sr = sel / n | 0, sc = sel % n, sb = (sr - sr % bh) * n + (sc - sc % bw);
+      cells.forEach((d, i) => { const rr = i / n | 0, c = i % n, ib = (rr - rr % bh) * n + (c - c % bw); d.textContent = cur[i] || '';
+        d.classList.toggle('sel', i === sel); d.classList.toggle('near', i !== sel && (rr === sr || c === sc || ib === sb)); d.classList.toggle('bad', !!cur[i] && cur[i] !== sol[i]);
+        d.classList.toggle('same', !!cur[i] && cur[i] === cur[sel] && i !== sel); }); }
+    const nums = el('div', 'sdknums');
+    const put = v => { if (done || sel < 0 || puz[sel]) return; cur[sel] = v; if (v && v !== sol[sel]){ mistakes++; sNo(); shake(cells[sel]); } else if (v) sOk(); draw();
+      if (cur.every((x, i) => x === sol[i])){ done = true; msg.textContent = '🎉 Լուծված է'; sWin(); burstAt(grid, ['⭐', '🔢', '✨']);
+        const right = mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1; setTimeout(() => { if (alive) finish(body, 'sudoku', right, 3, {max: 7, up: 2, down: 0, label: 'աստղ', stars: right}); }, 1400); }
+      else if (v && v === sol[sel]){ const nx = cur.findIndex((x, i) => !x && i > sel); sel = nx >= 0 ? nx : cur.indexOf(0); draw(); } };
+    for (let v = 1; v <= n; v++){ const b = el('button', 'bgk', String(v)); b.onpointerdown = e => { e.preventDefault(); put(v); }; nums.appendChild(b); }
+    const er = el('button', 'bgk del', '⌫'); er.onpointerdown = e => { e.preventDefault(); put(0); }; nums.appendChild(er);
+    const hint = el('button', 'bgbtn alt', '💡 Հուշում'); hint.onclick = () => { if (done) return; const i = cur.findIndex((x, k) => x !== sol[k]); if (i < 0) return; sel = i; mistakes++; put(sol[i]); };
+    keyFn = k => { if (/^[1-9]$/.test(k) && +k <= n) put(+k); else if (k === '⌫') put(0); };
+    const left = el('div', 'bgside'), side = el('div', 'bgside'), play = el('div', 'bgplay'); left.append(meta, grid, msg); side.append(nums, hint); play.append(left, side); body.appendChild(play);
+    draw(); stop = () => { alive = false; };
+  }
+
+  /* ================= ♟️ chess puzzles: a tiny rules engine checks every mate (no castling / en passant needed here) ================= */
+  const CH = (() => {
+    const W = p => !!p && p === p.toUpperCase(), ORTH = [[1, 0], [-1, 0], [0, 1], [0, -1]], DIAG = [[1, 1], [1, -1], [-1, 1], [-1, -1]], KN = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
+    const inb = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+    function parse(fen){ const b = Array(64).fill(''); let i = 0; for (const ch of fen.split(' ')[0]){ if (ch === '/') continue; if (/\d/.test(ch)) i += +ch; else b[i++] = ch; } return b; }
+    function fen(b){ let s = ''; for (let r = 0; r < 8; r++){ let e = 0; for (let c = 0; c < 8; c++){ const p = b[r * 8 + c]; if (!p) e++; else { if (e) s += e; e = 0; s += p; } } if (e) s += e; if (r < 7) s += '/'; } return s + ' w - - 0 1'; }
+    function attacked(b, sq, byW){
+      const r = sq >> 3, c = sq & 7, pr = byW ? r + 1 : r - 1, P = byW ? 'P' : 'p', N = byW ? 'N' : 'n', K = byW ? 'K' : 'k', Q = byW ? 'Q' : 'q', R = byW ? 'R' : 'r', B = byW ? 'B' : 'b';
+      for (const dc of [-1, 1]) if (inb(pr, c + dc) && b[pr * 8 + c + dc] === P) return true;
+      for (const [dr, dc] of KN) if (inb(r + dr, c + dc) && b[(r + dr) * 8 + c + dc] === N) return true;
+      for (const [dr, dc] of ORTH.concat(DIAG)) if (inb(r + dr, c + dc) && b[(r + dr) * 8 + c + dc] === K) return true;
+      for (const [dirs, X] of [[ORTH, R], [DIAG, B]]) for (const [dr, dc] of dirs){ let rr = r + dr, cc = c + dc; while (inb(rr, cc)){ const p = b[rr * 8 + cc]; if (p){ if (p === X || p === Q) return true; break; } rr += dr; cc += dc; } }
+      return false;
+    }
+    function make(b, m){ const nb = b.slice(); let p = nb[m[0]]; if (p === 'P' && m[1] < 8) p = 'Q'; if (p === 'p' && m[1] >= 56) p = 'q'; nb[m[1]] = p; nb[m[0]] = ''; return nb; }
+    function moves(b, w){
+      const out = [];
+      for (let s = 0; s < 64; s++){ const p = b[s]; if (!p || W(p) !== w) continue; const r = s >> 3, c = s & 7, t = p.toUpperCase();
+        const add = (rr, cc) => { if (!inb(rr, cc)) return false; const q = b[rr * 8 + cc]; if (q && W(q) === w) return false; out.push([s, rr * 8 + cc]); return !q; };
+        if (t === 'P'){ const d = w ? -1 : 1, rr = r + d; if (inb(rr, c)){ if (!b[rr * 8 + c]){ out.push([s, rr * 8 + c]); if (r === (w ? 6 : 1) && !b[(r + 2 * d) * 8 + c]) out.push([s, (r + 2 * d) * 8 + c]); }
+            for (const dc of [-1, 1]) if (inb(rr, c + dc)){ const q = b[rr * 8 + c + dc]; if (q && W(q) !== w) out.push([s, rr * 8 + c + dc]); } } }
+        else if (t === 'N') for (const [dr, dc] of KN) add(r + dr, c + dc);
+        else if (t === 'K') for (const [dr, dc] of ORTH.concat(DIAG)) add(r + dr, c + dc);
+        else for (const [dr, dc] of (t === 'R' ? ORTH : t === 'B' ? DIAG : ORTH.concat(DIAG))){ let rr = r + dr, cc = c + dc; while (add(rr, cc)){ rr += dr; cc += dc; } } }
+      return out.filter(m => { const nb = make(b, m); return !attacked(nb, nb.indexOf(w ? 'K' : 'k'), !w); });
+    }
+    const inCheck = (b, w) => attacked(b, b.indexOf(w ? 'K' : 'k'), !w);
+    const mate = (b, w) => inCheck(b, w) && !moves(b, w).length;
+    const mates1 = b => moves(b, true).filter(m => mate(make(b, m), false));
+    const mates2 = b => moves(b, true).filter(m => { const nb = make(b, m); if (mate(nb, false)) return false; const rs = moves(nb, false); return rs.length > 0 && rs.every(rp => mates1(make(nb, rp)).length > 0); });
+    // random puzzle maker (used to build the bank below; also a fallback)
+    function gen(L){
+      const t0 = Date.now();
+      while (Date.now() - t0 < 4000){
+        const b = Array(64).fill(''), put = (p, ok) => { for (let k = 0; k < 300; k++){ const s = rnd(64); if (!b[s] && (!ok || ok(s))){ b[s] = p; return s; } } return -1; };
+        const kb = put('k', s => (s >> 3) <= 1 || (s & 7) === 0 || (s & 7) === 7), kr = kb >> 3, kc = kb & 7;
+        put('K', s => Math.max(Math.abs((s >> 3) - kr), Math.abs((s & 7) - kc)) > 1);
+        const white = L === 1 ? [pick(['Q', 'R'])] : L === 2 ? shuffle(['Q', 'R', 'R', 'B', 'N', 'N', 'B']).slice(0, 2) : L === 3 ? pick([['R', 'R'], ['Q', 'R'], ['Q', 'N'], ['Q', 'B']]) : shuffle(['Q', 'R', 'R', 'B', 'N']).slice(0, 3);
+        white.forEach(p => put(p, s => Math.abs((s >> 3) - kr) <= 4));
+        const nBlack = L === 1 ? rnd(3) : L === 3 ? rnd(3) : 1 + rnd(3);
+        for (let k = 0; k < nBlack; k++){ const p = L === 1 || L === 3 || rnd(2) ? 'p' : pick(['r', 'n', 'b']); put(p, s => p !== 'p' ? Math.abs((s >> 3) - kr) <= 2 : (s >> 3) >= 1 && (s >> 3) <= 6 && Math.abs((s >> 3) - kr) <= 2 && Math.abs((s & 7) - kc) <= 2); }
+        if (inCheck(b, false) || inCheck(b, true) || !moves(b, false).length) continue;
+        const m1 = mates1(b);
+        if (L <= 2){ if (m1.length && m1.length <= (L === 1 ? 3 : 1)) return fen(b); continue; }
+        if (m1.length) continue; const m2 = mates2(b); if (m2.length && m2.length <= (L === 3 ? 3 : 2)) return fen(b);
+      }
+      return null;
+    }
+    return {parse, fen, moves, make, inCheck, mate, mates1, mates2, gen};
+  })();
+  const GLY = {K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟'};
+  function chess(){
+    const g = G('chess'), L = g.level, N = 5, two = L >= 3, body = frame('♟️ Շախմատային խնդիրներ', hub);
+    let i = 0, right = 0, tries = 0, alive = true, b, sel = -1, phase = 0, busy = false, hints = 0;
+    const meta = el('div', 'bgmeta'), dd = dots(N), board = el('div', 'chb'), msg = el('div', 'bgmsg'), hint = el('button', 'bgbtn alt', '💡 Հուշում');
+    const sq = Math.floor(Math.min(74, (innerHeight - 210) / 8, (innerWidth - 60) / 8)); board.style.gridTemplateColumns = `repeat(8,${sq}px)`;
+    const cells = []; for (let s = 0; s < 64; s++){ const d = el('button', 'chs ' + (((s >> 3) + (s & 7)) % 2 ? 'dk' : 'lt')); d.style.width = d.style.height = sq + 'px'; d.style.fontSize = sq * .78 + 'px'; d.onclick = () => tap(s); cells.push(d); board.appendChild(d); }
+    const files = 'abcdefgh';
+    function draw(targets){ cells.forEach((d, s) => { const p = b[s]; d.innerHTML = p ? `<span class="${p === p.toUpperCase() ? 'pw' : 'pb'}">${GLY[p.toUpperCase()]}\uFE0E</span>` : '';
+      d.classList.toggle('sel', s === sel); d.classList.toggle('tg', !!targets && targets.includes(s)); d.classList.remove('hi'); }); }
+    function pickPuzzle(){ return CH.gen(L) || pick(['6k1/5ppp/8/8/8/8/8/R5K1', '7k/1R6/5N2/8/8/8/8/6K1', '6rk/6pp/8/6N1/8/8/8/K7']); }   // a fresh position every time, checked by the engine
+    function next(){
+      if (!alive) return; if (i >= N) return finish(body, 'chess', right, N, {max: 4, up: 4, down: 1});
+      [...dd.children].forEach((d, j) => d.classList.toggle('cur', j === i)); meta.innerHTML = `<span>Մակարդակ ${L}</span><span>✔ ${right}</span>`;
+      const f = pickPuzzle(); b = CH.parse(f); tries = 0; phase = 0; sel = -1; busy = false; hints = 0;
+      msg.textContent = two ? 'Սպիտակները խաղում են և մատ են անում 2 քայլից' : 'Սպիտակները խաղում են և մատ են անում 1 քայլից'; draw();
+    }
+    const good = () => phase === 0 && two ? CH.mates2(b) : CH.mates1(b);
+    function tap(s){
+      if (busy) return; const p = b[s];
+      if (p && p === p.toUpperCase()){ sel = s; sTap(); draw(CH.moves(b, true).filter(m => m[0] === s).map(m => m[1])); return; }
+      if (sel < 0) return; const m = CH.moves(b, true).find(x => x[0] === sel && x[1] === s); if (!m){ sel = -1; draw(); return; }
+      const ok = good().some(x => x[0] === m[0] && x[1] === m[1]); const before = b; b = CH.make(b, m); sel = -1; draw(); busy = true;
+      if (!ok){ tries++; sNo(); msg.textContent = tries >= 2 ? 'Մտածի՛ր. որ քայլից հետո սև արքան տեղ չի ունենա փախչելու' : 'Սա մատ չէ։ Նորից փորձիր'; dd.children[i].classList.add('no');
+        setTimeout(() => { if (!alive) return; b = before; busy = false; draw(); }, 900); return; }
+      sOk();
+      if (CH.mate(b, false)){ msg.textContent = '♚ Մա՛տ'; if (!tries){ right++; dd.children[i].classList.add('ok'); } burstAt(board, ['⭐', '♟️', '✨']); i++; setTimeout(next, 1500); return; }
+      // two-move puzzle: black answers, then he finds the mate
+      msg.textContent = 'Լավ քայլ է։ Սևերը պատասխանում են…';
+      setTimeout(() => { if (!alive) return; const rs = CH.moves(b, false); const rp = pick(rs); b = CH.make(b, rp); phase = 1; busy = false; draw(); cells[rp[1]].classList.add('hi'); msg.textContent = 'Իսկ հիմա՝ մա՛տ մեկ քայլից'; }, 900);
+    }
+    hint.onclick = () => { if (busy) return; const gm = good(); if (!gm.length) return; hints++; tries++; const s = gm[0][0]; sel = s; draw(CH.moves(b, true).filter(m => m[0] === s).map(m => m[1])); msg.textContent = '💡 Այս խաղաքարով խաղա'; };
+    const left = el('div', 'bgside'), side = el('div', 'bgside'), play = el('div', 'bgplay'); left.append(board); side.append(meta, dd, msg, hint); play.append(left, side); body.appendChild(play);
+    next(); stop = () => { alive = false; };
+  }
+
+  /* ================= 🤔 riddles: pick the answer ================= */
+  const RID = [
+    ['Ունի ատամներ, բայց չի ուտում։', '🪮', 'սանր'], ['Ունի բերան, բայց չի խոսում, ունի անկողին, բայց չի քնում։', '🏞️', 'գետ'],
+    ['Որքան շատ ես վերցնում, այնքան մեծանում է։', '🕳️', 'փոս'], ['Ունի սլաքներ ու դեմք, բայց չի կրակում ու չի ժպտում։', '⏰', 'ժամացույց'],
+    ['Գիշերը գալիս են առանց կանչելու, ցերեկը կորչում են առանց գողանալու։', '⭐', 'աստղեր'], ['Միշտ բարձրանում է և երբեք չի իջնում։', '🎂', 'տարիքը'],
+    ['Մեկ աչք ունի, բայց ոչինչ չի տեսնում։', '🪡', 'ասեղ'], ['Պետք է կոտրես, որ օգտագործես։', '🥚', 'ձու'],
+    ['Ունի ստեղներ, բայց ոչ մի դուռ չի բացում։', '🎹', 'դաշնամուր'], ['Լիքն է անցքերով, բայց ջուր է պահում։', '🧽', 'սպունգ'],
+    ['Քոնն է, բայց ուրիշներն ավելի հաճախ են այն օգտագործում։', '📛', 'անունդ'], ['Ամբողջ օրը քեզ հետևում է, իսկ մթության մեջ անհետանում։', '👤', 'ստվեր'],
+    ['Թռչում է առանց թևերի, լաց է լինում առանց աչքերի։', '☁️', 'ամպ'], ['Ունի գլուխ ու պոչ, բայց մարմին չունի։', '🪙', 'մետաղադրամ'],
+    ['Ունի քաղաքներ, բայց տներ չկան, ունի գետեր, բայց ջուր չկա։', '🗺️', 'քարտեզ'], ['Երկու եղբայր կողք կողքի են ապրում, բայց երբեք իրար չեն տեսնում։', '👀', 'աչքեր'],
+    ['Չորս ոտք ունի, բայց երբեք չի քայլում։', '🪑', 'աթոռ'], ['Ոտքեր չունի, բայց հեռու է գնում, բերան չունի, բայց պատմում է։', '✉️', 'նամակ'],
+    ['Ձմռանը գլխիվայր աճում է, գարնանը լաց լինելով հալչում։', '🧊', 'սառցալեզվակ'], ['Որքան շատ է, այնքան քիչ ես տեսնում։', '🌑', 'մութը'],
+    ['Կոտրվում է, հենց որ նրա անունը տալիս ես։', '🤫', 'լռությունը'], ['Ամեն առավոտ քեզ ցույց է տալիս քեզ։', '🪞', 'հայելի'],
+    ['Ունի ոտք, բայց չունի կոշիկ, ունի գլխարկ, բայց չունի գլուխ։', '🍄', 'սունկ'], ['Ինչքան լվանում ես, այնքան փոքրանում է։', '🧼', 'օճառ']];
+  const RIDL = [   // logic riddles with their own answers
+    ['Ո՞րն է ավելի ծանր՝ մեկ կիլոգրամ երկաթը, թե՞ մեկ կիլոգրամ բամբակը։', ['Հավասար են', 'Երկաթը', 'Բամբակը'], 'Երկուսն էլ մեկ կիլոգրամ են'],
+    ['Մարիամն ունի 5 եղբայր, իսկ ամեն եղբայր ունի մեկ քույր։ Քանի՞ երեխա կա ընտանիքում։', ['6', '10', '11'], 'Բոլոր եղբայրների քույրը նույն Մարիամն է'],
+    ['Մրցավազքում դու առաջ անցար երկրորդ վազորդից։ Ո՞րերորդն ես հիմա։', ['Երկրորդը', 'Առաջինը', 'Երրորդը'], 'Նրա տեղը զբաղեցրիր'],
+    ['Տարվա քանի՞ ամիսն ունի 28 օր։', ['12', '1', '6'], 'Բոլոր ամիսներն ունեն առնվազն 28 օր'],
+    ['Հովիվն ուներ 15 ոչխար։ Բոլորը փախան, բացի 8-ից։ Քանի՞ ոչխար մնաց։', ['8', '7', '15'], '«Բացի 8-ից» նշանակում է՝ 8-ը մնացին'],
+    ['Զամբյուղում 3 խնձոր կա։ Դու վերցրիր 2-ը։ Քանի՞ խնձոր ունես դու։', ['2', '1', '3'], 'Հարցնում են՝ դու քանի՞սն ունես'],
+    ['Մեկ ձուն եփվում է 4 րոպեում։ Քանի՞ րոպեում կեփվեն 3 ձուն միասին՝ նույն կաթսայում։', ['4', '12', '8'], 'Նրանք միաժամանակ են եփվում'],
+    ['Աքլորը ձու ածեց տանիքի գագաթին։ Ո՞ր կողմը կգլորվի ձուն։', ['Աքլորը ձու չի ածում', 'Աջ', 'Ձախ'], 'Ձու ածում է հավը'],
+    ['Ի՞նչ գույնի է սպիտակ ձիու սև թամբը։', ['Սև', 'Սպիտակ', 'Գորշ'], 'Թամբը սև է'],
+    ['Մեկ ժամում քանի՞ րոպե կա կես ժամվա կեսում։', ['15', '30', '20'], 'Կես ժամը 30 րոպե է, դրա կեսը՝ 15'],
+    ['Ինչ է լինում ավելի շատ, երբ կիսում ես ուրիշի հետ։', ['Ուրախությունը', 'Կոնֆետը', 'Փողը'], 'Ուրախությունը կիսելիս մեծանում է'],
+    ['Մայրիկն ունի 3 դուստր, ամեն դուստր ունի մեկ եղբայր։ Քանի՞ երեխա ունի մայրիկը։', ['4', '6', '3'], 'Բոլոր դուստրերի եղբայրը նույն տղան է']];
+  function riddles(){
+    const body = frame('🤔 Հանելուկներ', hub), N = 8, g = G('riddle'); g.solved = g.solved || {};
+    const items = shuffle(RID.map((x, j) => ({k: 'o' + j, q: x[0], a: x[2], e: x[1], obj: true})).concat(RIDL.map((x, j) => ({k: 'l' + j, q: x[0], opts: x[1], a: x[1][0], why: x[2]}))));
+    const fresh = items.filter(x => !g.solved[x.k]), list = fresh.concat(items.filter(x => g.solved[x.k])).slice(0, N);
+    let i = 0, right = 0, tries = 0, alive = true;
+    const meta = el('div', 'bgmeta'), dd = dots(N), txt = el('div', 'bgprob'), opts = el('div', 'bgopts'), msg = el('div', 'bgmsg');
+    const wrap = el('div', 'bgside'); wrap.append(meta, dd, txt, opts, msg); body.appendChild(wrap);
+    function next(){
+      if (!alive) return; if (i >= N) return finish(body, 'riddle', right, N);
+      const it = list[i]; tries = 0; [...dd.children].forEach((d, j) => d.classList.toggle('cur', j === i)); meta.innerHTML = `<span>Լուծված՝ ${Object.keys(g.solved).length} / ${items.length}</span>`;
+      txt.textContent = it.q; msg.textContent = ''; opts.innerHTML = '';
+      const ch = it.obj ? shuffle([[it.e, it.a], ...shuffle(RID.filter(x => x[2] !== it.a)).slice(0, 3).map(x => [x[1], x[2]])]) : shuffle(it.opts.map(o => ['', o]));
+      ch.forEach(([e, t]) => { const b = el('button', 'bgopt', `${e ? `<span class="e">${e}</span>` : ''}<span>${t}</span>`);
+        b.onclick = () => { if (b.disabled) return;
+          if (t === it.a){ b.classList.add('ok'); sOk(); if (!tries){ right++; dd.children[i].classList.add('ok'); g.solved[it.k] = 1; save(); } msg.textContent = it.why ? '✔ ' + it.why : '✔ Ճիշտ է'; opts.querySelectorAll('button').forEach(x => x.disabled = true); i++; setTimeout(next, it.why ? 2600 : 1400); }
+          else { tries++; sNo(); b.classList.add('no'); b.disabled = true; dd.children[i].classList.add('no'); msg.textContent = 'Ոչ, մտածի՛ր ևս մեկ անգամ'; } };
+        opts.appendChild(b); });
+    }
+    next(); stop = () => { alive = false; };
+  }
+
+  /* ================= 🧩 puzzles: number sequences, number pyramids, magic squares ================= */
+  function genSeq(L){
+    const t = rnd(3);
+    if (L === 1){ const a = r(2, 40), d = r(3, 15); return [[0, 1, 2, 3, 4].map(k => a + d * k), a + 5 * d, `Ամեն անգամ ավելանում է ${d}`]; }
+    if (L === 2){ if (t === 0){ const a = r(1, 5), q = pick([2, 3]); return [[0, 1, 2, 3].map(k => a * q ** k), a * q ** 4, `Ամեն թիվը ${q} անգամ մեծ է նախորդից`]; }
+      const a = r(80, 150), d = r(4, 12); return [[0, 1, 2, 3, 4].map(k => a - d * k), a - 5 * d, `Ամեն անգամ պակասում է ${d}`]; }
+    if (L === 3){ if (t === 0){ const a = r(1, 20), d0 = r(1, 4); const s = [a]; for (let k = 0; k < 5; k++) s.push(s[k] + d0 + k); return [s.slice(0, 5), s[5], 'Տարբերությունները աճում են մեկով']; }
+      const a = r(10, 30), x = r(4, 9), y = r(1, x - 1); const s = [a]; for (let k = 1; k < 7; k++) s.push(s[k - 1] + (k % 2 ? x : -y)); return [s.slice(0, 6), s[6], `Հերթով՝ +${x}, −${y}`]; }
+    if (L === 4){ if (t === 0){ const o = r(1, 6); return [[0, 1, 2, 3, 4].map(k => (k + o) ** 2), (5 + o) ** 2, 'Քառակուսիներ են. 1×1, 2×2, 3×3…']; }
+      if (t === 1){ const s = [r(1, 4), r(1, 5)]; for (let k = 2; k < 7; k++) s.push(s[k - 1] + s[k - 2]); return [s.slice(0, 6), s[6], 'Ամեն թիվը նախորդ երկուսի գումարն է']; }
+      const a = r(1, 4); const s = [a]; for (let k = 1; k < 6; k++) s.push(s[k - 1] * 2 + 1); return [s.slice(0, 5), s[5], 'Կրկնապատկիր ու ավելացրու 1']; }
+    if (L === 5){ if (t < 2){ const a = r(1, 9), d = r(2, 5), b0 = r(30, 60), e = r(2, 6); const s = []; for (let k = 0; k < 8; k++) s.push(k % 2 ? b0 - e * (k >> 1) : a + d * (k >> 1)); return [s.slice(0, 7), s[7], 'Երկու շարք են խառնված՝ մեկը կենտ տեղերում, մյուսը՝ զույգ']; }
+      const o = r(0, 3), tri = k => (k + o) * (k + o + 1) / 2; return [[1, 2, 3, 4, 5].map(tri), tri(6), 'Ավելանում է 1, 2, 3, 4…']; }
+    // L6
+    if (t === 0){ const a = r(2, 5); const s = [a]; for (let k = 1; k < 6; k++) s.push(s[k - 1] * 3 - 1); return [s.slice(0, 5), s[5], 'Եռապատկի՛ր ու հանի՛ր 1']; }
+    if (t === 1){ const o = r(1, 4); return [[0, 1, 2, 3, 4].map(k => (k + o) ** 2 + (k + o)), (5 + o) ** 2 + 5 + o, 'n × (n + 1)']; }
+    const a = r(2, 9); const s = [a]; for (let k = 1; k < 6; k++) s.push(k % 2 ? s[k - 1] * 2 : s[k - 1] + 3); return [s.slice(0, 5), s[5], 'Հերթով՝ ×2, +3'];
+  }
+  function genPyr(L){
+    const rows = L <= 2 ? 3 : L <= 4 ? 4 : 5, lo = L <= 2 ? 1 : 3, hi = L <= 2 ? 9 : L <= 4 ? 15 : 20;
+    const P = [Array.from({length: rows}, () => r(lo, hi))]; for (let k = 1; k < rows; k++) P.push(P[k - 1].slice(1).map((v, j) => v + P[k - 1][j]));
+    const cellsAll = []; P.forEach((row, k) => row.forEach((_, j) => cellsAll.push([k, j])));
+    const ask = pick(L === 1 ? [[rows - 1, 0]] : cellsAll.filter(([k]) => k === 0 || L >= 3));
+    const hide = new Set([ask + '']);
+    // a second hidden cell on the harder levels, never one needed to work out the asked cell directly
+    const needed = new Set(); const [ak, aj] = ask; if (ak > 0){ needed.add([ak - 1, aj] + ''); needed.add([ak - 1, aj + 1] + ''); } if (ak < rows - 1){ if (aj > 0){ needed.add([ak + 1, aj - 1] + ''); needed.add([ak, aj - 1] + ''); } else { needed.add([ak + 1, aj] + ''); needed.add([ak, aj + 1] + ''); } }
+    if (L >= 4) for (const c of shuffle(cellsAll)) if (!needed.has(c + '') && c + '' !== ask + ''){ hide.add(c + ''); break; }
+    return {P, rows, ask, hide, a: P[ak][aj]};
+  }
+  const LOSHU = [2, 7, 6, 9, 5, 1, 4, 3, 8];
+  function genMagic(L){
+    let m = LOSHU.slice(); if (rnd(2)) m = [m[6], m[3], m[0], m[7], m[4], m[1], m[8], m[5], m[2]]; if (rnd(2)) m = [m[2], m[1], m[0], m[5], m[4], m[3], m[8], m[7], m[6]];
+    const k = r(1, L * 4), mul = L >= 5 ? r(2, 3) : 1; m = m.map(v => v * mul + k);
+    const ask = rnd(9), row = ask / 3 | 0, hide = new Set([ask]);
+    if (L >= 4){ const others = shuffle([...Array(9).keys()].filter(j => j !== ask && (j / 3 | 0) !== row)); hide.add(others[0]); }
+    return {m, ask, hide, a: m[ask], sum: 15 * mul + 3 * k};
+  }
+  function logic(){
+    const g = G('logic'); if (!g.v){ g.v = 1; g.level = 2; save(); }
+    const L = g.level, N = 6, body = frame('🧩 Գլուխկոտրուկներ', hub);
+    let i = 0, right = 0, tries = 0, alive = true, E, ans, P;
+    const meta = el('div', 'bgmeta'), dd = dots(N), area = el('div', 'lgarea'), msg = el('div', 'bgmsg'), left = el('div', 'bgside'), side = el('div', 'bgside'), play = el('div', 'bgplay');
+    left.append(meta, dd, area, msg); play.append(left, side); body.appendChild(play);
+    const kinds = shuffle(L <= 2 ? ['s', 's', 's', 'p', 'p', 'p'] : ['s', 's', 'p', 'p', 'm', 'm']);
+    function next(){
+      if (!alive) return; if (i >= N) return finish(body, 'logic', right, N, {max: 6, up: 5, down: 2});
+      [...dd.children].forEach((d, j) => d.classList.toggle('cur', j === i)); meta.innerHTML = `<span>Մակարդակ ${L}</span><span>✔ ${right}</span>`;
+      tries = 0; area.innerHTML = ''; ans = el('span', 'bgans'); const k = kinds[i];
+      if (k === 's'){ const [s, a, why] = genSeq(L); P = {a, why}; area.appendChild(el('div', 'bgmsg', 'Ո՞ր թիվն է հաջորդը')); const row = el('div', 'lgseq'); s.forEach(v => row.appendChild(el('span', '', v))); row.appendChild(ans); area.appendChild(row); }
+      else if (k === 'p'){ const p = genPyr(L); P = {a: p.a, why: 'Ամեն քար իր տակի երկու քարերի գումարն է'}; area.appendChild(el('div', 'bgmsg', 'Ամեն քար հավասար է իր տակի երկու քարերի գումարին։ Գտի՛ր «?»-ը'));
+        const pyr = el('div', 'lgpyr'); for (let kk = p.rows - 1; kk >= 0; kk--){ const row = el('div', 'lgrow'); p.P[kk].forEach((v, j) => { const key = [kk, j] + ''; if (key === p.ask + '') row.appendChild(ans); else row.appendChild(el('span', p.hide.has(key) ? 'blank' : '', p.hide.has(key) ? '' : v)); }); pyr.appendChild(row); } area.appendChild(pyr); }
+      else { const m = genMagic(L); P = {a: m.a, why: `Ամեն տողի, սյան և անկյունագծի գումարը ${m.sum} է`}; area.appendChild(el('div', 'bgmsg', 'Կախարդական քառակուսի. բոլոր տողերի, սյուների և անկյունագծերի գումարները հավասար են։ Գտի՛ր «?»-ը'));
+        const sqr = el('div', 'lgmag'); m.m.forEach((v, j) => { if (j === m.ask) sqr.appendChild(ans); else sqr.appendChild(el('span', m.hide.has(j) ? 'blank' : '', m.hide.has(j) ? '' : v)); }); area.appendChild(sqr); }
+      ans.textContent = '?'; E = entry(ans, 5, check); ans.textContent = '?'; msg.textContent = '';
+    }
+    function check(v){
+      if (v === P.a){ ans.classList.add('ok'); sOk(); if (!tries){ right++; dd.children[i].classList.add('ok'); } msg.textContent = '✔ ' + P.why; E = {key(){}}; i++; setTimeout(next, 2000); }
+      else { tries++; sNo(); shake(ans); dd.children[i].classList.add('no');
+        if (tries >= 3){ msg.textContent = `Պատասխանը՝ ${P.a}։ ${P.why}`; E = {key(){}}; i++; setTimeout(next, 3500); }
+        else { msg.textContent = tries === 2 ? '💡 ' + P.why : 'Նորից փորձիր'; setTimeout(() => E.clear(), 400); } }
+    }
+    side.appendChild(pad(k => E && E.key(k))); next(); stop = () => { alive = false; };
+  }
+
+  /* ================= 🛒 shop & money: Armenian drams — pay exactly, change, baskets, budgets ================= */
+  const DEN = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000];
+  const GOODS = [['🍎', 'խնձոր'], ['🍌', 'բանան'], ['🥛', 'կաթի տուփ'], ['🍞', 'հաց'], ['🍦', 'պաղպաղակ'], ['⚽', 'գնդակ'], ['📓', 'տետր'], ['✏️', 'մատիտ'], ['🧃', 'հյութ'], ['🍫', 'շոկոլադ'], ['🧸', 'արջուկ'], ['🎒', 'պայուսակ']];
+  const fmt = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  function money(v){ const d = el('span', v >= 1000 ? 'mnote' : 'mcoin'); d.dataset.v = v; d.textContent = fmt(v); if (v >= 1000) d.style.background = {1000: '#6aa86a', 2000: '#5a8fd6', 5000: '#d69a3a', 10000: '#b55ad6'}[v]; else if (v >= 100) d.classList.add('gold'); return d; }
+  const fewest = v => { let n = 0; for (const d of DEN.slice().reverse()){ n += Math.floor(v / d); v %= d; } return n; };
+  function shop(){
+    const g = G('shop'), L = g.level, N = 6, body = frame('🛒 Խանութ ու դրամ', hub);
+    let i = 0, right = 0, tries = 0, alive = true, E, ans, P;
+    const meta = el('div', 'bgmeta'), dd = dots(N), area = el('div', 'shArea'), msg = el('div', 'bgmsg'), left = el('div', 'bgside'), side = el('div', 'bgside'), play = el('div', 'bgplay');
+    left.append(meta, dd, area, msg); play.append(left, side); body.appendChild(play);
+    const top = [0, 1000, 5000, 20000, 20000][L], step = L === 1 ? 10 : 10;
+    const price = () => r(L === 1 ? 5 : 12, top / step) * step;
+    const kinds = shuffle(['pay', 'pay', 'change', 'basket', 'budget', L >= 4 ? 'pay' : 'change']);
+    function next(){
+      if (!alive) return; if (i >= N) return finish(body, 'shop', right, N, {max: 4, up: 5, down: 2});
+      [...dd.children].forEach((d, j) => d.classList.toggle('cur', j === i)); meta.innerHTML = `<span>Մակարդակ ${L}</span><span>✔ ${right}</span>`;
+      tries = 0; area.innerHTML = ''; side.innerHTML = ''; msg.textContent = ''; const k = kinds[i], [em, nm] = pick(GOODS);
+      if (k === 'pay'){ const p = price(), few = L >= 4; P = {p};
+        area.appendChild(el('div', 'bgprob', `${em} ${nm[0].toUpperCase() + nm.slice(1)}ն արժե <b>${fmt(p)} դրամ</b>։ Վճարի՛ր ճիշտ այդքան${few ? '՝ <b>ամենաքիչ</b> թվով մետաղադրամով ու թղթադրամով' : ''}։`));
+        const counter = el('div', 'shCounter'), tot = el('div', 'bgmeta'); area.append(tot, counter); let sum = 0, cnt = 0;
+        const upd = () => { tot.innerHTML = `<span>Սեղանին՝ ${fmt(sum)} դրամ</span>${few ? `<span>Հատ՝ ${cnt}</span>` : ''}`;
+          if (sum === p){ const best = fewest(p); if (few && cnt > best){ msg.textContent = `Գումարը ճիշտ է, բայց կարելի է ավելի քիչ հատով՝ ${best}։ Փոխի՛ր`; return; }
+            sOk(); if (!tries){ right++; dd.children[i].classList.add('ok'); } msg.textContent = '✔ Ճիշտ է'; wallet.querySelectorAll('span').forEach(x => x.style.pointerEvents = 'none'); i++; setTimeout(next, 1400); }
+          else if (sum > p){ tries++; sNo(); msg.textContent = 'Շատ է։ Սեղմի՛ր սեղանի վրա դրամին, որ ետ վերցնես'; dd.children[i].classList.add('no'); } else msg.textContent = ''; };
+        const wallet = el('div', 'shWallet'); DEN.filter(d => d <= Math.max(1000, p)).forEach(d => { const m = money(d); m.onclick = () => { if (sum >= p && sum === p) return; const c = money(d); c.onclick = () => { c.remove(); sum -= d; cnt--; sTap(); upd(); }; counter.appendChild(c); sum += d; cnt++; sTap(); upd(); }; wallet.appendChild(m); });
+        side.appendChild(wallet); upd(); return; }
+      let q, a, why;
+      if (k === 'change'){ const p = price(), gave = DEN.find(d => d > p && d >= 1000) || 10000 * Math.ceil(p / 10000 + .01); q = `${em} ${nm[0].toUpperCase() + nm.slice(1)}ն արժե ${fmt(p)} դրամ։ Դու վճարեցիր ${fmt(gave)} դրամ։ Որքա՞ն մանր պետք է վերադարձնեն քեզ։`; a = gave - p; why = `${fmt(gave)} − ${fmt(p)}`; }
+      else if (k === 'basket'){ const items = shuffle(GOODS).slice(0, L >= 3 ? 3 : 2).map(([e, n]) => [e, n, r(1, L >= 2 ? 4 : 3), r(3, top / 40) * 10]);
+        q = 'Դավիթը գնեց. ' + items.map(([e, n, c, p]) => `${e} ${c} ${n}՝ ${fmt(p)} դրամով հատը`).join(', ') + '։ Որքա՞ն վճարեց նա ընդամենը։'; a = items.reduce((s, [, , c, p]) => s + c * p, 0); why = items.map(([, , c, p]) => `${c} × ${p}`).join(' + '); }
+      else { const p = r(3, top / 50) * 10, have = p * r(3, 9) + r(0, p / 10 - 1) * 10; q = `Դու ունես ${fmt(have)} դրամ։ ${em} Մեկ ${nm}ն արժե ${fmt(p)} դրամ։ Առավելագույնը քանի՞ ${nm} կարող ես գնել։`; a = Math.floor(have / p); why = `${fmt(have)} : ${fmt(p)}, ամբողջ մասը`; }
+      P = {a, why}; area.appendChild(el('div', 'bgprob', q)); ans = el('span', 'bgans'); const row = el('div', 'bgq'); row.style.fontSize = '40px'; row.appendChild(ans); area.appendChild(row); E = entry(ans, 6, check); side.appendChild(pad(kk => E && E.key(kk)));
+    }
+    function check(v){
+      if (v === P.a){ ans.classList.add('ok'); sOk(); if (!tries){ right++; dd.children[i].classList.add('ok'); } msg.textContent = '✔ Ճիշտ է'; E = {key(){}}; i++; setTimeout(next, 1400); }
+      else { tries++; sNo(); shake(ans); dd.children[i].classList.add('no');
+        if (tries >= 3){ msg.textContent = `Պատասխանը՝ ${fmt(P.a)} (${P.why})`; E = {key(){}}; i++; setTimeout(next, 3500); }
+        else { msg.textContent = tries === 2 ? '💡 ' + P.why : 'Նորից հաշվի՛ր'; setTimeout(() => E.clear(), 400); } }
+    }
+    next(); stop = () => { alive = false; };
+  }
+
   /* ================= 👪 for the parent: what is easy, what is hard (and a summary to send, to grow the game) ================= */
   function gate(){
     const a = r(12, 19), b = r(12, 19), ans = a * b; const m = el('div', 'bggate'), box = el('div', '', `<b>Ծնողի համար</b><div>Քանի՞ է ${a} × ${b}</div>`), row = el('div', 'row');
@@ -5429,7 +5768,7 @@ const BIG = (() => {
   return {
     get on(){ return B.on; },
     open(){ shh(); B.on = true; root.hidden = false; hub(); },
-    _levels: LEVELS, _gen: genCalc, _scale: genScale, _word: WORD
+    _levels: LEVELS, _gen: genCalc, _scale: genScale, _word: WORD, _ch: CH, _seq: genSeq, _pyr: genPyr, _magic: genMagic, _sdk: sudokuGen
   };
 })();
 /* ---------- end big world ---------- */
