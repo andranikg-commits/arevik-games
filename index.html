@@ -4955,9 +4955,10 @@ const BIG = (() => {
 .bggate{position:fixed;inset:0;z-index:72;background:rgba(0,0,20,.7);display:flex;align-items:center;justify-content:center}
 .bggate>div{background:#1b2250;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px;align-items:center;font-size:22px}
 .bggate .row{display:flex;gap:10px}
-.sdk{display:grid;gap:0;border:3px solid #ffd84a;border-radius:10px;overflow:hidden;background:#0d2a4a}
-.sdc{border:1px solid rgba(255,255,255,.18)!important;background:rgba(255,255,255,.06);font-weight:800;display:flex;align-items:center;justify-content:center;color:#9fe0ff!important;border-radius:0}
-.sdc.giv{color:#fff!important;font-weight:900;background:rgba(255,255,255,.13)}
+.sdk{display:grid;gap:0;border:5px solid #ffd84a;border-radius:10px;overflow:hidden;background:#0d2a4a;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.sdc{background:rgba(255,255,255,.05);font-weight:800;display:flex;align-items:center;justify-content:center;color:#9fe0ff!important;border-radius:0}
+.sdc.alt{background:rgba(120,170,255,.14)}.sdc.giv{color:#fff!important;font-weight:900}
+#big .sdc{border:1px solid rgba(255,255,255,.22)}#big .sdc.bl{border-left:4px solid #ffd84a}#big .sdc.bt{border-top:4px solid #ffd84a}
 .sdc.near{background:rgba(255,216,74,.12)}.sdc.same{background:rgba(63,160,255,.35)}.sdc.sel{background:rgba(255,216,74,.45)}.sdc.bad{color:#ff6b80!important}
 .sdc.no{animation:bgshake .3s}
 .sdknums{display:grid;grid-template-columns:repeat(3,76px);gap:10px}
@@ -5454,7 +5455,7 @@ const BIG = (() => {
   const shake = n => { n.classList.remove('no'); void n.offsetWidth; n.classList.add('no'); };
 
   /* ================= 🔢 sudoku: 4×4 → 6×6 → 9×9; every puzzle has exactly one solution ================= */
-  const SDK = [null, [4, 2, 2, 7], [4, 2, 2, 10], [6, 3, 2, 16], [6, 3, 2, 22], [9, 3, 3, 38], [9, 3, 3, 46], [9, 3, 3, 52]];   // size, box w, box h, empty cells
+  const SDK = [null, [9, 3, 3, 32], [9, 3, 3, 38], [9, 3, 3, 43], [9, 3, 3, 47], [9, 3, 3, 51], [9, 3, 3, 54], [9, 3, 3, 57]];   // classic 9×9 only; size, box w, box h, empty cells
   function sudokuGen(n, bw, bh, holes){
     const okv = (g, i, v) => { const rr = i / n | 0, c = i % n; for (let k = 0; k < n; k++) if (g[rr * n + k] === v || g[k * n + c] === v) return false;
       const br = rr - rr % bh, bc = c - c % bw; for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) if (g[(br + y) * n + bc + x] === v) return false; return true; };
@@ -5470,14 +5471,14 @@ const BIG = (() => {
     return {sol, puz};
   }
   function sudoku(){
-    const g = G('sudoku'); if (!g.v){ g.v = 1; g.level = 3; save(); }   // 4×4 is too easy for him: start at 6×6
+    const g = G('sudoku'); if (g.v !== 2){ g.v = 2; g.level = 1; save(); }   // classic 9×9 from the start; levels only change how many cells are empty
     const L = g.level, [n, bw, bh, holes] = SDK[L], body = frame('🔢 Սուդոկու', hub);
     const {sol, puz} = sudokuGen(n, bw, bh, holes), cur = puz.slice(); let sel = cur.indexOf(0), mistakes = 0, done = false, alive = true;
     const meta = el('div', 'bgmeta'), grid = el('div', 'sdk'), msg = el('div', 'bgmsg', `Լրացրո՛ւ, որ ամեն տողում, սյունում և ${bw}×${bh} քառակուսում 1-ից ${n} թվերը լինեն մեկական անգամ`);
-    const cs = Math.floor(Math.min(n === 9 ? 58 : 76, (innerHeight - 230) / n)); grid.style.gridTemplateColumns = `repeat(${n},${cs}px)`;
+    const cs = Math.floor(Math.min(62, (innerHeight - 230) / n, (innerWidth - 40) / n)); grid.style.gridTemplateColumns = `repeat(${n},${cs}px)`;
     const cells = [];
     for (let i = 0; i < n * n; i++){ const rr = i / n | 0, c = i % n, d = el('button', 'sdc' + (puz[i] ? ' giv' : '')); d.style.width = d.style.height = cs + 'px'; d.style.fontSize = cs * .55 + 'px';
-      if (c % bw === 0 && c) d.style.borderLeft = '3px solid #ffd84a'; if (rr % bh === 0 && rr) d.style.borderTop = '3px solid #ffd84a';
+      if (c % bw === 0 && c) d.classList.add('bl'); if (rr % bh === 0 && rr) d.classList.add('bt'); if (((rr / bh | 0) + (c / bw | 0)) % 2) d.classList.add('alt');   // thick lines and shading mark the 3×3 boxes
       d.onclick = () => { if (!puz[i] && !done){ sel = i; sTap(); draw(); } }; cells.push(d); grid.appendChild(d); }
     function draw(){ meta.innerHTML = `<span>Մակարդակ ${L}</span><span>❌ ${mistakes}</span>`;
       const sr = sel / n | 0, sc = sel % n, sb = (sr - sr % bh) * n + (sc - sc % bw);
