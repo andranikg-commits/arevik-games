@@ -545,6 +545,7 @@ body.kreal .cboard{background:url(kitchen/sm_board.webp) center/100% 100% no-rep
 .pt{position:absolute;font-size:38px;animation:fly 1.2s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 .modal{position:fixed;inset:0;background:rgba(43,35,80,.45);z-index:40;display:grid;place-items:center;padding:20px}
+.modal.pmodal{z-index:65}
 .sheet{background:#fff;border-radius:36px;padding:26px;max-width:760px;width:100%;max-height:85vh;overflow:auto;text-align:center}
 .sheet h2{margin:0 0 6px;font-size:32px;font-weight:900}
 .sheet p{font-size:20px;margin:0 0 16px}
@@ -6255,7 +6256,7 @@ function delProfile(p){
   if (PROF.cur.id === p.id){ PROF.setCur(PROF.list[0]); location.href = location.pathname; return; } buildStart();
 }
 function addProfile(){
-  const m = el('div', 'modal'), sh = el('div', 'sheet psheet'); let age = 6, ic = '🦁';
+  const m = el('div', 'modal pmodal'), sh = el('div', 'sheet psheet'); let age = 6, ic = '🦁';
   sh.innerHTML = '<h2>Նոր երեխա</h2>';
   const nm = el('input', 'pname'); nm.placeholder = 'Անունը'; nm.maxLength = 16;
   const ages = el('div', 'prow'); for (let a = 3; a <= 12; a++){ const b = el('button', 'tool' + (a === age ? ' on' : ''), String(a)); b.onclick = () => { age = a; ages.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }; ages.appendChild(b); }
