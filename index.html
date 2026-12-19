@@ -760,8 +760,8 @@ body[data-sec="kitchen"] .cloud,body[data-sec="create"] .cloud{display:none}
 <div id="start">
   <div class="sun" id="sunStart"></div>
   <h1>Արևիկի խաղեր</h1>
-  <button class="big-go" id="goBtn">▶ Սկսել</button>
-  <button class="big-go" id="bigBtn" style="background:#3f4fd6;box-shadow:0 10px 0 #232f8f;font-size:30px;padding:16px 40px">🚀 8+ տարեկանների համար</button>
+  <button class="big-go" id="goBtn">▶ Լուսե</button>
+  <button class="big-go" id="bigBtn" style="background:#1f9d4d;box-shadow:0 10px 0 #136a32;font-size:30px;padding:16px 40px">⚽ Դավիթ</button>
 </div>
 
 <script>
@@ -4872,10 +4872,8 @@ holdBtn($('#parentLock'), endBreak, 3000);
 const BIG = (() => {
   const css = `
 #big{position:fixed;inset:0;z-index:55;color:#eef1ff;font-family:inherit;display:flex;flex-direction:column;overflow:hidden;
-  background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 72% 12%,rgba(255,255,255,.8) 0 1px,transparent 2px),
-  radial-gradient(circle at 40% 70%,rgba(255,255,255,.7) 0 1px,transparent 2px),radial-gradient(circle at 88% 64%,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px),
-  radial-gradient(circle at 25% 90%,rgba(255,255,255,.6) 0 1px,transparent 2px),radial-gradient(circle at 58% 34%,rgba(255,255,255,.6) 0 1px,transparent 2px),
-  radial-gradient(ellipse at 80% 110%,#5b2a86 0,transparent 55%),radial-gradient(ellipse at 0% 0%,#1f4fa8 0,transparent 50%),#0b1030}
+  background:radial-gradient(ellipse at 12% -4%,rgba(255,255,220,.38) 0,transparent 28%),radial-gradient(ellipse at 88% -4%,rgba(255,255,220,.38) 0,transparent 28%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 90px,transparent 90px 180px),linear-gradient(#081634 0%,#0c2c52 42%,#0f5a2f 72%,#0a4524 100%)}
 #big[hidden]{display:none}
 #big button{font-family:inherit;cursor:pointer;border:0;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .bgbar{display:flex;align-items:center;gap:12px;padding:12px 16px 6px}
@@ -4892,7 +4890,9 @@ const BIG = (() => {
 .bgcard .ic{font-size:46px}.bgcard b{font-size:22px}.bgcard small{font-size:15px;opacity:.9}
 .bgcard .bglv{position:absolute;right:14px;top:14px;background:rgba(0,0,0,.25);border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
 .bgcard.soon{background:rgba(255,255,255,.07);box-shadow:none;opacity:.6;min-height:96px;cursor:default}
+.bgcard.today{padding-bottom:42px}
 .bgcard.today::after{content:'🎯 այսօր';position:absolute;right:14px;bottom:12px;font-size:14px;font-weight:800;background:#ffd84a;color:#3a2500;border-radius:999px;padding:3px 10px}
+.bgprob{font-size:24px;line-height:1.45;font-weight:700;background:rgba(255,255,255,.08);border-radius:20px;padding:16px 20px;max-width:620px}
 .bgq{font-size:58px;font-weight:900;letter-spacing:1px;text-align:center;min-height:76px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .bgans{min-width:150px;padding:4px 18px;border-radius:18px;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.35);text-align:center}
 .bgans.ok{background:#1f9d63;border-color:#4fe09a}.bgans.no{background:#b3263f;border-color:#ff7a8c;animation:bgshake .35s}
@@ -4912,9 +4912,9 @@ const BIG = (() => {
 .bgbtn.alt{background:rgba(255,255,255,.14);color:#fff!important;box-shadow:0 6px 0 rgba(0,0,0,.3)}
 .bgsum{background:rgba(255,255,255,.08);border-radius:26px;padding:24px 30px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;max-width:620px}
 .bgsum .big{font-size:64px}.bgsum h2{margin:0;font-size:32px}
-.bgtab{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:min(520px,94vw,60vh)}
+.bgtab{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;width:min(520px,94vw,60vh)}
 .bgsum .bgtab{width:min(420px,90vw,46vh)}
-.bgtab div{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;background:rgba(255,255,255,.08)}
+.bgtab div{aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:rgba(255,255,255,.08)}
 .bgtab .h{background:none;font-size:18px;color:#ffd84a}
 .bgtab .b0{background:#c0394f}.bgtab .b1{background:#e36b2e}.bgtab .b2{background:#d6a41f}.bgtab .b3{background:#8bbd2e}.bgtab .b4{background:#2fae64}.bgtab .b5{background:#1d8f8a}
 .bgtab .pulse{animation:bgpulse .9s 2}
@@ -4936,12 +4936,12 @@ const BIG = (() => {
 .rbrow.on{border-color:#ffd84a}
 .rbrow .lab{font-weight:900;font-size:17px;width:78px;flex:none}
 .rbslot{width:46px;height:46px;border-radius:12px;border:2px dashed rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
-.rbslot.full{border:0;background:#3a63d6;box-shadow:0 3px 0 rgba(0,0,0,.3)}.rbslot.full.P{background:#8a3fd6}.rbslot.full.L,.rbslot.full.R{background:#d6713a}
+.rbslot.full{border:0;background:#3a63d6;box-shadow:0 3px 0 rgba(0,0,0,.3)}.rbslot.full.P{background:#8a3fd6}.rbslot.full.L,.rbslot.full.R{background:#d6713a}.rbslot.full.Q{background:#0f9a8a}
 .rbslot.run{outline:4px solid #ffd84a}
 .rbpal{display:flex;gap:10px;flex-wrap:wrap}
 .rbpal button{width:76px;height:64px;border-radius:16px;font-size:30px;font-weight:900;background:#3a63d6;box-shadow:0 5px 0 rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .rbpal button small{font-size:11px;font-weight:700;margin-top:3px}
-.rbpal .L,.rbpal .R{background:#d6713a}.rbpal .P{background:#8a3fd6}
+.rbpal .L,.rbpal .R{background:#d6713a}.rbpal .P{background:#8a3fd6}.rbpal .Q{background:#0f9a8a}
 .rbacts{display:flex;gap:10px;flex-wrap:wrap}
 .scwrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;max-width:640px}
 .scwrap svg{width:min(460px,88vw);height:auto;overflow:visible}
@@ -4971,7 +4971,7 @@ const BIG = (() => {
   const sOk = () => beep([660, 990], 'triangle', .08, .18), sNo = () => beep([240, 180], 'sawtooth', .04, .22), sWin = () => beep([523, 659, 784, 1047], 'sine', .1, .5), sTap = () => beep([760], 'sine', .03, .05);
 
   /* ---- stars, ranks, daily mission ---- */
-  const RANKS = [[0, 'Կադետ', '🧑‍🚀'], [15, 'Օդաչու', '✈️'], [40, 'Նավապետ', '🛸'], [80, 'Կապիտան', '🚀'], [140, 'Հրամանատար', '🌟'], [220, 'Ծովակալ', '🪐'], [320, 'Գալակտիկայի հերոս', '🌌']];
+  const RANKS = [[0, 'Սկսնակ', '👟'], [20, 'Պահեստային', '🧤'], [50, 'Հիմնական կազմ', '👕'], [100, 'Թիմի ավագ', '🎖️'], [170, 'Ազգային հավաքական', '🇦🇲'], [260, 'Աստղ', '🌟'], [380, 'Ոսկե գնդակ', '🏆']];
   const rankOf = s => { let k = 0; RANKS.forEach((x, i) => { if (s >= x[0]) k = i; }); return k; };
   function toast(t){ const d = el('div', 'bgtoast', t); document.body.appendChild(d); setTimeout(() => d.remove(), 2700); }
   function addStars(n){ if (!n) return; const before = rankOf(B.stars); B.stars += n; save();
@@ -4980,7 +4980,7 @@ const BIG = (() => {
     const g = G(id); g.rounds++; g.right += right; g.total += total; g.last = Date.now();
     const d = today(), m = B.stats.mission && B.stats.mission.day === d ? B.stats.mission : (B.stats.mission = {day: d, n: 0, done: false});
     m.n++; save();
-    if (!m.done && m.n >= 3){ m.done = true; save(); setTimeout(() => { toast('🎯 Օրվա առաքելությունը կատարված է։ +3 ⭐'); addStars(3); }, 1400); }
+    if (!m.done && m.n >= 3){ m.done = true; save(); setTimeout(() => { toast('🎯 Օրվա մարզումը կատարված է։ +3 ⭐'); addStars(3); }, 1400); }
   }
   setInterval(() => { if (!B.on || document.hidden) return; const d = today(); B.stats.days[d] = (B.stats.days[d] || 0) + 15; if (cur) G(cur).sec += 15; save(); }, 15000);
 
@@ -5002,25 +5002,27 @@ const BIG = (() => {
   /* ---- hub ---- */
   const GAMES = [
     {id: 'calc', ic: '⚡', name: 'Արագ հաշիվ', sub: 'Գումարում, հանում, բազմապատկում ու բաժանում', c: '#ff8a3d'},
+    {id: 'word', ic: '🧠', name: 'Խնդիրներ', sub: 'Մաթեմատիկական ու տրամաբանական խնդիրներ', c: '#d6336c'},
     {id: 'mult', ic: '✖️', name: 'Բազմապատկման աղյուսակ', sub: 'Սովորի՛ր ամբողջ աղյուսակը', c: '#3f7bff'},
-    {id: 'robot', ic: '🤖', name: 'Ռոբոտ-ծրագրավորող', sub: 'Գրի՛ր ծրագիր, որ ռոբոտը հավաքի աստղերը', c: '#14a37f'},
+    {id: 'robot', ic: '🤖', name: 'Ռոբոտ-ծրագրավորող', sub: 'Գրի՛ր ծրագիր, որ ռոբոտը հավաքի գնդակները', c: '#14a37f'},
     {id: 'scale', ic: '⚖️', name: 'Կախարդական կշեռք', sub: 'Գտի՛ր, թե ինչքան է կշռում ամեն պատկերը', c: '#9b4cff'}];
-  const SOON = [['🔢', 'Սուդոկու'], ['♟️', 'Շախմատային խնդիրներ'], ['📜', 'Տեքստային խնդիրներ'], ['🛒', 'Խանութ ու դրամ']];
+  const SOON = [['🔢', 'Սուդոկու'], ['♟️', 'Շախմատային խնդիրներ'], ['🧩', 'Տրամաբանական գլուխկոտրուկներ'], ['🛒', 'Խանութ ու դրամ']];
   function badge(id){
-    if (id === 'calc') return `Մակ. ${G('calc').level}/10`;
+    if (id === 'calc') return `Մակ. ${G('calc').level}/12`;
+    if (id === 'word') return `Մակ. ${G('word').level}/6`;
     if (id === 'mult') return `${FACTS.filter(k => (B.stats.facts[k] || [0])[0] >= 4).length}/${FACTS.length}`;
     if (id === 'robot') return `${Object.keys(B.stats.robot).length}/${LEVELS.length}`;
-    if (id === 'scale') return `Մակ. ${G('scale').level}/6`;
+    if (id === 'scale') return `Մակ. ${G('scale').level}/8`;
   }
   function hub(){
     leave();
-    const body = frame('🚀 Տիեզերական ակադեմիա', () => { B.on = false; root.hidden = true; $('#start').hidden = false; }, '👤');
+    const body = frame('⚽ Դավիթի ակադեմիա', () => { B.on = false; root.hidden = true; $('#start').hidden = false; }, '👤');
     const k = rankOf(B.stars), nx = RANKS[k + 1];
     const rk = el('div', 'bgrank', `<span class="ic">${RANKS[k][2]}</span><div style="flex:1"><b>${RANKS[k][1]}</b><small>${nx ? `Մինչև «${nx[1]}» կոչումը՝ ${nx[0] - B.stars} ⭐` : 'Ամենաբարձր կոչումն է'}</small>
       <div class="bgbarx"><i style="width:${nx ? Math.round((B.stars - RANKS[k][0]) / (nx[0] - RANKS[k][0]) * 100) : 100}%"></i></div></div>`);
     const par = el('button', 'bgback', '👪'); par.setAttribute('aria-label', 'Ծնողի համար'); par.onclick = gate; rk.appendChild(par);
     const m = B.stats.mission && B.stats.mission.day === today() ? B.stats.mission : {n: 0, done: false};
-    const mis = el('div', 'bgmis', m.done ? '🎯 Օրվա առաքելությունը կատարված է։ Կեցցե՛ս։' : `🎯 Օրվա առաքելություն՝ անցի՛ր 3 փուլ (${m.n}/3) ու ստացի՛ր +3 ⭐`);
+    const mis = el('div', 'bgmis', m.done ? '🎯 Օրվա մարզումը կատարված է։ Կեցցե՛ս, Դավի՛թ։' : `🎯 Օրվա մարզում՝ անցի՛ր 3 փուլ (${m.n}/3) ու ստացի՛ր +3 ⭐`);
     // today's suggestion: the game he has not played for the longest time
     const sug = GAMES.slice().sort((a, b) => (G(a.id).last || 0) - (G(b.id).last || 0))[0].id;
     const grid = el('div', 'bggrid');
@@ -5029,40 +5031,52 @@ const BIG = (() => {
     SOON.forEach(([ic, n]) => grid.appendChild(el('div', 'bgcard soon', `<span class="ic" style="font-size:34px">${ic}</span><b>${n}</b><small>Շուտով</small>`)));
     body.append(rk, mis, grid);
   }
-  function open(id){ leave(); cur = id; ({calc, mult, robot, scale})[id](); }
+  function open(id){ leave(); cur = id; ({calc, word, mult, robot, scale})[id](); }
 
   /* ================= ⚡ quick maths ================= */
   function genCalc(L){
     let q, a, miss = false;
     const add = (x, y) => [`${x} + ${y}`, x + y], sub = (x, y) => [`${x} − ${y}`, x - y];
-    switch (L){
-      case 1: [q, a] = rnd(2) ? (x => add(x, r(2, 20 - x)))(r(2, 15)) : (x => sub(x, r(1, x - 1)))(r(8, 20)); break;
-      case 2: if (rnd(2)){ const o = r(2, 9); [q, a] = add(r(1, 8) * 10 + o, r(10 - o, 9)); } else { const o = r(0, 7); [q, a] = sub(r(2, 9) * 10 + o, r(o + 1, 9)); } break;
-      case 3: if (rnd(2)){ const t1 = r(1, 7), o1 = r(0, 8); [q, a] = add(t1 * 10 + o1, r(1, 8 - t1) * 10 + r(0, 9 - o1)); } else { const t1 = r(3, 9), o1 = r(2, 9); [q, a] = sub(t1 * 10 + o1, r(1, t1 - 1) * 10 + r(0, o1)); } break;
-      case 4: if (rnd(2)){ const o1 = r(2, 9), t1 = r(1, 6); [q, a] = add(t1 * 10 + o1, r(1, 8 - t1) * 10 + r(10 - o1, 9)); } else { const t1 = r(3, 9), o1 = r(0, 8); [q, a] = sub(t1 * 10 + o1, r(1, t1 - 1) * 10 + r(o1 + 1, 9)); } break;
-      case 5: case 6: { const x = L === 5 ? pick([2, 3, 4, 5, 10]) : r(2, 10), y = r(2, 10);
-        if (rnd(3)) { [q, a] = rnd(2) ? [`${x} × ${y}`, x * y] : [`${y} × ${x}`, x * y]; } else [q, a] = [`${x * y} : ${x}`, y]; break; }
-      case 7: if (rnd(2)){ const x = r(11, 60); [q, a] = add(x * 10, r(11, 99 - x) * 10); } else { const x = r(30, 99); [q, a] = sub(x * 10, r(11, x - 1) * 10); } break;
-      case 8: { miss = true; const t = rnd(4);
-        if (t === 0){ const x = r(11, 60), y = r(11, 39); [q, a] = [`□ + ${y} = ${x + y}`, x]; }
-        else if (t === 1){ const x = r(40, 99), y = r(11, x - 5); [q, a] = [`${x} − □ = ${x - y}`, y]; }
-        else if (t === 2){ const x = r(2, 10), y = r(2, 10); [q, a] = [`${x} × □ = ${x * y}`, y]; }
-        else { const x = r(2, 10), y = r(2, 10); [q, a] = [`□ : ${x} = ${y}`, x * y]; } break; }
-      case 9: { const t = rnd(4);
-        if (t === 0){ const x = r(2, 30), y = r(2, 9), z = r(2, 9); [q, a] = [`${x} + ${y} × ${z}`, x + y * z]; }
-        else if (t === 1){ const x = r(6, 20), y = r(1, x - 2), z = r(2, 5); [q, a] = [`(${x} − ${y}) × ${z}`, (x - y) * z]; }
-        else if (t === 2){ const x = r(2, 9), y = r(2, 9), z = r(1, x * y - 1); [q, a] = [`${x} × ${y} − ${z}`, x * y - z]; }
-        else { const x = r(2, 9), y = r(2, 9), z = r(2, 20); [q, a] = [`${x * y} : ${x} + ${z}`, y + z]; } break; }
-      default: { const t = rnd(4);
-        if (t === 0){ const x = r(12, 49), y = r(2, 9); [q, a] = [`${x} × ${y}`, x * y]; }
-        else if (t === 1){ const x = r(120, 599); [q, a] = add(x, r(120, 999 - x)); }
-        else if (t === 2){ const x = r(300, 999); [q, a] = sub(x, r(101, x - 50)); }
-        else { const y = r(11, 25), x = r(2, 6); [q, a] = [`${x * y} : ${x}`, y]; } }
+    switch (L){   // he is 8 and quick: starts at 2-digit with carrying, ends at 3-digit × 2-digit
+      case 1: if (rnd(2)){ const o1 = r(2, 9), t1 = r(1, 6); [q, a] = add(t1 * 10 + o1, r(1, 8 - t1) * 10 + r(10 - o1, 9)); } else { const t1 = r(3, 9), o1 = r(0, 8); [q, a] = sub(t1 * 10 + o1, r(1, t1 - 1) * 10 + r(o1 + 1, 9)); } break;
+      case 2: { const x = r(3, 10), y = r(3, 10); [q, a] = rnd(3) ? [`${x} × ${y}`, x * y] : [`${x * y} : ${x}`, y]; break; }
+      case 3: if (rnd(2)){ const x = r(150, 699); [q, a] = add(x, r(150, 999 - x)); } else { const x = r(400, 999); [q, a] = sub(x, r(150, x - 30)); } break;
+      case 4: { miss = true; const t = rnd(4);
+        if (t === 0){ const x = r(120, 600), y = r(120, 390); [q, a] = [`□ + ${y} = ${x + y}`, x]; }
+        else if (t === 1){ const x = r(300, 999), y = r(120, x - 50); [q, a] = [`${x} − □ = ${x - y}`, y]; }
+        else if (t === 2){ const x = r(3, 12), y = r(3, 12); [q, a] = [`${x} × □ = ${x * y}`, y]; }
+        else { const x = r(3, 9), y = r(6, 12); [q, a] = [`□ : ${x} = ${y}`, x * y]; } break; }
+      case 5: if (rnd(2)){ const x = r(13, 49), y = r(3, 9); [q, a] = [`${x} × ${y}`, x * y]; } else { const y = r(12, 99), x = r(3, 9); [q, a] = [`${x * y} : ${x}`, y]; } break;
+      case 6: { const t = rnd(3);
+        if (t === 0){ const x = r(10, 60), y = r(3, 9), z = r(3, 9), w = r(1, x); [q, a] = [`${x} + ${y} × ${z} − ${w}`, x + y * z - w]; }
+        else if (t === 1){ const x = r(3, 12), y = r(2, 9), z = r(4, 12), w = r(1, z - 2); [q, a] = [`(${x} + ${y}) × (${z} − ${w})`, (x + y) * (z - w)]; }
+        else { const x = r(3, 9), y = r(3, 9), z = r(3, 9), w = r(3, 9); [q, a] = [`${x} × ${y} + ${z} × ${w}`, x * y + z * w]; } break; }
+      case 7: { const x = r(12, 35), y = r(11, 19); [q, a] = [`${x} × ${y}`, x * y]; break; }
+      case 8: { miss = true; const t = rnd(3);
+        if (t === 0){ const x = r(3, 9), y = r(4, 15), c = r(2, 30); [q, a] = [`${x} × □ + ${c} = ${x * y + c}`, y]; }
+        else if (t === 1){ const x = r(3, 8), y = r(3, 12), c = r(2, 20); [q, a] = [`(□ − ${c}) : ${x} = ${y}`, x * y + c]; }
+        else { const x = r(2, 9), y = r(10, 60), c = r(2, 9); [q, a] = [`${c} × (□ + ${x}) = ${c * (y + x)}`, y]; } break; }
+      case 9: { const t = rnd(3);
+        if (t === 0){ const d = pick([2, 3, 4, 5, 6, 8, 10]), n = r(1, d - 1), base = d * r(3, 15); [q, a] = [`${base}-ի ${n}/${d}-ը`, base / d * n]; }
+        else if (t === 1){ const x = r(11, 20); [q, a] = [`${x} × ${x}`, x * x]; }
+        else { const k = r(2, 19); [q, a] = [`${25 * k} × 4`, 100 * k]; } break; }
+      case 10: { const t = rnd(3);
+        if (t === 0){ const x = r(1200, 5999); [q, a] = add(x, r(1200, 9999 - x)); }
+        else if (t === 1){ const x = r(123, 999), y = r(3, 9); [q, a] = [`${x} × ${y}`, x * y]; }
+        else { const d = r(11, 25), y = r(12, 40); [q, a] = [`${d * y} : ${d}`, y]; } break; }
+      case 11: { const t = rnd(3);   // clever counting: spot the easy pair first
+        if (t === 0){ const big = pick([[25, 4], [125, 8], [50, 2]]), k = r(3, 9); [q, a] = [`${big[0]} × ${k} × ${big[1]}`, big[0] * big[1] * k]; }
+        else if (t === 1){ const x = r(11, 89), y = r(21, 99); [q, a] = [`${x} + ${y} + ${100 - x}`, 100 + y]; }
+        else { const x = r(2, 9) * 100 - 1, y = r(120, 899); [q, a] = add(x, y); } break; }
+      default: { const t = rnd(3);
+        if (t === 0){ const x = r(101, 399), y = r(11, 25); [q, a] = [`${x} × ${y}`, x * y]; }
+        else if (t === 1){ const y = r(101, 999), d = r(3, 9); [q, a] = [`${y * d} : ${d}`, y]; }
+        else { const x = r(3, 9), y = r(3, 9), c = r(1, x * y - 1), d = r(3, 9); [q, a] = [`${d} × (${x} × ${y} − ${c})`, d * (x * y - c)]; } }
     }
     return {q, a, miss};
   }
   function calc(){
-    const g = G('calc'); if (!g.started){ g.started = 1; g.level = 2; save(); }
+    const g = G('calc'); if (g.v !== 2){ g.v = 2; g.level = 1; B.stats.calc = {}; save(); }
     const body = frame('⚡ Արագ հաշիվ', hub);
     const L = g.level, N = 10, qs = []; let i = 0, right = 0, streak = 0, best = 0, t0 = Date.now(), tq = 0, tries = 0, alive = true;
     const meta = el('div', 'bgmeta'), dd = dots(N), qEl = el('div', 'bgq'), msg = el('div', 'bgmsg');
@@ -5077,7 +5091,7 @@ const BIG = (() => {
       qEl.innerHTML = ''; ans = el('span', 'bgans');
       if (c.miss){ const [l, rr] = c.q.split('□'); qEl.append(document.createTextNode(l), ans, document.createTextNode(rr)); }
       else { qEl.append(document.createTextNode(c.q + ' ='), ans); }
-      E = entry(ans, 4, check); msg.textContent = ''; drawMeta();
+      E = entry(ans, 6, check); msg.textContent = ''; drawMeta();
     }
     function check(v){
       const st = B.stats.calc[L] || (B.stats.calc[L] = [0, 0, 0]);
@@ -5090,7 +5104,7 @@ const BIG = (() => {
     function done(){
       keyFn = null; const sec = Math.round((Date.now() - t0) / 1000), stars = right >= 9 ? 3 : right >= 7 ? 2 : right >= 5 ? 1 : 0;
       let note = '';
-      if (right >= 9 && L < 10){ g.level = L + 1; note = `🚀 Նոր մակարդակ՝ ${L + 1}`; }
+      if (right >= 9 && L < 12){ g.level = L + 1; note = `🚀 Նոր մակարդակ՝ ${L + 1}`; }
       else if (right <= 4 && L > 1){ g.level = L - 1; note = 'Մի քիչ ավելի հեշտ փորձենք'; }
       roundDone('calc', right, N); addStars(stars); if (stars === 3) sWin();
       body.innerHTML = '';
@@ -5104,14 +5118,14 @@ const BIG = (() => {
   }
 
   /* ================= ✖️ times tables (spaced repetition: each fact has a box 0..5) ================= */
-  const FACTS = []; for (let a = 2; a <= 10; a++) for (let b = a; b <= 10; b++) FACTS.push(a + 'x' + b);
-  const TORD = [2, 10, 5, 3, 4, 9, 6, 7, 8];   // tables from easy to hard
+  const FACTS = []; for (let a = 2; a <= 12; a++) for (let b = a; b <= 12; b++) FACTS.push(a + 'x' + b);
+  const TORD = [2, 10, 5, 11, 3, 4, 9, 6, 7, 8, 12];   // tables from easy to hard
   const fRank = k => { const [a, b] = k.split('x').map(Number); return Math.max(TORD.indexOf(a), TORD.indexOf(b)) * 10 + Math.min(TORD.indexOf(a), TORD.indexOf(b)); };
   function table(changed){
     const t = el('div', 'bgtab'); t.appendChild(el('div', 'h', '×'));
-    for (let c = 2; c <= 10; c++) t.appendChild(el('div', 'h', c));
-    for (let rr = 2; rr <= 10; rr++){ t.appendChild(el('div', 'h', rr));
-      for (let c = 2; c <= 10; c++){ const k = Math.min(rr, c) + 'x' + Math.max(rr, c), f = B.stats.facts[k];
+    for (let c = 2; c <= 12; c++) t.appendChild(el('div', 'h', c));
+    for (let rr = 2; rr <= 12; rr++){ t.appendChild(el('div', 'h', rr));
+      for (let c = 2; c <= 12; c++){ const k = Math.min(rr, c) + 'x' + Math.max(rr, c), f = B.stats.facts[k];
         const d = el('div', f ? 'b' + f[0] : '', f && f[0] >= 4 ? rr * c : ''); if (changed && changed.has(k)) d.classList.add('pulse'); t.appendChild(d); } }
     return t;
   }
@@ -5119,16 +5133,16 @@ const BIG = (() => {
   function mult(){
     const body = frame('✖️ Բազմապատկման աղյուսակ', hub);
     const learned = FACTS.filter(k => (B.stats.facts[k] || [0])[0] >= 4).length;
-    const go = el('button', 'bgbtn', '▶ Սկսել (12 հարց)'); go.onclick = () => multRound();
+    const go = el('button', 'bgbtn', '▶ Սկսել (15 հարց)'); go.onclick = () => multRound();
     body.append(el('div', 'bgmsg', `Սովորած է ${learned} / ${FACTS.length} օրինակ։ Կանաչեցրո՛ւ ամբողջ աղյուսակը։`), table(), legend(), go);
   }
   function pickFacts(){
     const seen = FACTS.filter(k => B.stats.facts[k]), unseen = FACTS.filter(k => !B.stats.facts[k]).sort((a, b) => fRank(a) - fRank(b));
-    const weak = seen.filter(k => B.stats.facts[k][0] < 4).length;
-    const list = unseen.slice(0, weak < 8 ? 3 : weak < 14 ? 1 : 0);
+    const weak = seen.filter(k => B.stats.facts[k][0] < 3).length;   // facts he answered fast at first sight (box 3) do not hold new ones back
+    const list = unseen.slice(0, weak < 8 ? 5 : weak < 14 ? 2 : 0);
     const pool = seen.slice();
-    while (list.length < 12 && pool.length){ const w = pool.map(k => Math.pow(6 - B.stats.facts[k][0], 2)), tot = w.reduce((a, b) => a + b, 0); let x = Math.random() * tot, j = 0; while (x > w[j]){ x -= w[j]; j++; } list.push(pool.splice(j, 1)[0]); }
-    for (const k of unseen) { if (list.length >= 12) break; if (!list.includes(k)) list.push(k); }
+    while (list.length < 15 && pool.length){ const w = pool.map(k => Math.pow(6 - B.stats.facts[k][0], 2)), tot = w.reduce((a, b) => a + b, 0); let x = Math.random() * tot, j = 0; while (x > w[j]){ x -= w[j]; j++; } list.push(pool.splice(j, 1)[0]); }
+    for (const k of unseen) { if (list.length >= 15) break; if (!list.includes(k)) list.push(k); }
     return shuffle(list);
   }
   function multRound(){
@@ -5140,16 +5154,17 @@ const BIG = (() => {
       if (!alive) return; if (i >= qs.length) return done();
       [...dd.children].forEach((d, j) => d.classList.toggle('cur', j === Math.min(i, N - 1)));
       cq = qs[i]; [a, b] = cq.k.split('x').map(Number); if (rnd(2)) [a, b] = [b, a]; tries = 0; tq = Date.now();
-      qEl.innerHTML = ''; ans = el('span', 'bgans'); qEl.append(document.createTextNode(`${a} × ${b} =`), ans); E = entry(ans, 3, check); msg.textContent = '';
+      const f0 = B.stats.facts[cq.k]; cq.div = !!(f0 && f0[0] >= 2 && !rnd(3)); cq.want = cq.div ? b : a * b;   // known facts also come back as division
+      qEl.innerHTML = ''; ans = el('span', 'bgans'); qEl.append(document.createTextNode(cq.div ? `${a * b} : ${a} =` : `${a} × ${b} =`), ans); E = entry(ans, 3, check); msg.textContent = '';
     }
     function check(v){
-      const f = B.stats.facts[cq.k] || (B.stats.facts[cq.k] = [0, 0, 0, 0]); changed.add(cq.k);
-      if (v === a * b){ ans.classList.add('ok'); sOk(); const t = Date.now() - tq;
-        if (tries === 0){ f[1]++; if (!cq.again){ right++; if (i < N) dd.children[i].classList.add('ok'); } f[0] = t < 5000 ? Math.min(5, f[0] + 1) : Math.max(1, f[0]); }
+      const isNew = !B.stats.facts[cq.k], f = B.stats.facts[cq.k] || (B.stats.facts[cq.k] = [0, 0, 0, 0]); changed.add(cq.k);
+      if (v === cq.want){ ans.classList.add('ok'); sOk(); const t = Date.now() - tq;
+        if (tries === 0){ f[1]++; if (!cq.again){ right++; if (i < N) dd.children[i].classList.add('ok'); } f[0] = isNew && t < 4000 ? 3 : t < 4000 ? Math.min(5, f[0] + 1) : Math.max(1, f[0]); }   // a fact he already knows (new but fast) jumps ahead
         f[2]++; f[3] += t; save(); i++; setTimeout(next, 500); }
       else { tries++; sNo(); ans.classList.remove('no'); void ans.offsetWidth; ans.classList.add('no'); if (i < N) dd.children[i].classList.add('no');
         if (tries === 1){ f[0] = 0; f[2]++; save(); if (!cq.again) qs.push({k: cq.k, again: true}); }
-        msg.textContent = tries >= 2 ? `${a} × ${b} = ${a * b}։ Գրի՛ր այն։` : 'Ոչինչ, նորից փորձիր'; setTimeout(() => E.clear(), 400); }
+        msg.textContent = tries >= 2 ? (cq.div ? `${a * b} : ${a} = ${b}։ Գրի՛ր այն։` : `${a} × ${b} = ${a * b}։ Գրի՛ր այն։`) : 'Ոչինչ, նորից փորձիր'; setTimeout(() => E.clear(), 400); }
     }
     function done(){
       keyFn = null; const stars = right >= N - 1 ? 3 : right >= N * .7 ? 2 : right >= N / 2 ? 1 : 0; roundDone('mult', right, N); addStars(stars); if (stars === 3) sWin();
@@ -5172,14 +5187,22 @@ const BIG = (() => {
     {g: ['E..*', '.##.', '.##.', '*..*'], main: 4, fn: 4, par: 7},
     {g: ['E....*', '.####.', '*....*'], main: 3, fn: 9, par: 11},
     {g: ['E.*####', '##.####', '##..*##', '####.##', '####..*'], main: 4, fn: 6, par: 10},
-    {g: ['#*###', '#.###', 'E...*', '#.###', '#*###'], main: 12, fn: 4, par: 16}];
+    {g: ['#*###', '#.###', 'E...*', '#.###', '#*###'], main: 12, fn: 4, par: 16},
+    // harder: two functions (Ֆ and Գ; each may call the other). Built from a known program by a small python sim, so each is solvable
+    {g: ['E.*######', '##.######', '##*.*####', '####.####', '####*.*##', '######.##', '######*.*', '########.', '########*'], main: 5, fn: 7, par: 10},
+    {g: ['##E.*', '####.', '*###*', '.###.', '*.*.*'], main: 4, fn: 4, par: 9, fn2: 4},
+    {g: ['E..*######', '###.######', '###.######', '###*..*###', '######.###', '######.###', '######*..*', '#########.', '#########.', '#########*'], main: 4, fn: 4, par: 10, fn2: 5},
+    {g: ['##*.*##', '##.#.##', 'E.*#*.*', '.#####.', '*.*#*.*', '##.#.##', '##*.*##'], main: 8, fn: 9, par: 15},
+    {g: ['######*###', '####*.*###', '##*.*#**##', 'E.*####.##', '#######**#', '########.#', '########**'], main: 4, fn: 6, par: 11, fn2: 4},
+    {g: ['E.*####', '##*####', '##*.*##', '####*##', '####*.*', '######*', '######*'], main: 4, fn: 6, par: 12, fn2: 5},
+    {g: ['#*.*##', '#.#*.*', '**###.', '.###**', 'E.*#.#', '##*.*#'], main: 5, fn: 4, par: 13, fn2: 7}];
   const DIRS = {E: [1, 0], S: [0, 1], W: [-1, 0], N: [0, -1]}, DK = ['E', 'S', 'W', 'N'];
   function robot(){
     const body = frame('🤖 Ռոբոտ-ծրագրավորող', hub);
     body.append(el('div', 'bgmsg', 'Ընտրի՛ր մակարդակը։ Ծրագիր գրիր՝ ⬆ առաջ, ↰ թեքվիր ձախ, ↱ թեքվիր աջ։'));
     const lv = el('div', 'bglevels'); const doneN = LEVELS.findIndex((_, i) => !B.stats.robot[i]);
-    LEVELS.forEach((L, i) => { const s = B.stats.robot[i] || 0, lock = i > (doneN < 0 ? LEVELS.length : doneN);
-      const b = el('button', lock ? 'lock' : '', `${i + 1}<small>${lock ? '🔒' : s ? '⭐'.repeat(s) : (L.fn ? 'Ֆ' : '')}</small>`);
+    LEVELS.forEach((L, i) => { const s = B.stats.robot[i] || 0, lock = i > (doneN < 0 ? LEVELS.length : doneN + 2);   // the next 3 unsolved levels are open
+      const b = el('button', lock ? 'lock' : '', `${i + 1}<small>${lock ? '🔒' : s ? '⭐'.repeat(s) : (L.fn2 ? 'Ֆ Գ' : L.fn ? 'Ֆ' : '')}</small>`);
       b.onclick = () => { if (!lock){ sTap(); robotLevel(i); } }; lv.appendChild(b); });
     body.appendChild(lv);
   }
@@ -5193,75 +5216,78 @@ const BIG = (() => {
     const wrap = el('div', 'rbwrap'), board = el('div', 'rbboard'); board.style.gridTemplateColumns = `repeat(${W},${cs}px)`; board.style.position = 'relative';
     const starEl = {};
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){ const c = el('div', 'rbcell' + (floor(x, y) ? ' f' : '')); c.style.width = c.style.height = cs + 'px'; c.style.fontSize = cs + 'px';
-      if (starsAt.includes(x + ',' + y)){ const s = el('span', 'st', '⭐'); c.appendChild(s); starEl[x + ',' + y] = s; } board.appendChild(c); }
+      if (starsAt.includes(x + ',' + y)){ const s = el('span', 'st', '⚽'); c.appendChild(s); starEl[x + ',' + y] = s; } board.appendChild(c); }
     const bot = el('div', 'rbbot', `<span class="face">🤖</span><span class="dir">▶</span>`); bot.style.width = bot.style.height = cs + 'px'; bot.style.fontSize = cs * .72 + 'px'; board.appendChild(bot);
     let bx, by, bd, got;
     function place(){ bot.style.left = 10 + bx * (cs + 4) + 'px'; bot.style.top = 10 + by * (cs + 4) + 'px'; const dr = bot.querySelector('.dir'); dr.style.transform = `rotate(${bd * 90}deg) translateX(${cs * .42}px)`; }
     function reset(){ bx = sx; by = sy; bd = sd; got = new Set(); Object.values(starEl).forEach(s => s.style.visibility = ''); place(); }
     reset();
     // program
-    const prog = {M: [], P: []}; let row = 'M', running = false;
+    const prog = {M: [], P: [], Q: []}; let row = 'M', running = false;
     const panel = el('div', 'rbpanel'), rows = {};
-    const msg = el('div', 'bgmsg', L.fn ? 'Ֆ-ն փոքր ծրագիր է։ Գրիր այն մեկ անգամ ու կանչիր քանի անգամ ուզես։' : 'Հավաքի՛ր բոլոր աստղերը');
-    const ICON = {F: '⬆', L: '↰', R: '↱', P: 'Ֆ'};
-    function drawRows(){ for (const k of Object.keys(rows)){ const rw = rows[k], max = k === 'M' ? L.main : L.fn; rw.classList.toggle('on', row === k); rw.querySelectorAll('.rbslot').forEach(s => s.remove());
+    const msg = el('div', 'bgmsg', L.fn2 ? 'Երկու ֆունկցիա կա։ Գ-ն կարող է կանչել Ֆ-ն։' : L.fn ? 'Ֆ-ն փոքր ծրագիր է։ Գրիր այն մեկ անգամ ու կանչիր քանի անգամ ուզես։' : 'Հավաքի՛ր բոլոր գնդակները');
+    const ICON = {F: '⬆', L: '↰', R: '↱', P: 'Ֆ', Q: 'Գ'};
+    const cap = k => k === 'M' ? L.main : k === 'P' ? L.fn : L.fn2;
+    function drawRows(){ for (const k of Object.keys(rows)){ const rw = rows[k], max = cap(k); rw.classList.toggle('on', row === k); rw.querySelectorAll('.rbslot').forEach(s => s.remove());
       for (let j = 0; j < max; j++){ const c = prog[k][j], s = el('button', 'rbslot' + (c ? ' full ' + c : ''), c ? ICON[c] : ''); s.dataset.i = j;
         s.onclick = e => { e.stopPropagation(); if (running) return; row = k; if (c){ prog[k].splice(j, 1); sTap(); } drawRows(); }; rw.appendChild(s); } } }
     const mkRow = (k, lab) => { const rw = el('div', 'rbrow'); rw.appendChild(el('div', 'lab', lab)); rw.onclick = () => { if (!running){ row = k; drawRows(); } }; rows[k] = rw; panel.appendChild(rw); };
-    mkRow('M', 'Ծրագիր'); if (L.fn) mkRow('P', 'Ֆ =');
+    mkRow('M', 'Ծրագիր'); if (L.fn) mkRow('P', 'Ֆ ='); if (L.fn2) mkRow('Q', 'Գ =');
     const pal = el('div', 'rbpal');
-    [['F', '⬆', 'առաջ'], ['L', '↰', 'ձախ'], ['R', '↱', 'աջ']].concat(L.fn ? [['P', 'Ֆ', 'կանչել']] : []).forEach(([k, ic, n]) => { const b = el('button', k, `${ic}<small>${n}</small>`);
-      b.onclick = () => { if (running) return; const max = row === 'M' ? L.main : L.fn; if (prog[row].length >= max){ msg.textContent = 'Տեղ չկա։ Կարճացրու ծրագիրը' + (L.fn ? ' կամ օգտագործիր Ֆ-ն' : ''); sNo(); return; } prog[row].push(k); sTap(); drawRows(); };
+    [['F', '⬆', 'առաջ'], ['L', '↰', 'ձախ'], ['R', '↱', 'աջ']].concat(L.fn ? [['P', 'Ֆ', 'կանչել']] : []).concat(L.fn2 ? [['Q', 'Գ', 'կանչել']] : []).forEach(([k, ic, n]) => { const b = el('button', k, `${ic}<small>${n}</small>`);
+      b.onclick = () => { if (running) return; const max = cap(row); if (prog[row].length >= max){ msg.textContent = 'Տեղ չկա։ Կարճացրու ծրագիրը' + (L.fn ? ' կամ օգտագործիր Ֆ-ն' : ''); sNo(); return; } prog[row].push(k); sTap(); drawRows(); };
       pal.appendChild(b); });
     const acts = el('div', 'rbacts'), run = el('button', 'bgbtn', '▶ Աշխատեցնել'), clr = el('button', 'bgbtn alt', '🗑 Ջնջել');
-    clr.onclick = () => { if (running) return; prog.M = []; prog.P = []; row = 'M'; reset(); drawRows(); };
+    clr.onclick = () => { if (running) return; prog.M = []; prog.P = []; prog.Q = []; row = 'M'; reset(); drawRows(); };
     acts.append(run, clr); panel.append(pal, acts, msg); wrap.append(board, panel); body.appendChild(wrap); drawRows();
     let alive = true; stop = () => { alive = false; };
     function steps(){ const out = [], st = [['M', 0]]; let guard = 0;
       while (st.length && guard++ < 400){ const top = st[st.length - 1], list = prog[top[0]]; if (top[1] >= list.length){ st.pop(); continue; }
         const c = list[top[1]], at = [top[0], top[1]]; top[1]++;
-        if (c === 'P'){ if (st.length > 12) return out; st.push(['P', 0]); out.push({c, at}); } else out.push({c, at}); }
+        if (c === 'P' || c === 'Q'){ if (st.length > 12) return out; st.push([c, 0]); out.push({c, at}); } else out.push({c, at}); }
       return out; }
     run.onclick = () => {
       if (running) return; if (!prog.M.length){ msg.textContent = 'Նախ գրիր ծրագիրը՝ սեղմելով կոճակները'; return; }
       reset(); running = true; const ss = steps(); let j = 0; msg.textContent = '';
       const mark = at => { board.parentNode.querySelectorAll('.rbslot.run').forEach(s => s.classList.remove('run')); if (at){ const s = rows[at[0]].querySelectorAll('.rbslot')[at[1]]; if (s) s.classList.add('run'); } };
       const fin = (ok, text) => { running = false; mark(null); msg.textContent = text;
-        if (ok){ const used = prog.M.length + prog.P.length, stars = used <= L.par ? 3 : 2, was = B.stats.robot[li] || 0;
+        if (ok){ const used = prog.M.length + prog.P.length + prog.Q.length, stars = used <= L.par ? 3 : 2, was = B.stats.robot[li] || 0;
           if (stars > was){ B.stats.robot[li] = stars; addStars(stars - was); } G('robot').rounds++; G('robot').last = Date.now(); roundDone('robot', 1, 1); save(); sWin();
           burstAt(board, ['⭐', '🤖', '✨', '🎉']);
-          setTimeout(() => { if (!alive) return; body.innerHTML = ''; const s = el('div', 'bgsum', `<div class="big">${'⭐'.repeat(stars)}</div><h2>Ռոբոտը հավաքեց բոլոր աստղերը</h2><div class="bgmsg">${stars < 3 ? `Կարող ես ավելի կարճ ծրագիր գրել՝ ${L.par} կոճակով։` : 'Ամենակարճ ծրագիրն է։'}</div>`);
+          setTimeout(() => { if (!alive) return; body.innerHTML = ''; const s = el('div', 'bgsum', `<div class="big">${'⭐'.repeat(stars)}</div><h2>Ռոբոտը հավաքեց բոլոր գնդակները</h2><div class="bgmsg">${stars < 3 ? `Կարող ես ավելի կարճ ծրագիր գրել՝ ${L.par} կոճակով։` : 'Ամենակարճ ծրագիրն է։'}</div>`);
             const rw = el('div'); rw.style.cssText = 'display:flex;gap:14px;flex-wrap:wrap;justify-content:center';
             const a1 = el('button', 'bgbtn', li + 1 < LEVELS.length ? 'Հաջորդը ➡' : 'Բոլորն անցար 🏆'), a2 = el('button', 'bgbtn alt', 'Նորից'), a3 = el('button', 'bgbtn alt', 'Մակարդակներ');
             a1.onclick = () => li + 1 < LEVELS.length ? robotLevel(li + 1) : robot(); a2.onclick = () => robotLevel(li); a3.onclick = robot; rw.append(a1, a2, a3); s.appendChild(rw); body.appendChild(s); }, 1300); }
         else { G('robot').fails = (G('robot').fails || 0) + 1; save(); sNo(); } };
       const tick = () => {
         if (!alive) return;
-        if (j >= ss.length) return fin(got.size === starsAt.length, got.size === starsAt.length ? '' : `Ծրագիրն ավարտվեց, բայց ${starsAt.length - got.size} աստղ մնաց։ Ավելացրու կոճակներ։`);
+        if (j >= ss.length) return fin(got.size === starsAt.length, got.size === starsAt.length ? '' : `Ծրագիրն ավարտվեց, բայց ${starsAt.length - got.size} գնդակ մնաց։ Ավելացրու կոճակներ։`);
         const {c, at} = ss[j++]; mark(at);
         if (c === 'L') bd = (bd + 3) % 4; else if (c === 'R') bd = (bd + 1) % 4;
         else if (c === 'F'){ const [dx, dy] = DIRS[DK[bd]], nx = bx + dx, ny = by + dy;
           if (!floor(nx, ny)){ bot.classList.remove('bump'); void bot.offsetWidth; bot.classList.add('bump'); return setTimeout(() => fin(false, 'Ուպս, այնտեղ ճանապարհ չկա։ Ուղղի՛ր ծրագիրը։'), 600); }
           bx = nx; by = ny; const key = bx + ',' + by; if (starEl[key] && !got.has(key)){ got.add(key); starEl[key].style.visibility = 'hidden'; sOk(); if (got.size === starsAt.length){ place(); return setTimeout(() => fin(true, '🎉 Ստացվեց'), 400); } } }
-        place(); setTimeout(tick, c === 'P' ? 160 : 380); };
+        place(); setTimeout(tick, c === 'P' || c === 'Q' ? 160 : 380); };
       tick();
     };
   }
 
   /* ================= ⚖️ balance puzzles: find the weight of a shape ================= */
   const SH = {c: '#ff5d73', t: '#3fa0ff', s: '#2fd39a'};
-  function genScale(L){
+  function genScale(L){   // 8 levels, from one scale to two equations with coefficients
     const t = r(2, 9), c = r(2, 9), a = r(1, 9);
     switch (L){
-      case 1: return {eqs: [[['t', a], [t + a]]], ask: 't', v: {t}};
-      case 2: { const n = r(2, 3), k = rnd(2) ? 0 : a; return {eqs: [[Array(n).fill('t').concat(k ? [k] : []), [n * t + k]]], ask: 't', v: {t}}; }
-      case 3: { const tt = r(2, 8); return {eqs: [[['t', 't'], ['s']], [['s', a], [2 * tt + a]]], ask: 't', v: {t: tt, s: 2 * tt}}; }
-      case 4: return {eqs: [[['c'], ['t', 't']], [['c', 't'], [3 * t]]], ask: 't', v: {t, c: 2 * t}};
-      case 5: return {eqs: [[['c', 'c', 't'], [2 * c + t]], [['c', 't'], [c + t]]], ask: 'c', v: {c, t}};
-      default: { const s = r(2, 9); return {eqs: [[['c', 't'], [c + t]], [['t', 's'], [t + s]], [['c', 's'], [c + s]]], ask: pick(['c', 't', 's']), v: {c, t, s}}; }
+      case 1: { const n = r(2, 4); return {eqs: [[Array(n).fill('t').concat([a]), [n * t + a]]], ask: 't', v: {t}}; }
+      case 2: { const k = r(2, 3), tt = r(2, 8); return {eqs: [[Array(k).fill('t'), ['s']], [['s', a], [k * tt + a]]], ask: 't', v: {t: tt, s: k * tt}}; }
+      case 3: return {eqs: [[['c'], ['t', 't']], [['c', 't'], [3 * t]]], ask: 't', v: {t, c: 2 * t}};
+      case 4: return {eqs: [[['c', 'c', 't'], [2 * c + t]], [['c', 't'], [c + t]]], ask: 'c', v: {c, t}};
+      case 5: { const s = r(2, 9); return {eqs: [[['c', 't'], [c + t]], [['t', 's'], [t + s]], [['c', 's'], [c + s]]], ask: pick(['c', 't', 's']), v: {c, t, s}}; }
+      case 6: { const cc = r(3, 9), tt = r(Math.ceil((cc + 1) / 2), 3 * cc - 1); return {eqs: [[['c', 'c', 'c'], ['t', 3 * cc - tt]], [['t', 't'], ['c', 2 * tt - cc]]], ask: pick(['c', 't']), v: {c: cc, t: tt}}; }
+      case 7: { const s = r(2, 9); return {eqs: [[['c', 't', 's'], [c + t + s]], [['c', 't'], [c + t]], [['t', 's'], [t + s]]], ask: pick(['c', 't', 's']), v: {c, t, s}}; }
+      default: return {eqs: [[['c', 'c', 'c', 't', 't'], [3 * c + 2 * t]], [['c', 'c', 't', 't', 't'], [2 * c + 3 * t]]], ask: pick(['c', 't']), v: {c, t}};
     }
   }
-  const HINT = {1: 'Երկու կողմից էլ հանի՛ր նույն քաշը', 2: 'Մի քանի նույն պատկեր կա։ Բաժանի՛ր', 3: 'Նախ գտի՛ր կանաչ քառակուսին', 4: 'Կարմիրի փոխարեն դի՛ր երկու կապույտ', 5: 'Համեմատի՛ր երկու կշեռքը. ինչո՞վ են տարբեր', 6: 'Գումարի՛ր բոլոր կշեռքները'};
+  const HINT = {1: 'Երկու կողմից էլ հանի՛ր նույն քաշը, հետո բաժանի՛ր', 2: 'Նախ գտի՛ր կանաչ քառակուսին', 3: 'Կարմիրի փոխարեն դի՛ր երկու կապույտ', 4: 'Համեմատի՛ր երկու կշեռքը. ինչո՞վ են տարբեր', 5: 'Գումարի՛ր բոլոր կշեռքները ու կիսի՛ր', 6: 'Մի կշեռքից գտի՛ր, թե ինչին է հավասար մի պատկերը, ու դի՛ր մյուսի մեջ', 7: 'Առաջին կշեռքից հանի՛ր երկրորդը', 8: 'Գումարի՛ր երկու կշեռքը, հետո հանի՛ր մեկը մյուսից'};
   function shapeSvg(k, x, y, s, val){
     const lab = val != null ? `<text x="${x}" y="${y + s * .18}" font-size="${s * .5}" font-weight="900" text-anchor="middle" fill="#fff">${val}</text>` : '';
     if (k === 'c') return `<circle cx="${x}" cy="${y}" r="${s / 2}" fill="${SH.c}" stroke="#fff" stroke-width="3"/>${lab}`;
@@ -5276,7 +5302,7 @@ const BIG = (() => {
       <path d="M45 120 Q115 150 185 120 Z" fill="#e7c46a"/><path d="M285 120 Q355 150 425 120 Z" fill="#e7c46a"/>${pan(eq[0], 115)}${pan(eq[1], 355)}</svg>`;
   }
   function scale(){
-    const g = G('scale'), L = g.level, N = 6; let i = 0, right = 0, tries = 0, alive = true, E, ans, P;
+    const g = G('scale'); if (g.v !== 2){ g.v = 2; g.level = 1; save(); } const L = g.level, N = 6; let i = 0, right = 0, tries = 0, alive = true, E, ans, P;
     const body = frame('⚖️ Կախարդական կշեռք', hub);
     const meta = el('div', 'bgmeta'), dd = dots(N), wrapS = el('div', 'scwrap'), qEl = el('div', 'bgq'), msg = el('div', 'bgmsg'), left = el('div', 'bgside'), side = el('div', 'bgside'), play = el('div', 'bgplay');
     left.append(meta, dd, wrapS, qEl, msg); play.append(left, side); body.append(play);
@@ -5295,10 +5321,80 @@ const BIG = (() => {
     }
     function done(){
       keyFn = null; const stars = right >= 6 ? 3 : right >= 4 ? 2 : right >= 3 ? 1 : 0; let note = '';
-      if (right >= 5 && L < 6){ g.level = L + 1; note = `🚀 Նոր մակարդակ՝ ${L + 1}`; } else if (right <= 2 && L > 1){ g.level = L - 1; note = 'Մի քիչ ավելի հեշտ փորձենք'; }
+      if (right >= 5 && L < 8){ g.level = L + 1; note = `🚀 Նոր մակարդակ՝ ${L + 1}`; } else if (right <= 2 && L > 1){ g.level = L - 1; note = 'Մի քիչ ավելի հեշտ փորձենք'; }
       roundDone('scale', right, N); addStars(stars); if (stars === 3) sWin();
       body.innerHTML = ''; const s = el('div', 'bgsum', `<div class="big">${'⭐'.repeat(stars) || '💪'}</div><h2>${right} / ${N} առաջին փորձից</h2><div class="bgmsg">${note}</div>`);
       const row = el('div'); row.style.cssText = 'display:flex;gap:14px'; const a1 = el('button', 'bgbtn', 'Նորից'), a2 = el('button', 'bgbtn alt', 'Ակադեմիա'); a1.onclick = () => open('scale'); a2.onclick = hub; row.append(a1, a2); s.appendChild(row); body.appendChild(s);
+    }
+    side.appendChild(pad(k => E && E.key(k))); next(); stop = () => { alive = false; };
+  }
+
+  /* ================= 🧠 word problems: maths and logic, many themes; 6 levels ================= */
+  const WORD = {
+    1: [
+      () => { const a = r(200, 600), b = r(80, a - 40); return [`Խանութում կար ${a} տետր։ Առավոտյան վաճառեցին ${b} տետր։ Քանի՞ տետր մնաց։`, a - b, 'Հանի՛ր վաճառվածը եղածից']; },
+      () => { const a = r(24, 68), b = r(24, 68); return [`Դավիթը առաջին մարզմանը կատարեց ${a} փոխանցում, իսկ երկրորդին՝ ${b}։ Քանի՞ փոխանցում կատարեց նա երկու մարզմանը միասին։`, a + b, 'Գումարի՛ր երկու թիվը']; },
+      () => { const c = r(12, 24), s = r(22, 30); return [`Դպրոցում կա ${c} դասարան, ամեն դասարանում՝ ${s} աշակերտ։ Քանի՞ աշակերտ կա դպրոցում։`, c * s, 'Ամեն դասարանում նույն քանակն է. բազմապատկի՛ր']; },
+      () => { const b = r(4, 9), a = r(6, 15); return [`${a * b} կոնֆետը հավասար բաժանեցին ${b} երեխայի միջև։ Քանի՞ կոնֆետ ստացավ ամեն երեխան։`, a, 'Հավասար բաժանել նշանակում է բաժանում']; },
+      () => { const p = r(180, 420), q = r(40, p - 30); return [`Գրքում կա ${p} էջ։ Դավիթը կարդացել է ${q} էջ։ Քանի՞ էջ է մնացել կարդալու։`, p - q, 'Ամբողջից հանի՛ր կարդացածը']; }],
+    2: [
+      () => { const k = r(3, 8), p = pick([50, 100, 150, 200, 250]), m = k * p + r(1, 10) * 50; return [`Դավիթն ուներ ${m} դրամ։ Նա գնեց ${k} ֆուտբոլային քարտ, ամեն մեկը՝ ${p} դրամով։ Քանի՞ դրամ մնաց նրան։`, m - k * p, 'Նախ հաշվի՛ր, թե որքան արժեն բոլոր քարտերը']; },
+      () => { const w = r(4, 15), d = r(2, 9); return [`Թիմը մրցաշարում ունեցավ ${w} հաղթանակ և ${d} ոչ-ոքի։ Հաղթանակի համար տալիս են 3 միավոր, ոչ-ոքիի համար՝ 1 միավոր։ Քանի՞ միավոր հավաքեց թիմը։`, 3 * w + d, '3 × հաղթանակները + ոչ-ոքիները']; },
+      () => { const a = r(20, 45), b = r(5, a - 5), c = r(3, 20); return [`Ավտոբուսում կար ${a} ուղևոր։ Կանգառում ${b} հոգի իջավ, իսկ ${c} հոգի նստեց։ Քանի՞ ուղևոր կա հիմա ավտոբուսում։`, a - b + c, 'Նախ հանի՛ր իջածներին, հետո գումարի՛ր նստածներին']; },
+      () => { const n = r(4, 9), k = r(6, 12), e = r(5, 20); return [`Պապիկը այգում տնկեց ${n} շարք խնձորենի, ամեն շարքում՝ ${k} ծառ, և ևս ${e} տանձենի։ Քանի՞ ծառ տնկեց նա ընդամենը։`, n * k + e, 'Նախ հաշվի՛ր խնձորենիները']; },
+      () => { const p = r(5, 15) * 10, q = r(15, 40) * 10, a = r(2, 6), b = r(2, 5); return [`Մեկ մատիտն արժե ${p} դրամ, իսկ մեկ գրիչը՝ ${q} դրամ։ Դավիթը գնեց ${a} մատիտ և ${b} գրիչ։ Որքա՞ն վճարեց նա։`, a * p + b * q, 'Առանձին հաշվի՛ր մատիտները և գրիչները, հետո գումարի՛ր']; }],
+    3: [
+      () => { const rr = r(12, 25), s = r(15, 30), o = r(Math.ceil(rr * s / 3), rr * s - 20); return [`Մարզադաշտի մի հատվածում կա ${rr} շարք, ամեն շարքում՝ ${s} նստատեղ։ Զբաղված է ${o} նստատեղ։ Քանի՞ նստատեղ է ազատ։`, rr * s - o, 'Նախ գտի՛ր, թե քանի նստատեղ կա ընդամենը']; },
+      () => { const k = r(2, 5), w = r(2, 4); return [`Դավիթը ամեն օր վազում է ${k} կմ։ Քանի՞ կմ կվազի նա ${w} շաբաթում։`, k * 7 * w, 'Մեկ շաբաթում 7 օր կա']; },
+      () => { const v = r(5, 9) * 10, h = r(2, 4); return [`Գնացքը ամեն ժամ անցնում է ${v} կմ։ Ճանապարհին այն ${h} ժամ գնաց և կես ժամ կանգնած մնաց կայարանում։ Քանի՞ կմ անցավ գնացքը։`, v * h, 'Կանգնած ժամանակ գնացքը ճանապարհ չի անցնում']; },
+      () => { const n = r(5, 15), h = r(5, 15); return [`Ֆերմայում կա ${n} ճագար և ${h} հավ։ Քանի՞ ոտք ունեն բոլորը միասին։`, 4 * n + 2 * h, 'Ճագարն ունի 4 ոտք, հավը՝ 2']; },
+      () => { const a = r(120, 400), k = r(2, 4); return [`Համերգի առաջին օրը եկավ ${a} հանդիսական, իսկ երկրորդ օրը՝ ${k} անգամ ավելի։ Քանի՞ հանդիսական եկավ երկու օրում միասին։`, a + k * a, `Նախ գտի՛ր երկրորդ օրը. ${a} × ${k}`]; }],
+    4: [
+      () => { const s2 = r(5, 30), d = r(2, 12); return [`Երկու թիմ միասին խփեցին ${2 * s2 + d} գոլ։ Առաջին թիմը խփեց ${d} գոլով ավելի, քան երկրորդը։ Քանի՞ գոլ խփեց առաջին թիմը։`, s2 + d, 'Ընդհանուրից հանի՛ր տարբերությունը, կիսի՛ր, ու կունենաս երկրորդ թիմի գոլերը']; },
+      () => { const n = 8 * r(2, 4); return [`Ճամբարում ${n} երեխա կա։ Նրանց քառորդը լողում է, իսկ մնացածների կեսը ֆուտբոլ է խաղում։ Քանի՞ երեխա է ֆուտբոլ խաղում։`, n * 3 / 8, 'Քառորդը 4 հավասար մասից մեկն է']; },
+      () => { const t = r(4, 10); return [`Շախմատի մրցաշարին մասնակցում է ${t} երեխա։ Ամեն մեկը մյուս բոլորի հետ խաղում է մեկական պարտիա։ Քանի՞ պարտիա կլինի ընդամենը։`, t * (t - 1) / 2, 'Ամեն երեխա խաղում է (մասնակիցներ − 1) պարտիա, բայց ամեն պարտիայում երկու խաղացող կա']; },
+      () => { const h = r(15, 60), k = r(3, 12); return [`Դավիթը և Արամը միասին ունեն ${2 * h} քարտ։ Եթե Դավիթն Արամին տա ${k} քարտ, նրանք կունենան հավասար քանակությամբ քարտ։ Քանի՞ քարտ ունի Դավիթը։`, h + k, 'Հավասար լինելու դեպքում ամեն մեկը կունենար ընդհանուրի կեսը']; },
+      () => { const l = r(3, 6), x = r(2, 4), y = r(2, 5); return [`Նարեկը ${y} տարով մեծ է Դավիթից, իսկ Դավիթը ${x} տարով մեծ է Լուսեից։ Լուսեն ${l} տարեկան է։ Քանի՞ տարեկան է Նարեկը։`, l + x + y, 'Սկսի՛ր Լուսեից ու քայլ առ քայլ գնա']; }],
+    5: [
+      () => { const g = r(8, 20), w = r(2, g - 1); return [`Թիմը խաղաց ${g} խաղ և ոչ մի անգամ չպարտվեց։ Հաղթանակի համար տալիս են 3 միավոր, ոչ-ոքիի համար՝ 1։ Թիմը հավաքեց ${3 * w + g - w} միավոր։ Քանի՞ հաղթանակ ունեցավ թիմը։`, w, `Եթե բոլորը ոչ-ոքի լինեին, կլիներ ${g} միավոր։ Ամեն հաղթանակը ավելացնում է ևս 2 միավոր`]; },
+      () => { let m, x, c; do { m = r(2, 4); x = r(1, 10); c = m * (8 + x) - x; } while (c < 25 || c > 60); return [`Դավիթը 8 տարեկան է, իսկ մարզիչը՝ ${c} տարեկան։ Քանի՞ տարի հետո մարզիչը Դավիթից ուղիղ ${m} անգամ մեծ կլինի։`, x, 'Փորձի՛ր տարիները մեկ առ մեկ ավելացնել երկուսին էլ']; },
+      () => { const g = r(10, 20), rb = r(2, g - 2); return [`Բակում կան հավեր և ճագարներ՝ ընդամենը ${g} գլուխ և ${4 * rb + 2 * (g - rb)} ոտք։ Քանի՞ ճագար կա բակում։`, rb, `Եթե բոլորը հավեր լինեին, կլիներ ${2 * g} ոտք։ Ամեն ճագար ավելացնում է ևս 2 ոտք`]; },
+      () => { const l = r(90, 110), w = r(55, 75), n = r(2, 3); return [`Ֆուտբոլի դաշտը ուղղանկյուն է՝ ${l} մ երկարությամբ և ${w} մ լայնությամբ։ Դավիթը վազեց դաշտի շուրջը ${n} անգամ։ Քանի՞ մետր վազեց նա։`, 2 * (l + w) * n, 'Շուրջը = 2 × (երկարություն + լայնություն)']; },
+      () => { const ca = r(3, 6), dg = r(8, 20), rb = r(2, 5); return [`Կատուն ու շունը միասին կշռում են ${ca + dg} կգ, կատուն ու ճագարը՝ ${ca + rb} կգ, իսկ շունն ու ճագարը՝ ${dg + rb} կգ։ Քանի՞ կգ է կշռում շունը։`, dg, 'Գումարի՛ր երեքը. ամեն կենդանի երկու անգամ է հաշված']; }],
+    6: [
+      () => { const n = r(2, 9); return [`Չորս ընկեր խփեցին գոլեր, և նրանց գոլերը չորս հաջորդական թվեր են։ Արամը խփեց ավելի շատ, քան Նարեկը, բայց ավելի քիչ, քան Տիգրանը։ Դավիթը խփեց ամենաշատը։ Միասին նրանք խփեցին ${4 * n + 6} գոլ։ Քանի՞ գոլ խփեց Դավիթը։`, n + 3, 'Չորս հաջորդական թվերի գումարը = 4 × ամենափոքրը + 6']; },
+      () => { const n = r(6, 15), h = r(1, n - 1); return [`Դավիթն ունի 100 և 50 դրամանոց մետաղադրամներ՝ ընդամենը ${n} հատ, ${100 * h + 50 * (n - h)} դրամ։ Քանի՞ 100 դրամանոց ունի նա։`, h, `Եթե բոլորը 50 դրամանոց լինեին, կլիներ ${50 * n} դրամ`]; },
+      () => { const d = r(10, 40); return [`Լճում ջրաշուշանները ամեն օր կրկնապատկվում են և ${d} օրում ծածկում են ամբողջ լիճը։ Քանի՞ օրում ծածկեցին նրանք լճի կեսը։`, d - 1, 'Եթե հաջորդ օրը կրկնապատկվելու են, նախորդ օրը լճի ո՞ր մասն էր ծածկված']; },
+      () => { const t = 2 * r(5, 15), f = r(4, 9); return [`Դավիթը 1-ին հարկից 3-րդ հարկ բարձրանում է ${t} վայրկյանում։ Քանի՞ վայրկյանում կբարձրանա նա 1-ին հարկից ${f}-րդ հարկ նույն արագությամբ։`, (f - 1) * t / 2, '1-ինից 3-րդ հարկ ընդամենը 2 աստիճանավանդակ է']; },
+      () => { const k = r(2, 9), m = 3 * r(2, 6); return [`3 նկարիչ 3 րոպեում նկարում են 3 աստղ։ Քանի՞ աստղ կնկարեն ${k} նկարիչ ${m} րոպեում, եթե բոլորը նույն արագությամբ են նկարում։`, k * m / 3, 'Նախ գտի՛ր, թե մեկ նկարիչը քանի րոպեում է մեկ աստղ նկարում']; },
+      () => { const d = r(4, 12), a = r(2, d), b = a + d; return [`Երեխաները կանգնեցին շրջանով և հաշվեցին հերթով։ Դավիթը ${a}-րդն է, իսկ ուղիղ նրա դիմաց կանգնած է ${b}-րդը։ Քանի՞ երեխա կա շրջանում։`, 2 * (b - a), 'Դիմացինը շրջանի կեսի չափ հեռու է']; }]
+  };
+  function word(){
+    const g = G('word'), L = g.level, N = 6; let i = 0, right = 0, tries = 0, alive = true, E, ans, P;
+    const body = frame('🧠 Խնդիրներ', hub);
+    const meta = el('div', 'bgmeta'), dd = dots(N), txt = el('div', 'bgprob'), qEl = el('div', 'bgq'), msg = el('div', 'bgmsg'), hintB = el('button', 'bgbtn alt', '💡 Հուշում');
+    const left = el('div', 'bgside'), side = el('div', 'bgside'), play = el('div', 'bgplay'); hintB.style.visibility = 'hidden';
+    left.append(meta, dd, txt, qEl, msg, hintB); play.append(left, side); body.append(play);
+    const bag = shuffle(WORD[L].map((_, j) => j)); while (bag.length < N) bag.push(...shuffle(WORD[L].map((_, j) => j)));
+    hintB.onclick = () => { msg.textContent = '💡 ' + P[2]; g.hints = (g.hints || 0) + 1; save(); };
+    function next(){
+      if (!alive) return; if (i >= N) return done();
+      [...dd.children].forEach((d, j) => d.classList.toggle('cur', j === i)); meta.innerHTML = `<span>Մակարդակ ${L}</span><span>✔ ${right}</span>`;
+      P = WORD[L][bag[i]](); tries = 0; txt.textContent = P[0]; qEl.innerHTML = '<span style="font-size:26px;opacity:.85">Պատասխան՝</span>'; ans = el('span', 'bgans'); qEl.appendChild(ans);
+      E = entry(ans, 6, check); msg.textContent = ''; hintB.style.visibility = 'hidden';
+    }
+    function check(v){
+      if (v === P[1]){ ans.classList.add('ok'); sOk(); if (!tries){ right++; dd.children[i].classList.add('ok'); } msg.textContent = '✔ Ճիշտ է'; E = {key(){}}; i++; setTimeout(next, 1300); }
+      else { tries++; sNo(); ans.classList.remove('no'); void ans.offsetWidth; ans.classList.add('no'); dd.children[i].classList.add('no'); hintB.style.visibility = '';
+        if (tries >= 3){ msg.textContent = `Պատասխանը՝ ${P[1]}։ ${P[2]}`; E = {key(){}}; i++; setTimeout(next, 4500); }
+        else { msg.textContent = 'Կարդա՛ խնդիրը ևս մեկ անգամ ու նորից փորձիր'; setTimeout(() => E.clear(), 400); } }
+    }
+    function done(){
+      keyFn = null; const stars = right >= 6 ? 3 : right >= 4 ? 2 : right >= 3 ? 1 : 0; let note = '';
+      if (right >= 5 && L < 6){ g.level = L + 1; note = `🚀 Նոր մակարդակ՝ ${L + 1}`; } else if (right <= 2 && L > 1){ g.level = L - 1; note = 'Մի քիչ ավելի հեշտ փորձենք'; }
+      roundDone('word', right, N); addStars(stars); if (stars === 3) sWin();
+      body.innerHTML = ''; const s = el('div', 'bgsum', `<div class="big">${'⭐'.repeat(stars) || '💪'}</div><h2>${right} / ${N} առաջին փորձից</h2><div class="bgmsg">${note}</div>`);
+      const row = el('div'); row.style.cssText = 'display:flex;gap:14px'; const a1 = el('button', 'bgbtn', 'Նորից'), a2 = el('button', 'bgbtn alt', 'Ակադեմիա'); a1.onclick = () => open('word'); a2.onclick = hub; row.append(a1, a2); s.appendChild(row); body.appendChild(s);
     }
     side.appendChild(pad(k => E && E.key(k))); next(); stop = () => { alive = false; };
   }
@@ -5333,7 +5429,7 @@ const BIG = (() => {
   return {
     get on(){ return B.on; },
     open(){ shh(); B.on = true; root.hidden = false; hub(); },
-    _levels: LEVELS, _gen: genCalc, _scale: genScale
+    _levels: LEVELS, _gen: genCalc, _scale: genScale, _word: WORD
   };
 })();
 /* ---------- end big world ---------- */
