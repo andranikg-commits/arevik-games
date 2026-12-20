@@ -6296,7 +6296,9 @@ const HYL = (() => {
       abc: 'Alphabet', chat: 'Talk with Arevik', trace: 'Trace the letter with your finger', nameQ: 'Listen and tap the letter', firstQ: 'Which letter does it start with?', caseQ: 'Find the small letter',
       sounds: 'Sounds like', lettersL: 'letters learned', nextStop: 'Next stop:', again70: 'Get 70% right first time to open the next stop.', showTr: 'Translation', dlgDone: 'conversations',
       travel: 'Travel around Armenia', trLocked: 'Finish more lessons to travel here', trNext: 'a new place opens every 2 lessons', souv: 'A souvenir for your suitcase!', find: 'Find on the map',
-      songs: 'Songs and rhymes', listenAll: 'Listen', repeat: 'Repeat after me', sing: 'Sing along', places: 'places visited', songsN: 'rhymes learned'},
+      songs: 'Songs and rhymes', listenAll: 'Listen', repeat: 'Repeat after me', sing: 'Sing along', places: 'places visited', songsN: 'rhymes learned',
+      recT: 'Say it and listen', you: 'You', both: 'Both', recTap: 'Tap 🎤 and say the word like Arevik', recNow: 'Speak now… tap 🎤 again to stop', recDone: 'Listen: Arevik, then you!', micNo: 'The microphone is not allowed. A parent can allow it in the browser settings.', noMic: 'This device cannot record here.', micNote: 'Your voice stays on this device only and is not saved.',
+      readT: 'I can read', readQ: 'Read the word and tap its picture', readHelp: 'Hear it', readN: 'words you can read without help'},
     ru: {title: 'Острова армянского', listen: 'Послушай и нажми на картинку', read: 'Что это? Нажми на слово', hear: 'Послушай и нажми на слово',
       next: 'Дальше', again: 'Ещё раз', map: 'Карта', family: 'Моя семья', famBuild: 'Послушай: кто здесь? Нажми на лицо', famQuiz: 'Послушай и нажми на человека',
       review: 'Повторить', locked: 'Сначала пройди предыдущий остров', newW: 'Новые слова', w3: 'Отлично!', w2: 'Молодец!', w1: 'Давай ещё потренируемся!',
@@ -6307,7 +6309,9 @@ const HYL = (() => {
       abc: 'Алфавит', chat: 'Поговори с Аревик', trace: 'Обведи букву пальцем', nameQ: 'Послушай и нажми на букву', firstQ: 'С какой буквы начинается?', caseQ: 'Найди маленькую букву',
       sounds: 'Звук', lettersL: 'букв выучено', nextStop: 'Следующая остановка:', again70: 'Ответь правильно с первого раза на 70%, чтобы открыть следующую остановку.', showTr: 'Перевод', dlgDone: 'разговоров',
       travel: 'Путешествие по Армении', trLocked: 'Пройди ещё уроки, чтобы поехать сюда', trNext: 'новое место открывается каждые 2 урока', souv: 'Сувенир в чемодан!', find: 'Найди на карте',
-      songs: 'Песенки и стихи', listenAll: 'Слушать', repeat: 'Повторяй за мной', sing: 'Поём вместе', places: 'мест посещено', songsN: 'стихов выучено'}};
+      songs: 'Песенки и стихи', listenAll: 'Слушать', repeat: 'Повторяй за мной', sing: 'Поём вместе', places: 'мест посещено', songsN: 'стихов выучено',
+      recT: 'Скажи и послушай', you: 'Ты', both: 'Оба', recTap: 'Нажми 🎤 и скажи слово, как Аревик', recNow: 'Говори… нажми 🎤 ещё раз, чтобы остановить', recDone: 'Послушай: Аревик, а потом ты!', micNo: 'Микрофон не разрешён. Родитель может разрешить его в настройках браузера.', noMic: 'На этом устройстве запись недоступна.', micNote: 'Твой голос остаётся только на этом устройстве и не сохраняется.',
+      readT: 'Я читаю', readQ: 'Прочитай слово и нажми на картинку', readHelp: 'Послушать', readN: 'слов читаешь без подсказки'}};
   TX.hy = {travel: 'Ճամփորդություն Հայաստանով', map: 'Քարտեզ', find: 'Գտի՛ր քարտեզի վրա', souv: 'Հուշանվեր քո ճամպրուկի համար', listenAll: 'Լսել',
     score: 'առաջին փորձից', w3: 'Հիանալի է։', w2: 'Կեցցե՛ս։', w1: 'Եկ նորից փորձենք։', trNext: '', trLocked: '', again: 'Նորից'};
   const css = `
@@ -6406,6 +6410,18 @@ const HYL = (() => {
 #hyl .hyverse{display:flex;flex-direction:column;gap:8px;width:min(820px,100%);background:#fff;border-radius:32px;padding:16px}
 #hyl .hyctl{margin-top:0}
 #hyl .hybig.sing{background:#8b5cf6;color:#fff}
+#hyl .hyrecbox{display:flex;flex-direction:column;align-items:center;gap:12px}
+#hyl .hyrecrow{margin-top:4px;align-items:center}
+#hyl .hyrbtn{width:110px;height:110px;border-radius:30px;font-size:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+#hyl .hyrbtn small{font-size:15px}#hyl .hyrbtn:disabled{opacity:.4}
+#hyl .hymic{width:140px;height:140px;border-radius:50%;font-size:70px;background:#ff6fae}
+#hyl .hymic.on{background:#ff3b3b;animation:hyglow .8s infinite alternate}
+#hyl .hysmall{font-size:16px;opacity:.85}
+#hyl .hyreadw{position:relative;background:#fff;border-radius:36px;padding:18px 60px 14px;display:flex;flex-direction:column;align-items:center;box-shadow:0 10px 0 rgba(0,60,100,.25);min-width:min(420px,86vw)}
+#hyl .hyreadw .hy{font-size:64px;font-weight:900;color:#e0457b;line-height:1.15;text-align:center}
+#hyl .hyreadw .tl{font-size:30px;font-weight:700;color:#2a8bc4;min-height:1.3em;transition:opacity .3s}
+#hyl .hyreadw .tl.fade{opacity:.22}#hyl .hyreadw .tl.none{opacity:0}
+#hyl .hyeye{position:absolute;right:10px;bottom:10px;width:48px;height:48px;font-size:24px;border-radius:50%}
 #hyl .hypar{background:#fff;border-radius:28px;padding:18px 24px;width:min(900px,100%);font-size:18px}
 #hyl .hypar table{width:100%;border-collapse:collapse}#hyl .hypar td,#hyl .hypar th{padding:6px 8px;border-bottom:1px solid #e3eef6;text-align:left}
 #hyl .hygate{position:fixed;inset:0;z-index:6;background:rgba(0,20,40,.6);display:flex;align-items:center;justify-content:center}
@@ -6467,6 +6483,8 @@ const HYL = (() => {
     const fam = el('button', 'hyb hybig pink', `🌳 Իմ ընտանիքը · ${t('family')}`); fam.onclick = family; row.appendChild(fam);
     const tv = el('button', 'hyb hybig', `🗺️ Ճամփորդություն · ${t('travel')}`); tv.onclick = () => travelMap(); row.appendChild(tv);
     const sg = el('button', 'hyb hybig', `🎵 Ոտանավորներ · ${t('songs')}`); sg.onclick = songMenu; row.appendChild(sg);
+    const rc = el('button', 'hyb hybig', `🎤 Կրկնի՛ր ու լսի՛ր · ${t('recT')}`); rc.onclick = repeatGame; row.appendChild(rc);
+    const rg = el('button', 'hyb hybig', `📖 Կարդում եմ · ${t('readT')}`); rg.onclick = readGame; row.appendChild(rg);
     const due = Object.entries(S.w).filter(([id, s]) => W[id] && s.n && s.d <= dayN() && islVisible(ISL[W[id].isl]));
     if (due.length){ const rv = el('button', 'hyb hybig green', `🔁 Կրկնենք · ${t('review')} (${due.length})`); rv.onclick = () => quiz(due.map(([id]) => W[id]).sort((a, b) => ws(a.id).b - ws(b.id).b).slice(0, pace().nQ), null); row.appendChild(rv); }
   }
@@ -6813,6 +6831,98 @@ const HYL = (() => {
       au.play().catch(() => {}); };
   }
 
+  /* ---- repeat and listen: hear Arevik, record yourself, listen to both one after the other (nothing is saved or sent anywhere) ---- */
+  let micUrl = null;
+  const practicePool = () => { const known = Object.keys(S.w).filter(id => W[id] && S.w[id].n && islVisible(ISL[W[id].isl])).map(id => W[id]);
+    return known.length >= 4 ? known : known.concat(ISL[0].w.filter(w => !known.includes(w))); };
+  function repeatGame(){
+    const body = frame(`🎤 Կրկնի՛ր ու լսի՛ր<small>${t('recT')}</small>`, map), my = run;
+    const can = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    if (!can){ body.appendChild(el('p', 'hyhint', t('noMic'))); return; }
+    const list = shuffle(practicePool()); let k = 0, n = 0;
+    const box = el('div', 'hyrecbox'); body.appendChild(box);
+    body.appendChild(el('p', 'hyhint hysmall', '🔒 ' + t('micNote')));
+    const show = () => {
+      if (my !== run) return; micUrl && URL.revokeObjectURL(micUrl); micUrl = null;
+      const w = list[k % list.length]; box.innerHTML = '';
+      box.appendChild(el('div', 'hycard', `<span class="hypic">${w.p}</span><span class="hy">${w.hy}</span><span class="hytr">${tr(w)}</span>`));
+      const row = el('div', 'hyrow hyrecrow');
+      const ar = el('button', 'hyb hyrbtn', '🌞<small>Արևիկ</small>'), mic = el('button', 'hyb hymic', '🎤'), me = el('button', 'hyb hyrbtn', `${PROF.cur.ic || '🧒'}<small>${t('you')}</small>`), both = el('button', 'hyb hyrbtn', '🌞➜' + (PROF.cur.ic || '🧒') + `<small>${t('both')}</small>`);
+      me.disabled = both.disabled = true; row.append(ar, mic, me, both); box.appendChild(row);
+      const st = el('p', 'hyhint', t('recTap')); box.appendChild(st);
+      const nx = el('button', 'hyb hybig green', t('next') + ' ▶'); box.appendChild(nx);
+      const playMe = cb => { if (!micUrl) return; const a = new Audio(micUrl); a.onended = () => cb && cb(); a.play().catch(() => cb && cb()); };
+      ar.onclick = () => say(w.v); me.onclick = () => playMe(); both.onclick = () => say(w.v, null, () => setTimeout(() => playMe(), 300));
+      let rec = null;
+      mic.onclick = async () => {
+        if (rec){ rec.stop(); return; }
+        shh(); let stream;
+        try{ stream = await navigator.mediaDevices.getUserMedia({audio: true}); }catch(e){ st.textContent = t('micNo'); return; }
+        if (my !== run){ stream.getTracks().forEach(x => x.stop()); return; }
+        const chunks = []; rec = new MediaRecorder(stream); rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
+        rec.onstop = () => { stream.getTracks().forEach(x => x.stop()); mic.classList.remove('on'); rec = null; clearTimeout(tm);
+          if (my !== run || !chunks.length) return; micUrl = URL.createObjectURL(new Blob(chunks, {type: chunks[0].type || 'audio/mp4'}));
+          me.disabled = both.disabled = false; st.textContent = t('recDone'); n++; if (n % 5 === 0){ S.stars++; S.rounds++; save(); praise(); }
+          say(w.v, null, () => setTimeout(() => playMe(), 300)); };
+        rec.start(); mic.classList.add('on'); st.textContent = t('recNow');
+        const tm = setTimeout(() => rec && rec.state === 'recording' && rec.stop(), Math.max(2500, w.hy.length * 220 + 1200));
+      };
+      nx.onclick = () => { if (rec) rec.stop(); k++; show(); };
+      setTimeout(() => { if (my === run) say(w.v); }, 300);
+    };
+    show();
+  }
+
+  /* ---- I read: Armenian words with a Latin or Cyrillic hint underneath that fades as the child learns to read them ---- */
+  const TRL = {en: {'ա': 'a', 'բ': 'b', 'գ': 'g', 'դ': 'd', 'ե': 'e', 'զ': 'z', 'է': 'e', 'ը': 'ə', 'թ': 't', 'ժ': 'zh', 'ի': 'i', 'լ': 'l', 'խ': 'kh', 'ծ': 'ts', 'կ': 'k', 'հ': 'h', 'ձ': 'dz', 'ղ': 'gh', 'ճ': 'ch', 'մ': 'm', 'յ': 'y', 'ն': 'n', 'շ': 'sh', 'ո': 'o', 'չ': 'ch', 'պ': 'p', 'ջ': 'j', 'ռ': 'rr', 'ս': 's', 'վ': 'v', 'տ': 't', 'ր': 'r', 'ց': 'ts', 'փ': 'p', 'ք': 'k', 'օ': 'o', 'ֆ': 'f', 'և': 'ev', 'ու': 'u', '^ե': 'ye', '^ո': 'vo', '^և': 'yev'},
+               ru: {'ա': 'а', 'բ': 'б', 'գ': 'г', 'դ': 'д', 'ե': 'е', 'զ': 'з', 'է': 'э', 'ը': 'ы', 'թ': 'т', 'ժ': 'ж', 'ի': 'и', 'լ': 'л', 'խ': 'х', 'ծ': 'ц', 'կ': 'к', 'հ': 'х', 'ձ': 'дз', 'ղ': 'гх', 'ճ': 'ч', 'մ': 'м', 'յ': 'й', 'ն': 'н', 'շ': 'ш', 'ո': 'о', 'չ': 'ч', 'պ': 'п', 'ջ': 'дж', 'ռ': 'рр', 'ս': 'с', 'վ': 'в', 'տ': 'т', 'ր': 'р', 'ց': 'ц', 'փ': 'п', 'ք': 'к', 'օ': 'о', 'ֆ': 'ф', 'և': 'ев', 'ու': 'у', '^ե': 'е', '^ո': 'во', '^և': 'ев'}};
+  function translit(s, lang){
+    const M = TRL[lang], q = /՞/.test(s), low = s.toLowerCase().replace(/[՞՜՛]/g, ''); let out = '';
+    for (let i = 0; i < low.length; i++){
+      const c = low[i], start = i === 0 || !/[\u0561-\u0587]/.test(low[i - 1]);
+      if (c === 'յ' && low[i + 1] === 'ո' && low[i + 2] === 'ւ'){ out += lang === 'ru' ? 'ю' : 'yu'; i += 2; continue; }
+      if (c === 'ո' && low[i + 1] === 'ւ'){ out += M['ու']; i++; continue; }
+      if (c === '։'){ out += q ? '?' : '.'; continue; }
+      if (start && M['^' + c]){ out += M['^' + c]; continue; }
+      out += M[c] != null ? M[c] : c;
+    }
+    return out.replace(/(^|[.!?։]\s*)(\S)/g, (m, a, b) => a + b.toUpperCase());
+  }
+  const rd = id => (S.rd || (S.rd = {}))[id] || (S.rd[id] = {b: 0, r: 0, x: 0});
+  function readGame(){
+    const P = pace(), pool = practicePool().filter(w => !/[։?]/.test(w.hy) || P.read), list = [];
+    const byBox = shuffle(pool).sort((a, b) => rd(a.id).b - rd(b.id).b); for (let i = 0; i < P.nQ && byBox.length; i++) list.push(byBox[i % byBox.length]);
+    let k = 0, first = 0; const res = [];
+    const ask = () => {
+      if (k >= list.length) return fin();
+      const w = list[k], st = rd(w.id), body = frame(`📖 Կարդում եմ<small>${t('readT')}</small>`, map), my = run;
+      const dots = el('div', 'hydots'); list.forEach((_, j) => dots.appendChild(el('i', j < k ? (res[j] ? 'ok' : 'bad') : j === k ? 'on' : ''))); body.appendChild(dots);
+      body.appendChild(el('p', 'hyhint', t('readQ')));
+      const hint = st.b >= 4 ? 'none' : st.b >= 2 ? 'fade' : 'full';
+      const card = el('div', 'hyreadw', `<span class="hy">${w.hy}</span><span class="tl ${hint}">${translit(w.hy, L())}</span>`); body.appendChild(card);
+      const tlx = card.querySelector('.tl'); if (hint !== 'full'){ const eye = el('button', 'hyb hyeye', '👁️'); eye.onclick = () => { tlx.classList.remove('fade', 'none'); tlx.classList.add('full'); used = true; }; card.appendChild(eye); }
+      let used = hint === 'full', tries = 0;
+      const pool2 = ISL[w.isl].w.filter(x => x !== w && x.p !== w.p), opts = shuffle([w].concat(shuffle(pool2).slice(0, Math.min(P.nC, 4) - 1)));
+      const box = el('div', 'hyopts'); body.appendChild(box);
+      opts.forEach(o => { const b = el('button', 'hyb hyopt', o.p); b.onclick = () => { if (b.classList.contains('no') || box.dataset.done) return;
+        if (o === w){ box.dataset.done = 1; b.classList.add('ok'); const ok = !tries; res[k] = ok; if (ok){ first++; st.r++; st.b = Math.min(6, st.b + (used && hint !== 'full' ? 0 : 1)); } save();
+          say(w.v); tlx.classList.remove('fade', 'none'); tlx.classList.add('full'); setTimeout(() => { if (my === run) toast(w); }, 300);
+          whenQuiet(() => { if (my === run){ k++; ask(); } }, 1900); }
+        else { tries++; b.classList.add('no', 'shake'); if (tries === 1){ st.x++; st.b = Math.max(0, st.b - 1); save(); } } };
+        box.appendChild(b); });
+      const lh = el('button', 'hyb hytrb', '🔊 ' + t('readHelp')); lh.onclick = () => { used = true; say(w.v); }; body.appendChild(lh);
+    };
+    const fin = () => {
+      const pct = first / list.length, stars = pct >= .9 ? 3 : pct >= .7 ? 2 : 1; S.stars += stars; S.rounds++; save();
+      const body = frame(`📖 Կարդում եմ<small>${t('readT')}</small>`, map), r = el('div', 'hyres');
+      const nRead = Object.values(S.rd || {}).filter(x => x.b >= 4).length;
+      r.innerHTML = `<div class="hyst">${'⭐'.repeat(stars)}</div><h2>${stars === 3 ? t('w3') : stars === 2 ? t('w2') : t('w1')}</h2><p>${first} / ${list.length} ${t('score')}</p><p>📖 ${nRead} ${t('readN')}</p>`;
+      body.appendChild(r); const row = el('div', 'hyrow'), a = el('button', 'hyb hybig green', '🔁 ' + t('again')), m = el('button', 'hyb hybig', '🗺️ ' + t('map'));
+      a.onclick = readGame; m.onclick = map; row.append(a, m); body.appendChild(row); if (stars >= 2) praise();
+    };
+    ask();
+  }
+
   /* ---- parents: a sum to open, words learned per island, tricky words ---- */
   function gate(){
     const a = 3 + rnd(7), b = 12 + rnd(8), m = el('div', 'hygate'), box = el('div', '', `<b>${t('gate')} ${a} × ${b}?</b>`), row = el('div', 'row');
@@ -6826,7 +6936,7 @@ const HYL = (() => {
     const sec = Object.entries(S.days).filter(([k]) => k >= new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10)).reduce((n, [, v]) => n + v, 0);
     const hard = Object.entries(S.w).filter(([id, s]) => W[id] && s.x > s.r).map(([id]) => `${W[id].p} ${W[id].hy} (${tr(W[id])})`);
     w.innerHTML = `<p><b>${PROF.cur.name}</b> · ${t('age')}: ${age()} · ${tot} / ${all} ${t('learned')} · ${t('rounds')}: ${S.rounds} · ${t('min7')}: ${Math.round(sec / 60)}</p>
-      <p>🔤 ${Object.values((S.abc || {l: {}}).l).filter(x => x.b >= 2).length} / 39 ${t('lettersL')} · 💬 ${Object.keys(S.dlg || {}).length} / ${DLG.length} ${t('dlgDone')} · 🗺️ ${Object.keys(S.trv || {}).length} / ${TRV.length} ${t('places')} · 🎵 ${Object.keys(S.song || {}).length} / ${SNG.length} ${t('songsN')}</p>
+      <p>🔤 ${Object.values((S.abc || {l: {}}).l).filter(x => x.b >= 2).length} / 39 ${t('lettersL')} · 💬 ${Object.keys(S.dlg || {}).length} / ${DLG.length} ${t('dlgDone')} · 🗺️ ${Object.keys(S.trv || {}).length} / ${TRV.length} ${t('places')} · 🎵 ${Object.keys(S.song || {}).length} / ${SNG.length} ${t('songsN')} · 📖 ${Object.values(S.rd || {}).filter(x => x.b >= 4).length} ${t('readN')}</p>
       <table>${ISL.map(s => `<tr><td>${s.ic} ${s.hy} · ${s[L()]}</td><td>${learnedN(s)} / ${s.w.length}</td></tr>`).join('')}</table>
       <p><b>${t('hard')}:</b> ${hard.length ? hard.join(', ') : t('none')}</p><p style="opacity:.7">${t('note')}</p>`;
     body.appendChild(w);
@@ -6835,7 +6945,7 @@ const HYL = (() => {
     const ex = el('button', 'hyb hybig', t('exp')), im = el('button', 'hyb hybig', t('imp')); ex.onclick = exportProgress; im.onclick = importProgress;
     row.append(oa, ex, im); body.appendChild(row);
   }
-  return {open, travel, travelCount, get on(){ return on; }, _W: W, _ISL: ISL, _pace: pace};
+  return {_translit: translit, open, travel, travelCount, get on(){ return on; }, _W: W, _ISL: ISL, _pace: pace};
 })();
 function startLearn(){ $('#start').hidden = true; initAudio(); wake(); HYL.open(); }
 /* ---------- end learner world ---------- */
